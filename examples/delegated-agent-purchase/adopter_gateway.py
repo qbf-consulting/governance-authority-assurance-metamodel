@@ -113,6 +113,10 @@ def evaluate(bundle):
         expected = "verified" if key == "actorBinding" else "active"
         if observation["value"] != expected:
             return "indeterminate", "UNRESOLVED_OBSERVATION"
+    # The local comparator cannot discharge these canonical conditions. Do not
+    # infer satisfaction from a schema-valid artifact or a positive scope check.
+    if a.get("constraints") or a.get("obligations") or d.get("constraints"):
+        return "indeterminate", "UNSUPPORTED_AUTHORITY_CONDITIONS"
     # Observations are provided by the scenario, not cryptographically verified.
     return "permit", "SCENARIO_LOCAL_CHECKS_SATISFIED"
 
