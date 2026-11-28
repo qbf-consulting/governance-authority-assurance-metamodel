@@ -128,3 +128,32 @@ def test_conflicting_external_observation_is_not_supported_by_local_contract():
     assert record["status"] == "indeterminate"
     assert record["reason"] == "INSUFFICIENT_OBSERVATION"
     assert record["effectExecuted"] is False
+
+
+def test_unevaluated_conditions_cannot_produce_permit_through_cli():
+    for field in ("authority__constraints", "authority__obligations", "delegation__constraints"):
+        section, name = field.split("__")
+        bundle = case()
+        bundle[section][name] = ["urn:condition:manual-review"]
+        assert gateway.schema_valid(bundle[section], section)
+        run = subprocess.run([sys.executable, str(SCRIPT)], input=json.dumps(bundle),
+                             text=True, capture_output=True, cwd=ROOT)
+        assert run.returncode == 0
+        record = json.loads(run.stdout)
+        assert record["status"] == "indeterminate"
+        assert record["reason"] == "UNSUPPORTED_AUTHORITY_CONDITIONS"
+        assert record["receipt"]["outcome"] == "require-additional-evidence"
+        assert gateway.schema_valid(record["receipt"], "decision-receipt")
+        assert record["effectExecuted"] is False
+        assert record["independentAssurance"] is False
+        assert record["composedConformance"] is False
+
+
+def test_condition_boundaries_preserve_supported_outcomes():
+    assert result(authority__constraints=[], authority__obligations=[],
+                  delegation__constraints=[])["status"] == "permit"
+    assert result(authority__constraints=["review"], authority__obligations=["notice"],
+                  delegation__constraints=["approval"])["reason"] == "UNSUPPORTED_AUTHORITY_CONDITIONS"
+    assert result(authority__constraints=["review"], authority__status="revoked")["status"] == "deny"
+    assert result(delegation__constraints=["review"], request__effect="refund")["status"] == "deny"
+    assert result(authority__constraints="review")["reason"] == "INVALID_CANONICAL_ARTIFACT"
