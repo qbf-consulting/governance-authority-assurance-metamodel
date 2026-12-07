@@ -13,6 +13,10 @@ normative_status: "Release record"
 - Add cross-system GAAM–TRQP–ARPA–TSMM/TIS alignment analysis, 17 synthetic cases and six false-success probes wired into CI; explicitly retain synthetic provenance and E1-like limitations.
 - Synchronize existing future-evolution concepts, documentation navigation, evidence interpretation and an evidence-gated normative disposition. Candidate distribution v0.9.5, canonical schemas, profiles, requirement IDs and published releases remain unchanged.
 
+## Unreleased: informative gateway condition coverage
+
+- Prevent scenario-local permits when supplied authority constraints, obligations or delegation constraints are not interpreted. Preserve existing explicit denials and empty-condition positive controls; emit the existing indeterminate / require-additional-evidence outcomes. Extend CLI regression and E1 dossier cases. Reassess earlier synthetic permits over such inputs; source-to-control completeness, human review and effect execution remain unverified. No normative or canonical schema change.
+
 ## [0.9.5] - 2026-11-04
 
 ### Version identity and publication

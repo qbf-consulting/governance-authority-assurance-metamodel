@@ -41,6 +41,14 @@ def cases():
         ("unsupported-scope", {"authority.scope": {"opaquePurpose": "purchase"}}, "indeterminate", "UNSUPPORTED_SCOPE", 0),
         ("conflicting-observation", {"observations.authorityStatus.conflictingObservation": {"value": "revoked", "source": "another-provider"}}, "indeterminate", "INSUFFICIENT_OBSERVATION", 0),
         ("untrusted-source-label", {"observations.authorityStatus.source": "untrusted-claimant"}, "permit", "SCENARIO_LOCAL_CHECKS_SATISFIED", 0),
+        ("empty-conditions", {"authority.constraints":[],"authority.obligations":[],"delegation.constraints":[]}, "permit", "SCENARIO_LOCAL_CHECKS_SATISFIED", 0),
+        ("authority-constraint", {"authority.constraints":["urn:condition:manual-review"]}, "indeterminate", "UNSUPPORTED_AUTHORITY_CONDITIONS", 0),
+        ("authority-obligation", {"authority.obligations":["urn:condition:notice"]}, "indeterminate", "UNSUPPORTED_AUTHORITY_CONDITIONS", 0),
+        ("delegation-constraint", {"delegation.constraints":["urn:condition:approval"]}, "indeterminate", "UNSUPPORTED_AUTHORITY_CONDITIONS", 0),
+        ("multiple-conditions", {"authority.constraints":["review"],"authority.obligations":["notice"],"delegation.constraints":["approval"]}, "indeterminate", "UNSUPPORTED_AUTHORITY_CONDITIONS", 0),
+        ("revoked-with-condition", {"authority.status":"revoked","authority.constraints":["review"]}, "deny", "INACTIVE_AUTHORITY_OR_DELEGATION", 0),
+        ("out-of-scope-with-condition", {"request.effect":"refund","delegation.constraints":["review"]}, "deny", "REQUEST_OUT_OF_SCOPE", 0),
+        ("malformed-condition", {"authority.constraints":"review"}, "indeterminate", "INVALID_CANONICAL_ARTIFACT", 0),
         ("invalid-json", None, "indeterminate", "INVALID_JSON", 2),
     )
 
@@ -109,6 +117,7 @@ def evaluate_all():
         "policyContext": baseline["policy"],
         "unverified": ["identity and issuer authenticity", "source acceptance and current status provenance",
                        "portable scope and policy semantics", "multi-source conflict adjudication",
+                       "condition interpretation and completeness of source-to-control translation",
                        "decision receipt authenticity/retention/replay", "effect execution/remedy",
                        "independent implementer and E2/E3 evidence"],
         "cases": results,
