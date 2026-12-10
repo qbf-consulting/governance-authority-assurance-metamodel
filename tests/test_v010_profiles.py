@@ -1,0 +1,45 @@
+"""Versioned profile closure must reject missing and mislabelled obligations."""
+import importlib.util
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("validate_v010_profiles", ROOT / "scripts" / "validate_v010_profiles.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+def inputs():
+    base = ROOT / "candidate" / "v0.10.0" / "profiles"
+    manifests = {p.stem: json.loads(p.read_text()) for p in (base / "manifests").glob("*.json")}
+    pages = {p.name.removesuffix("-profile.md"): p.read_text() for p in base.glob("*-profile.md")}
+    source = (ROOT / "specification" / "governance-authority-assurance-metamodel.md").read_text()
+    return source, manifests, pages
+
+
+def test_current_candidate_covers_all_frozen_requirements():
+    assert module.check_profiles(*inputs()) == []
+
+
+def test_missing_framework_requirement_is_detected():
+    source, manifests, pages = inputs()
+    manifests["foundation"]["requirements"].remove("GAAM-GF-001")
+    errors = module.check_profiles(source, manifests, pages)
+    assert any("GAAM-GF-001" in e for e in errors)
+
+
+def test_profile_home_cannot_be_replaced_by_an_unrelated_profile():
+    source, manifests, pages = inputs()
+    manifests["trust-graph"]["requirements"].remove("GAAM-GRAPH-002")
+    manifests["foundation"]["requirements"].append("GAAM-GRAPH-002")
+    errors = module.check_profiles(source, manifests, pages)
+    assert any("trust-graph: missing home requirements" in e for e in errors)
+
+
+def test_older_dependency_and_unknown_requirement_cannot_pass():
+    source, manifests, pages = inputs()
+    manifests["agentic-systems"]["dependencies"] = ["gaam:profile:foundation:0.9.0"]
+    manifests["agentic-systems"]["requirements"].append("GAAM-AGT-999")
+    errors = module.check_profiles(source, manifests, pages)
+    assert any("missing dependency" in e for e in errors)
+    assert any("GAAM-AGT-999" in e for e in errors)
