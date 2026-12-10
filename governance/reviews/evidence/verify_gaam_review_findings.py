@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 root = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
 P = lambda *a: os.path.join(root, *a)
@@ -134,7 +135,7 @@ check("R27", "degrade capability" in s62 and not any("degrade" in v for v in voc
       "6.2 lists 'degrade capability'/'allow'; closed vocabulary has neither (and adds 'terminate')")
 
 urn = sum(open(f, encoding="utf-8").read().count("urn:gaam:") for f in glob.glob(P("**", "*.json"), recursive=True))
-check("R28", urn > 0 and "sankarshanmukhopadhyay.github.io" in dele["$id"],
+check("R28", urn > 0 and urlsplit(dele["$id"]).hostname == "sankarshanmukhopadhyay.github.io",
       f"{urn} occurrences of unregistered 'urn:gaam:' NID in JSON; schema $id on a personal host")
 rel = load("release.json")
 check("R28b", rel.get("normativeVersion") != rel.get("specificationEdition"),
