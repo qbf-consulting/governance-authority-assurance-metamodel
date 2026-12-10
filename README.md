@@ -4,13 +4,15 @@
 [![Status](https://img.shields.io/badge/status-normative%20candidate-purple.svg)](releases/v0.9.5.md)
 [![Validation](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/actions/workflows/validate.yml/badge.svg)](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/actions/workflows/validate.yml)
 
-GAAM specifies how digital and agentic systems represent and enforce **authority, delegation, revocation, evidence, assurance, trust decisions, effects, accountability, appeal and remedy**. It treats governance as an executable system property rather than a document-only control layer.
+GAAM specifies how digital and agentic systems represent **authority, delegation, revocation, evidence, assurance, trust decisions, effects, accountability, appeal and remedy**, and how implementations can evaluate and evidence enforcement of these concepts. It treats governance as an executable system property rather than a document-only control layer.
 
 **Author and maintainer:** Sankarshan Mukhopadhyay, QBF Consulting LLP — `sankarshan@qbfconsulting.digital`  
 **Project stewardship:** QBF Consulting LLP  
 **Canonical repository:** https://github.com/qbf-consulting/governance-authority-assurance-metamodel
 
 **GAAM v0.9.5 is the current Candidate distribution/test-suite release; the authoritative normative specification edition remains v0.9.0.** No v0.9.5 normative-text edition exists. Legacy `release.json.normativeVersion` names the current Candidate **release**, not the edition printed on the normative specification. The v0.9.0 semantic text, profiles, requirements and canonical schema identifiers are retained. This release hardens vector tooling, reproducible validation, evidence interpretation and adoption documentation; separately versioned v0.10.0 schema extensions remain **experimental and informative**, not normative. Candidate status describes maturity: it does not make the current requirements non-normative, and it does not constitute certification or independent interoperability.
+
+See [known v0.9.0 edition discrepancies and limits](docs/errata-0.9.0.md) before interpreting profile counts or claiming full requirement coverage.
 
 Read the [current normative edition and distribution pointer](docs/current-specification.md) and [version identity guide](docs/specification-publication.md) for the authoritative edition, distribution and citation boundaries.
 
