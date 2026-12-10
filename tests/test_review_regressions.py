@@ -53,3 +53,34 @@ def test_legacy_adapter_does_not_accept_omitted_checks(name, field):
     missing = subprocess.run([sys.executable, str(ROOT / "conformance-kit" / "reference_adapter.py")],
                              input=json.dumps(vector["input"]), text=True, capture_output=True, check=True)
     assert json.loads(missing.stdout)["valid"] is False
+
+
+@pytest.mark.parametrize("name,field,passing_value", [
+    ("decision-stale-evidence-rejected", "evidenceFresh", True),
+    ("decision-policy-superseded-rejected", "policyCurrent", True),
+    ("decision-receipt-digest-mismatch-rejected", "receiptDigestMatches", True),
+    ("decision-replay-rejected", "replayed", False),
+    ("decision-unattributed-rejected", "accountableParty", "org:1"),
+    ("decision-missing-evidence-rejected", "evidenceIds", ["e:1"]),
+    ("delegation-amplification-rejected", "childEffects", ["read"]),
+    ("delegation-depth-rejected", "depth", 2),
+    ("delegation-cycle-rejected", "delegationEdges", []),
+    ("delegation-parent-revoked-rejected", "parentActive", True),
+    ("delegation-child-outlives-parent-rejected", "childWithinParentTime", True),
+    ("high-impact-no-remedy-rejected", "remedyPath", True),
+    ("high-impact-notice-missing-rejected", "noticeProvided", True),
+    ("high-impact-review-not-independent-rejected", "reviewIndependent", True),
+    ("appeal-record-without-state-change-rejected", "remedyStateChanged", True),
+])
+def test_named_negative_condition_is_decisive(name, field, passing_value):
+    vector = json.loads((ROOT / "tests" / "behavioural" / (name + ".json")).read_text())
+    assert vector["expectedValid"] is False
+
+    def verdict(payload):
+        result = subprocess.run([sys.executable, str(ROOT / "conformance-kit" / "reference_adapter.py")],
+                                input=json.dumps(payload), text=True, capture_output=True, check=True)
+        return json.loads(result.stdout)["valid"]
+
+    assert verdict(vector["input"]) is False
+    vector["input"][field] = passing_value
+    assert verdict(vector["input"]) is True

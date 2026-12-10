@@ -12,7 +12,9 @@
     ],
     "accountableParty": "o",
     "evidenceFresh": true,
-    "policyCurrent": false
+    "policyCurrent": false,
+    "receiptDigestMatches": true,
+    "replayed": false
   },
   "expectedValid": false
 }
