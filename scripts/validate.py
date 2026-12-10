@@ -5,6 +5,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 if FormatChecker().conforms('yesterday-ish', 'date-time') or FormatChecker().conforms('2026-12-10T12:00:00', 'date-time'):
     raise SystemExit('date-time format validation unavailable; install requirements-dev.txt')
 from version_identity import check_repository
+from audit_traceability import profile_mapping_errors
 ROOT=Path(__file__).resolve().parents[1]
 # The current report is generated at the end of this run. Seed only its
 # discoverable publication path for early documentation/status link checks.
@@ -504,6 +505,8 @@ add('EXP-COLLECTIVE-AUTHORITY',not collective_errors,'collective authority negat
 
 # Requirement-level assurance traceability
 trace=list(csv.DictReader((ROOT/'matrices/requirement-assurance-traceability.csv').open()))
+profile_errors=profile_mapping_errors(trace,{p.stem:load(p) for p in (ROOT/'profiles/manifests').glob('*.json')})
+add('TRC-PROFILE-MAPPING',not profile_errors,'matrix profile labels match authoritative manifests, including explicit none' if not profile_errors else '; '.join(profile_errors[:10]),'traceability')
 trace_ids=[r['requirement_id'] for r in trace]
 valid_dispositions={'behavioural-testable','structural-testable','observable','reviewable','procedural','mixed'}
 evidence_catalogue=load(ROOT/'implementation-reports/evidence-catalogue.json')

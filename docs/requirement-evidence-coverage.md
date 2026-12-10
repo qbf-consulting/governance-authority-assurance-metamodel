@@ -24,6 +24,8 @@ This is a **source-bound snapshot** of the existing [requirement-assurance trace
 - **104/190** requirements have at least one `test_ids` mapping. This is a reference count, **not** 104 independently proven requirements.
 - **91/190** have at least one linked test ID with a rejection/failure-oriented name (e.g. `rejected`, `invalid`, `fail-open`). This is a *naming-based inventory*, not a guarantee that every negative boundary has been exercised.
 - The matrix refers to **48 distinct test IDs**; the distinct-ID count is different from the number of executed behavioural checks reported by a particular validation run.
+- **38** testable requirements have no linked test ID (**23** behavioural, **15** structural). These are explicit evidence-reference gaps, not proof that the requirements are inapplicable.
+- **66** requirement IDs map to no current profile; the matrix now says `none` for those rows. The manifests govern profile obligations. This gap requires a versioned mapping decision, not an inferred Foundation obligation.
 
 ## How to interpret coverage
 

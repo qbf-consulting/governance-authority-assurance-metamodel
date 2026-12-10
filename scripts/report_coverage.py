@@ -19,7 +19,8 @@ def summary():
     ids = [item for row in rows for item in row["test_ids"].split(";") if item]
     linked = sum(bool(row["test_ids"].strip()) for row in rows)
     negative = sum(any(re.search(r"rejected|invalid|fail-open", item) for item in row["test_ids"].split(";")) for row in rows)
-    return {"total": len(rows), "categories": dict(category), "linked_requirements": linked, "negative_named_requirements": negative, "distinct_test_ids": len(set(ids))}
+    missing_testable = Counter(row["testability"] for row in rows if row["testability"] in {"behavioural-testable", "structural-testable"} and not row["test_ids"].strip())
+    return {"total": len(rows), "categories": dict(category), "linked_requirements": linked, "negative_named_requirements": negative, "distinct_test_ids": len(set(ids)), "testable_without_references": dict(missing_testable)}
 
 def check(summary):
     text = GUIDE.read_text(encoding="utf-8")
@@ -36,6 +37,7 @@ def check(summary):
         f"**{summary['linked_requirements']}/{summary['total']}**",
         f"**{summary['negative_named_requirements']}/{summary['total']}**",
         f"**{summary['distinct_test_ids']} distinct test IDs**",
+        f"**{sum(summary['testable_without_references'].values())}** testable requirements have no linked test ID (**{summary['testable_without_references'].get('behavioural-testable', 0)}** behavioural, **{summary['testable_without_references'].get('structural-testable', 0)}** structural)",
     ]:
         if required not in text:
             errors.append(f"coverage summary drift: {required}")

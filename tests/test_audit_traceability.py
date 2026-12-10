@@ -35,3 +35,15 @@ def test_missing_reference_is_explicit():
 def test_duplicate_requirement_fails():
     with pytest.raises(ValueError, match="duplicate"):
         module.audit([row("GAAM-X-004", ""), row("GAAM-X-004", "")], set())
+
+
+def test_profile_mapping_rejects_placeholder_and_missing_mapping():
+    manifests = {"foundation": {"requirements": ["GAAM-X-001"]}}
+    rows = [{"requirement_id": "GAAM-X-001", "profiles": "foundation"},
+            {"requirement_id": "GAAM-X-002", "profiles": "foundation-or-contextual"}]
+    errors = module.profile_mapping_errors(rows, manifests)
+    assert len(errors) == 1 and "manifests='none'" in errors[0]
+    rows[1]["profiles"] = "none"
+    assert not module.profile_mapping_errors(rows, manifests)
+    rows[0]["profiles"] = "none"
+    assert len(module.profile_mapping_errors(rows, manifests)) == 1
