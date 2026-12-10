@@ -1,0 +1,52 @@
+{
+  "id": "gaam:profile:trust-graph:0.10.0",
+  "type": "gaam-profile-manifest",
+  "version": "0.10.0",
+  "conformanceTargets": [
+    "registry",
+    "trust-graph-service"
+  ],
+  "requirements": [
+    "GAAM-REG-001",
+    "GAAM-REG-002",
+    "GAAM-REG-003",
+    "GAAM-REG-004",
+    "GAAM-REG-005",
+    "GAAM-REG-006",
+    "GAAM-MKT-001",
+    "GAAM-MKT-002",
+    "GAAM-MKT-003",
+    "GAAM-REL-001",
+    "GAAM-REL-002",
+    "GAAM-REL-003",
+    "GAAM-REL-004",
+    "GAAM-REL-005",
+    "GAAM-REL-006",
+    "GAAM-GRAPH-001",
+    "GAAM-GRAPH-002",
+    "GAAM-GRAPH-003",
+    "GAAM-GRAPH-004",
+    "GAAM-GRAPH-005",
+    "GAAM-GRAPH-006",
+    "GAAM-GRAPH-007",
+    "GAAM-GRAPH-008",
+    "GAAM-GRAPH-009"
+  ],
+  "requiredArtifacts": [
+    "conformance-claim",
+    "validation-report"
+  ],
+  "requiredEvidence": [
+    "requirement-traceability",
+    "test-results"
+  ],
+  "requiredTests": [
+    "profile-completeness",
+    "dependency-closure",
+    "schema-validation"
+  ],
+  "permittedExclusions": [],
+  "dependencies": [
+    "gaam:profile:foundation:0.10.0"
+  ]
+}
