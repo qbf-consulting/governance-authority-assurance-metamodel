@@ -74,7 +74,7 @@ GAAM is an independent specification. The [Trust Systems Meta-Model](https://git
 
 ## License
 
-See [LICENSE](LICENSE), [NOTICE](NOTICE.md) and [ATTRIBUTIONS](ATTRIBUTIONS.md).
+Specification and documentation are CC BY 4.0; code, schemas and executable tests are Apache-2.0. See the [licence allocation](LICENSE), [notice](NOTICE.md) and [attributions](ATTRIBUTIONS.md).
 
 ### Evidence-gated evolution
 

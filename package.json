@@ -1,6 +1,7 @@
 {
   "name": "governance-authority-assurance-metamodel",
   "private": true,
+  "license": "Apache-2.0",
   "version": "0.9.0",
   "description": "Publication validation tooling for GAAM.",
   "scripts": {
