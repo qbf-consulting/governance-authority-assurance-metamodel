@@ -1,3 +1,4 @@
 jsonschema>=4.18,<5
+rfc3339-validator>=0.1.4,<1
 PyYAML>=6,<7
 pytest>=8,<10

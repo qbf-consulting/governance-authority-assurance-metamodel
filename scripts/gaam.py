@@ -8,6 +8,8 @@ import subprocess
 import sys
 
 from jsonschema import Draft202012Validator, FormatChecker
+if FormatChecker().conforms('yesterday-ish', 'date-time') or FormatChecker().conforms('2026-12-10T12:00:00', 'date-time'):
+    raise SystemExit('date-time format validation unavailable; install requirements-dev.txt')
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "schemas"
@@ -35,7 +37,7 @@ def emit(command, checks):
 
 
 def schema_check(instance, schema_path, check_id):
-    errors = sorted(Draft202012Validator(read_json(schema_path)).iter_errors(instance), key=lambda e: list(e.path))
+    errors = sorted(Draft202012Validator(read_json(schema_path), format_checker=FormatChecker()).iter_errors(instance), key=lambda e: list(e.path))
     return {
         "id": check_id,
         "status": "fail" if errors else "pass",

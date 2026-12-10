@@ -36,6 +36,8 @@ The manifest, adapter protocol and result schema are informative implementation 
 
 ## Version 2 experimental raw-artifact vectors
 
+The v1 reference adapter now treats omitted freshness, policy currency, digest-match, replay, parent authority/time, notice, independent review and remedy-state flags as unverified and returns `valid: false`. Existing v1 inputs that supplied only positive identity fields must supply those flags explicitly to obtain a positive reference result. These flags remain caller-supplied assertions: a positive v1 result does **not** verify a digest, freshness source, parent status, notice delivery or enforcement. Use the raw-artifact v2 suite for its narrower authority evaluation claim.
+
 Run `python scripts/gaam.py run-vectors --suite v2 python conformance-kit/reference_adapter.py`. V2 supplies a schema-valid authority artifact, explicit evaluation clock, requested effect and expected reason code. The runner validates v2 fixture shape before invoking the adapter and checks both verdict and reason. It deliberately does not pass the expected verdict, reason, or fixture ID to the adapter. Legacy v1 remains the default and uses its original payload contract. This reference adapter is not independent enforcement or conformance evidence. The v2 set initially exercises authority admission; delegation, aggregation, receipt proof and freshness semantics require separate contracts and cannot be considered covered by these fixtures.
 
 ## Package path and integrity validation
