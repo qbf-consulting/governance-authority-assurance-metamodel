@@ -12,6 +12,20 @@ PLACEHOLDERS = {"claim-level-evidence"}
 PORTABLE_CHECKS = {"package-integrity"}  # CLI check, not a behavioural fixture
 
 
+def profile_mapping_errors(rows, manifests):
+    """Compare derived matrix labels with the authoritative manifest mappings."""
+    mapped = {}
+    for slug, manifest in manifests.items():
+        for requirement in manifest["requirements"]:
+            mapped.setdefault(requirement, set()).add(slug)
+    errors = []
+    for row in rows:
+        expected = ";".join(sorted(mapped.get(row["requirement_id"], set()))) or "none"
+        if row["profiles"] != expected:
+            errors.append(f"{row['requirement_id']}: profiles={row['profiles']!r}; manifests={expected!r}")
+    return errors
+
+
 def audit(rows, vector_ids):
     seen = set()
     results = []
