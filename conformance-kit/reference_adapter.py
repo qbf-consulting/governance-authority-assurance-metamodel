@@ -50,21 +50,21 @@ def evaluate_legacy(x):
             return found
         has_cycle = any(cyclic(node, set(), set()) for node in graph)
         valid = (x.get("delegationPermitted") and set(x["childEffects"]) <= set(x["parentEffects"])
-                 and x.get("depth", 0) <= x.get("maxDepth", 0) and x.get("parentActive", True)
-                 and x.get("childWithinParentTime", True) and not has_cycle)
+                 and x.get("depth", 0) <= x.get("maxDepth", 0) and x.get("parentActive") is True
+                 and x.get("childWithinParentTime") is True and not has_cycle)
     elif "events" in x:
         seq = [event.get("sequence") for event in x["events"]]
         ids = [event.get("eventId") for event in x["events"] if event.get("eventId")]
         valid = bool(seq) and seq == sorted(seq) and len(seq) == len(set(seq)) and len(ids) == len(set(ids)) and x["events"][0].get("type") == "issued"
     elif "authorityId" in x or "policyId" in x:
         valid = (all([x.get("authorityId"), x.get("policyId"), x.get("evidenceIds"), x.get("assuranceIds"), x.get("accountableParty")])
-                 and x.get("evidenceFresh", True) and x.get("policyCurrent", True)
-                 and x.get("receiptDigestMatches", True) and not x.get("replayed", False))
+                 and x.get("evidenceFresh") is True and x.get("policyCurrent") is True
+                 and x.get("receiptDigestMatches") is True and x.get("replayed") is False)
     elif "evidencePresent" in x:
         ranks = {"self": 1, "reviewed": 2, "independent": 3}
         valid = x.get("evidencePresent") and x.get("withinValidity") and ranks.get(x.get("independence"), 0) >= ranks.get(x.get("requiredIndependence"), 0)
     elif "highImpact" in x:
-        valid = ((not x.get("highImpact")) or all([x.get("appealPath"), x.get("remedyPath"), x.get("affectedPartyAnalysis")])) and x.get("noticeProvided", True) and x.get("reviewIndependent", True) and x.get("remedyStateChanged", True)
+        valid = ((not x.get("highImpact")) or all([x.get("appealPath"), x.get("remedyPath"), x.get("affectedPartyAnalysis")])) and x.get("noticeProvided") is True and x.get("reviewIndependent") is True and x.get("remedyStateChanged") is True
     elif "stateFresh" in x:
         valid = (x.get("stateFresh") and x.get("authorityStatusKnown")) or (x.get("failurePolicy") == "fail-closed" and not x.get("effectAdmitted"))
     elif "selectedProfiles" in x:

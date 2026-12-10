@@ -2,6 +2,8 @@
 from pathlib import Path
 import json,re,csv,hashlib,sys,urllib.parse,yaml,subprocess
 from jsonschema import Draft202012Validator, FormatChecker
+if FormatChecker().conforms('yesterday-ish', 'date-time') or FormatChecker().conforms('2026-12-10T12:00:00', 'date-time'):
+    raise SystemExit('date-time format validation unavailable; install requirements-dev.txt')
 from version_identity import check_repository
 ROOT=Path(__file__).resolve().parents[1]
 # The current report is generated at the end of this run. Seed only its

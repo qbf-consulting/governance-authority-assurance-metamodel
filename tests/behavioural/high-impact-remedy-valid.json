@@ -5,6 +5,9 @@
     "highImpact": true,
     "appealPath": true,
     "remedyPath": true,
-    "affectedPartyAnalysis": true
+    "affectedPartyAnalysis": true,
+    "noticeProvided": true,
+    "reviewIndependent": true,
+    "remedyStateChanged": true
   }
 }
