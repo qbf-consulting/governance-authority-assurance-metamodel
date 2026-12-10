@@ -10,6 +10,8 @@
     ],
     "delegationPermitted": true,
     "depth": 3,
-    "maxDepth": 2
+    "maxDepth": 2,
+    "parentActive": true,
+    "childWithinParentTime": true
   }
 }

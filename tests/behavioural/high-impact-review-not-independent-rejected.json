@@ -7,7 +7,8 @@
     "remedyPath": "remedy",
     "affectedPartyAnalysis": "done",
     "noticeProvided": true,
-    "reviewIndependent": false
+    "reviewIndependent": false,
+    "remedyStateChanged": true
   },
   "expectedValid": false
 }

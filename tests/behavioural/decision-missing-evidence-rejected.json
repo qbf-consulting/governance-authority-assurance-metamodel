@@ -8,6 +8,10 @@
     "assuranceIds": [
       "a:1"
     ],
-    "accountableParty": "org:1"
+    "accountableParty": "org:1",
+    "evidenceFresh": true,
+    "policyCurrent": true,
+    "receiptDigestMatches": true,
+    "replayed": false
   }
 }
