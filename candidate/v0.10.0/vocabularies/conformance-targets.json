@@ -1,0 +1,126 @@
+{
+  "id": "gaam:conformance-targets:0.10.0",
+  "version": "0.10.0",
+  "status": "incomplete-candidate",
+  "targets": [
+    {
+      "id": "agent",
+      "description": "A governed software agent in its declared state and context.",
+      "profileClaimable": true
+    },
+    {
+      "id": "agent-platform",
+      "description": "A service operating or supervising governed agents.",
+      "profileClaimable": true
+    },
+    {
+      "id": "assurance-service",
+      "description": "A service issuing or evaluating contextual assurance.",
+      "profileClaimable": true
+    },
+    {
+      "id": "authority-service",
+      "description": "A service publishing or evaluating authority records.",
+      "profileClaimable": true
+    },
+    {
+      "id": "delegation-service",
+      "description": "A service issuing or evaluating delegations.",
+      "profileClaimable": true
+    },
+    {
+      "id": "framework",
+      "description": "A versioned governance framework and its controlled documents.",
+      "profileClaimable": true
+    },
+    {
+      "id": "governance-package",
+      "description": "A machine-actionable governance package under an identified framework.",
+      "profileClaimable": true
+    },
+    {
+      "id": "governed-system",
+      "description": "A system subject to the framework, including its monitoring controls.",
+      "profileClaimable": true
+    },
+    {
+      "id": "high-impact-system",
+      "description": "A governed system with high-impact effects.",
+      "profileClaimable": true
+    },
+    {
+      "id": "policy-engine",
+      "description": "A service evaluating declared policy and outcome semantics.",
+      "profileClaimable": true
+    },
+    {
+      "id": "registry",
+      "description": "A governed registry service with its recognition and status rules.",
+      "profileClaimable": true
+    },
+    {
+      "id": "runtime-enforcement-point",
+      "description": "An enforcement point applying governed decisions to effects.",
+      "profileClaimable": true
+    },
+    {
+      "id": "trust-graph-service",
+      "description": "A service publishing or evaluating governed trust relationships.",
+      "profileClaimable": true
+    },
+    {
+      "id": "authority-record",
+      "description": "An authority artifact, assessed within its issuing authority service.",
+      "profileClaimable": false,
+      "assessedWithin": "authority-service"
+    },
+    {
+      "id": "controlled-document",
+      "description": "A controlled document, assessed within a framework claim.",
+      "profileClaimable": false,
+      "assessedWithin": "framework"
+    },
+    {
+      "id": "decision-receipt",
+      "description": "A decision receipt, assessed within its runtime enforcement point.",
+      "profileClaimable": false,
+      "assessedWithin": "runtime-enforcement-point"
+    },
+    {
+      "id": "delegation-record",
+      "description": "A delegation artifact, assessed within its issuing delegation service.",
+      "profileClaimable": false,
+      "assessedWithin": "delegation-service"
+    },
+    {
+      "id": "effect",
+      "description": "A transaction or effect, assessed within its runtime enforcement point.",
+      "profileClaimable": false,
+      "assessedWithin": "runtime-enforcement-point"
+    },
+    {
+      "id": "evidence-package",
+      "description": "An evidence package, assessed within an assurance service.",
+      "profileClaimable": false,
+      "assessedWithin": "assurance-service"
+    },
+    {
+      "id": "governed-organisation",
+      "description": "A participating organisation, assessed within a framework claim.",
+      "profileClaimable": false,
+      "assessedWithin": "framework"
+    },
+    {
+      "id": "trust-decision",
+      "description": "A decision instance, assessed within its policy engine.",
+      "profileClaimable": false,
+      "assessedWithin": "policy-engine"
+    },
+    {
+      "id": "trust-graph",
+      "description": "A graph artifact, assessed within its trust-graph service.",
+      "profileClaimable": false,
+      "assessedWithin": "trust-graph-service"
+    }
+  ]
+}
