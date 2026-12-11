@@ -566,7 +566,7 @@ A framework may use one or more patterns:
 
 **GAAM-AUTH-009:** A framework MAY define emergency powers for containment, suspension or intervention.
 
-**GAAM-AUTH-008:** Emergency authority **MUST** be narrowly scoped, time-limited, attributable, reviewable and subject to post-event accountability.
+**GAAM-AUTH-008:** Emergency authority **MUST** be narrowly scoped, time-limited, attributable, subject to independent or otherwise conflict-controlled review and post-event accountability.
 
 ---
 
@@ -625,7 +625,7 @@ A **decision receipt** is a record sufficient to explain and reconstruct why a c
 - obligations and review route;
 - integrity protection.
 
-**GAAM-RUN-005:** Each consequential effect **MUST** produce or reference a decision receipt proportionate to the effect’s risk and accountability requirements.
+**GAAM-RUN-005:** Each consequential effect **MUST** produce a decision receipt or reference an existing receipt that identifies that effect and satisfies the applicable profile contents. The receipt **MUST** meet the effect’s declared risk and accountability requirements; a dangling reference is not a receipt.
 
 **GAAM-RUN-006:** A receipt **MUST NOT** expose confidential evidence beyond what is necessary for authorised audit, review or challenge.
 
@@ -912,7 +912,7 @@ An **affected party** is a person or organisation whose rights, interests, oppor
 
 ### 11.2 Notice and explanation
 
-**GAAM-RED-002:** Affected parties **SHOULD** receive notice of consequential decisions where lawful and practicable.
+**GAAM-RED-002:** Affected parties **SHOULD** receive notice of consequential decisions where lawful and practicable. For high-impact effects, affected parties **MUST** receive notice where lawful and practicable; a withheld or delayed notice **MUST** have a recorded legal or practical basis and an alternate review route.
 
 **GAAM-RED-003:** A framework **MUST** define the explanation information available for consequential decisions, including reason codes, applicable policy and review route.
 
@@ -1333,9 +1333,9 @@ These levels describe the evidence behind a scoped conformance claim. They are n
 
 **GAAM-SAFE-002:** A high-impact system **MUST** define interruption authority, degraded operation, safe failure, recovery and post-event review.
 
-**GAAM-SAFE-003:** Emergency authority **MUST** be time-bounded, purpose-bounded, attributable and subject to independent or otherwise conflict-controlled review.
+**GAAM-SAFE-003:** Emergency authority **MUST** be time-bounded, purpose-bounded, attributable and subject to independent or otherwise conflict-controlled review. This restates the review condition in GAAM-AUTH-008; the same evidence is assessed for both IDs.
 
-**GAAM-APR-001:** A consequential effect **MUST** identify affected-party notice, explanation, challenge, review and remedy arrangements proportionate to the effect.
+**GAAM-APR-001:** A consequential effect **MUST** identify affected-party notice, explanation, challenge, review and remedy arrangements proportionate to the effect. Identifying an arrangement does not establish delivery of notice under GAAM-RED-002.
 
 **GAAM-APR-002:** A review mechanism **MUST** have practical authority to suspend, reverse, correct or remediate an outcome.
 
