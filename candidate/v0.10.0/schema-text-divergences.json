@@ -1,0 +1,27 @@
+{
+  "purpose": "Candidate tracking of verified historical schema/text mismatches; not a waiver or a complete v0.10.0 schema parity claim",
+  "sourceReview": "https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135",
+  "entries": [
+    {
+      "id": "R13-delegation-originating-principal",
+      "historicalEdition": "0.9.0",
+      "historicalSchema": "schemas/delegation.schema.json",
+      "candidateSchema": "candidate/v0.10.0/schemas/delegation.schema.json",
+      "field": "originatingPrincipal",
+      "requirement": "GAAM-DEL-004",
+      "observation": "The closed historical schema has no field; the draft schema requires it.",
+      "disposition": "Draft correction only; historical artifacts retain their original validation contract."
+    },
+    {
+      "id": "R13-receipt-reason-codes",
+      "historicalEdition": "0.9.0",
+      "historicalSchema": "schemas/decision-receipt.schema.json",
+      "candidateSchema": "candidate/v0.10.0/schemas/decision-receipt.schema.json",
+      "field": "reasonCodes",
+      "requirement": "GAAM-OUT-003",
+      "observation": "The closed historical schema has no field; the draft schema requires it.",
+      "disposition": "Draft correction only; remaining receipt semantics and executable evidence are pending."
+    }
+  ],
+  "remaining": "R13 identifies additional artifacts and field mismatches; the full canonical v0.10.0 schema set and machine-readable implementation report contract are not yet available."
+}

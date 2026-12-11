@@ -23,6 +23,8 @@ At the transition, the first release of a v0.10.0 normative edition will also be
 
 ## Rollout boundary
 
+During a candidate assessment, record newly encountered schema/text conflicts in the narrative implementation report as `knownDivergences`, with the exact edition, schema identifier, requirement, restrictive interpretation and effect on the claim. The [candidate register](schema-text-divergences.json) contains two verified historical examples, not a complete parity audit. The frozen machine-readable implementation-report schema is fixed to edition 0.9.0 and has no `knownDivergences` field; do not add it to a v0.9.0 JSON report or claim that such a report is a v0.10.0 assessment. A versioned report contract is part of the remaining migration work.
+
 Maintain v0.9.0 evaluation for historical claims while piloting v0.10.0 on isolated artifacts. Never interpret a v0.9.0 profile identifier as the new obligation set. Treat a draft validator's positive result as structural evidence only. Publish a final cross-edition mapping, release notes and recovery procedure when the complete v0.10.0 release is validated. Existing evidence may be reused only after its subject, edition, configuration, time, provenance and applicability are re-established; otherwise request fresh evidence.
 
 ## Not ready for operational migration
