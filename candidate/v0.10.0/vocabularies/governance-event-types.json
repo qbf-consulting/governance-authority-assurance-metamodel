@@ -1,0 +1,24 @@
+{
+  "id": "gaam:governance-event-types:0.10.0",
+  "version": "0.10.0",
+  "values": [
+    "issued",
+    "accepted",
+    "activated",
+    "restricted",
+    "suspended",
+    "revoked",
+    "expired",
+    "superseded",
+    "terminated",
+    "contested",
+    "remediated",
+    "appeal-submitted",
+    "appeal-decided",
+    "remedy-initiated",
+    "remedy-completed"
+  ],
+  "status": "incomplete-candidate",
+  "effectiveDate": "2026-07-16",
+  "extensionPolicy": "closed-until-governed-registration"
+}
