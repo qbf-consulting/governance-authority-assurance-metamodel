@@ -8,6 +8,8 @@ normative_status: "Incomplete candidate; no v0.10.0 claim yet"
 
 **Current publication:** specification edition v0.9.0, distribution v0.9.5. **Proposed:** v0.10.0 Candidate, incomplete and not claimable. Keep v0.9.0 artifacts and evidence under their original identifiers for historical interpretation.
 
+At the transition, the first release of a v0.10.0 normative edition will also be distribution v0.10.0, with semantic and canonical artifact versions v0.10.0. Later maintenance patches may carry the unchanged v0.10.0 edition and must display both numbers. The release workflow checks this identity boundary; the rest of the versioned validators and publication pipeline still need migration before the draft can be promoted.
+
 | Consumer surface | Proposed change | Migration action |
 |---|---|---|
 | Profile claims | Eight v0.10.0 manifest IDs change obligation coverage; 66 formerly unprofiled source IDs are mapped and additional draft IDs exist. | Reassess the target against the new mapping and issue a new claim with fresh evidence. Do not relabel an old claim. |

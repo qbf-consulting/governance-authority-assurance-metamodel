@@ -14,10 +14,18 @@ def check_identity(release, specification, current_index, status, version):
         problems.append("VERSION differs from Candidate release")
     if release.get("normativeVersion")!=distribution or release.get("candidateBaseline")!=distribution:
         problems.append("legacy Candidate release identity mismatch")
-    if release.get("normativeChange") is False and edition!=baseline:
-        problems.append("maintenance release edition differs from semantic baseline")
-    if release.get("normativeChange") is False and canonical!=baseline:
-        problems.append("maintenance release changes frozen canonical artifact version")
+    if release.get("normativeChange") is True:
+        if not (edition==distribution==baseline==canonical):
+            problems.append("new normative edition must align with its initial distribution, semantic baseline and canonical artifact version")
+    elif release.get("normativeChange") is False:
+        if edition!=baseline:
+            problems.append("maintenance release edition differs from semantic baseline")
+        if canonical!=baseline:
+            problems.append("maintenance release changes frozen canonical artifact version")
+        if isinstance(distribution,str) and distribution.split(".")[:2]!=edition.split(".")[:2]:
+            problems.append("maintenance distribution crosses the normative edition minor line")
+    else:
+        problems.append("normativeChange must be explicitly true or false")
     if f"**Version:** {edition}" not in specification:
         problems.append("normative document title version differs from specificationEdition")
     if f"permalink: /specification/gaam-v{edition}/" not in specification:
