@@ -1,0 +1,56 @@
+{
+  "id": "urn:example:package:parameters",
+  "type": "gaam-governance-package",
+  "gaamVersion": "0.10.0",
+  "frameworkId": "urn:example:framework:parameter-demo",
+  "status": "draft",
+  "profiles": [
+    "gaam:profile:foundation:0.10.0"
+  ],
+  "artifacts": [
+    {
+      "id": "urn:example:artifact:parameter-declaration",
+      "path": "declared-parameters.json",
+      "mediaType": "application/json",
+      "sha256": "78da70d7af7e5c0789aca354a79b53b781f3c961eae60025d702fbdee351bcf1"
+    }
+  ],
+  "schemas": [
+    "declared-parameters.schema.json"
+  ],
+  "vocabularies": [
+    "declared-parameters.json"
+  ],
+  "integrity": {
+    "algorithm": "sha-256",
+    "manifest": "illustrative-not-a-proof"
+  },
+  "parameterDeclarations": {
+    "frameworkId": "urn:example:framework:parameter-demo",
+    "version": "0.10.0",
+    "effectClasses": [
+      {
+        "id": "high-impact-payment",
+        "impact": "high",
+        "parameters": {
+          "maxStatusAge": 30,
+          "maxEvidenceAge": 300,
+          "receiptLevel": "full",
+          "responseTimeTarget": 86400,
+          "maxDelegationDepth": 1,
+          "reassessmentTriggers": [
+            "delegation-revoked",
+            "policy-changed"
+          ],
+          "failureMode": "deny"
+        },
+        "requirementParameters": {
+          "GAAM-EVID-002": {
+            "value": "source-plus-transformations",
+            "assessmentRule": "Reject if issuer, source or transformation chain is absent."
+          }
+        }
+      }
+    ]
+  }
+}

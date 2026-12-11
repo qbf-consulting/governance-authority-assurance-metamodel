@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/gaam-package.schema.json",
+  "title": "GAAM Candidate Governance Package",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "gaamVersion",
+    "status",
+    "profiles",
+    "artifacts",
+    "schemas",
+    "vocabularies",
+    "integrity",
+    "frameworkId",
+    "parameterDeclarations"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "const": "gaam-governance-package"
+    },
+    "gaamVersion": {
+      "const": "0.10.0"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "superseded",
+        "archived"
+      ]
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "gaam:profile:foundation:0.10.0",
+          "gaam:profile:trust-graph:0.10.0",
+          "gaam:profile:machine-actionable-governance:0.10.0",
+          "gaam:profile:continuous-assurance:0.10.0",
+          "gaam:profile:runtime-governance:0.10.0",
+          "gaam:profile:delegated-authority:0.10.0",
+          "gaam:profile:agentic-systems:0.10.0",
+          "gaam:profile:high-impact-systems:0.10.0"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "mediaType",
+          "sha256"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+          },
+          "mediaType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "schemas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "vocabularies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "manifest"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "sha-256"
+        },
+        "manifest": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "frameworkId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameterDeclarations": {
+      "$ref": "declared-parameters.schema.json"
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^https?://[^ ]+$"
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
