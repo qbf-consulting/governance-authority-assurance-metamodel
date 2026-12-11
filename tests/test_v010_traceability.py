@@ -22,7 +22,7 @@ def inputs():
 
 def test_candidate_catalogue_matches_draft_and_does_not_claim_verification():
     data = module.build(*inputs())
-    assert len(data["requirements"]) == 203
+    assert len(data["requirements"]) == 204
     assert data["testableWithoutExecutableReference"] >= 13
     assert all(not row["requirementSpecificallyVerified"] for row in data["requirements"])
     time = next(row for row in data["requirements"] if row["id"] == "GAAM-TIME-003")
@@ -53,3 +53,12 @@ def test_enumerated_claim_contents_are_retained_in_catalogue():
     row = next(r for r in data["requirements"] if r["id"] == "GAAM-CONF-007")
     assert "subject identifier" in row["wording"]
     assert "withdrawal mechanism" in row["wording"]
+
+
+def test_compound_requirement_is_atomic_and_language_guidance_is_distinct():
+    data = module.build(*inputs())
+    rows = {row["id"]: row for row in data["requirements"]}
+    assert "SHOULD" not in rows["GAAM-GF-004"]["wording"]
+    assert "RFC 5646" in rows["GAAM-GF-025"]["wording"]
+    assert "foundation" in rows["GAAM-GF-025"]["profiles"]
+    assert "missing element fails the whole requirement" in module.SOURCE.read_text()

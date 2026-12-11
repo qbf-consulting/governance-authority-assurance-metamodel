@@ -14,6 +14,7 @@ FROZEN = ROOT / "matrices" / "requirement-assurance-traceability.csv"
 OUTPUT = BASE / "requirement-traceability.json"
 NEW_TESTABILITY = {
     "GAAM-EFF-003": "mixed",
+    "GAAM-GF-025": "structural-testable",
     **{f"GAAM-TIME-{n:03}": "behavioural-testable" for n in range(1, 5)},
     "GAAM-RUN-010": "behavioural-testable", "GAAM-RUN-011": "behavioural-testable",
     **{f"GAAM-AGT-{n:03}": "mixed" for n in range(23, 26)},

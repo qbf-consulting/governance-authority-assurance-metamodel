@@ -990,7 +990,7 @@
     {
       "id": "GAAM-GF-004",
       "section": "4.2 Primary Document",
-      "wording": "The framework **MUST** identify its official language or languages and SHOULD use RFC 5646 (BCP 47) language tags.",
+      "wording": "The framework **MUST** identify its official language or languages.",
       "profiles": [
         "foundation"
       ],
@@ -1000,6 +1000,20 @@
       "requirementSpecificallyVerified": false,
       "evidenceState": "not-established",
       "gapIssue": null
+    },
+    {
+      "id": "GAAM-GF-025",
+      "section": "4.2 Primary Document",
+      "wording": "The framework **SHOULD** use RFC 5646 (BCP 47) language tags for its official languages.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
     },
     {
       "id": "GAAM-GF-005",
@@ -3411,10 +3425,10 @@
     }
   ],
   "counts": {
-    "not-established": 99,
+    "not-established": 100,
     "reference-only": 104
   },
-  "testableWithoutExecutableReference": 51,
+  "testableWithoutExecutableReference": 52,
   "limitations": [
     "Fixture links are associations, not requirement-specific executable assertions.",
     "Candidate schema and scope tests do not establish independent implementation or runtime authorization.",
