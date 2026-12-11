@@ -1,0 +1,15 @@
+{
+  "id": "gaam:declared-parameters:0.10.0",
+  "version": "0.10.0",
+  "status": "incomplete-candidate",
+  "extensionPolicy": "requirement-scoped",
+  "parameters": [
+    {"name": "maxStatusAge", "unit": "seconds", "usedBy": ["GAAM-RUN-003", "GAAM-RUN-011", "GAAM-TIME-004"]},
+    {"name": "maxEvidenceAge", "unit": "seconds", "usedBy": ["GAAM-EVID-003", "GAAM-TIME-004"]},
+    {"name": "receiptLevel", "unit": "enum", "usedBy": ["GAAM-RUN-005", "GAAM-OUT-003"]},
+    {"name": "responseTimeTarget", "unit": "seconds", "usedBy": ["GAAM-RED-006"]},
+    {"name": "maxDelegationDepth", "unit": "count", "usedBy": ["GAAM-DEL-011"]},
+    {"name": "reassessmentTriggers", "unit": "event-list", "usedBy": ["GAAM-AGT-002"]},
+    {"name": "failureMode", "unit": "enum", "usedBy": ["GAAM-RUN-002"]}
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/declared-parameters.schema.json",
+  "title": "Candidate effect-class parameter declarations",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["frameworkId", "version", "effectClasses"],
+  "properties": {
+    "frameworkId": {"type": "string", "minLength": 1},
+    "version": {"const": "0.10.0"},
+    "effectClasses": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "impact", "parameters"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "impact": {"enum": ["ordinary", "high"]},
+          "parameters": {
+            "type": "object", "additionalProperties": false,
+            "required": ["maxStatusAge", "maxEvidenceAge", "receiptLevel", "failureMode"],
+            "properties": {
+              "maxStatusAge": {"type": "integer", "minimum": 0},
+              "maxEvidenceAge": {"type": "integer", "minimum": 0},
+              "receiptLevel": {"enum": ["minimal", "full"]},
+              "responseTimeTarget": {"type": "integer", "minimum": 1},
+              "maxDelegationDepth": {"type": "integer", "minimum": 0},
+              "reassessmentTriggers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+              "failureMode": {"enum": ["deny", "suspend", "route-for-review", "restrict", "continue"]}
+            }
+          },
+          "requirementParameters": {
+            "type": "object", "propertyNames": {"pattern": "^GAAM-[A-Z]+-[0-9]{3}$"},
+            "additionalProperties": {
+              "type": "object", "additionalProperties": false,
+              "required": ["value", "assessmentRule"],
+              "properties": {
+                "value": {"type": ["string", "number", "boolean"], "minLength": 1},
+                "assessmentRule": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        },
+        "if": {"properties": {"impact": {"const": "high"}}, "required": ["impact"]},
+        "then": {
+          "properties": {
+            "parameters": {
+              "properties": {
+                "receiptLevel": {"const": "full"},
+                "failureMode": {"enum": ["deny", "suspend", "route-for-review"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

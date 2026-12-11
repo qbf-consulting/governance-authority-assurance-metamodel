@@ -154,6 +154,19 @@ def main():
         errors.append("dependency claim profile enum differs from manifests")
     if set(dependencies["target"].get("enum", [])) != expected_targets:
         errors.append("dependency claim target enum differs from vocabulary")
+    parameter_base = ROOT / "candidate" / "v0.10.0"
+    parameter_schema = json.loads((parameter_base / "schemas/declared-parameters.schema.json").read_text())
+    Draft202012Validator.check_schema(parameter_schema)
+    registry = json.loads((parameter_base / "vocabularies/declared-parameters.json").read_text())
+    names = [entry.get("name") for entry in registry.get("parameters", [])]
+    defined = set(parameter_schema["properties"]["effectClasses"]["items"]["properties"]["parameters"]["properties"])
+    if registry.get("version") != "0.10.0" or set(names) != defined or len(names) != len(defined):
+        errors.append("declared parameter registry/schema mismatch")
+    for entry in registry.get("parameters", []):
+        if not set(entry.get("usedBy", [])) <= set(ids):
+            errors.append(f"parameter {entry.get('name')}: unknown requirement")
+    example = json.loads((parameter_base / "examples/declared-parameters.json").read_text())
+    errors.extend(f"parameter example: {error.message}" for error in Draft202012Validator(parameter_schema).iter_errors(example))
     if errors:
         for error in errors:
             print(error)

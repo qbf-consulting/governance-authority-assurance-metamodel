@@ -158,7 +158,8 @@
     "GAAM-RISK-005",
     "GAAM-SAFE-004",
     "GAAM-CONF-010",
-    "GAAM-SEC-003"
+    "GAAM-SEC-003",
+    "GAAM-GF-030"
   ],
   "requiredArtifacts": [
     "conformance-claim",
