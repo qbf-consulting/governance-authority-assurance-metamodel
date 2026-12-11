@@ -46,3 +46,7 @@ A v0.10.0 package now carries an effect-class declaration with the same framewor
 ## Versioned authority, assurance, runtime and profile schemas
 
 The v0.10.0 schemas for these four artifact families use distinct identifiers. An authority assertion now carries a typed `structuredScope`; a runtime envelope identifies its framework, principal, effect class and parameter declaration. These fields are new candidate requirements for structural intake, so historical v0.9.0 artifacts cannot be mechanically relabelled. Assessments must still resolve the actual source authority, policy, state and applicable declaration before effect admission.
+
+## Raw authority-path comparison
+
+The v0.10.0 example comparator requires both parent authority and child delegation artifacts and explicit bounded periods. It refuses nonempty opaque scope fields, unknown scope dimensions and a child that outlives or widens the parent. It does not establish that the parent source is legitimate, the external status is current or the requested effect is admissible under policy and context. Consumers must retain these separate checks and must not turn `partialPathConsistent` into `permit`.

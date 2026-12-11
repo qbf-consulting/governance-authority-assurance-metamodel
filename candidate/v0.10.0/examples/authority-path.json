@@ -1,0 +1,68 @@
+{
+  "authority": {
+    "id": "a1",
+    "type": "authority",
+    "gaamVersion": "0.10.0",
+    "authoritySource": "org1",
+    "issuer": "org1",
+    "subject": "p1",
+    "permittedEffects": [
+      "pay"
+    ],
+    "scope": {},
+    "structuredScope": {
+      "effects": [
+        "pay"
+      ],
+      "resources": [
+        "vendor-a"
+      ],
+      "valueCeiling": {
+        "amount": "100",
+        "currency": "USD"
+      }
+    },
+    "status": "active",
+    "effectiveFrom": "2026-12-10T12:00:00Z",
+    "effectiveUntil": "2026-12-10T13:00:00Z",
+    "revocationAuthority": "org1",
+    "accountableParties": [
+      "org1"
+    ]
+  },
+  "delegation": {
+    "id": "d1",
+    "type": "delegation",
+    "parentAuthority": "a1",
+    "delegator": "p1",
+    "delegate": "agent1",
+    "originatingPrincipal": "p1",
+    "delegatedScope": {},
+    "structuredScope": {
+      "effects": [
+        "pay"
+      ],
+      "resources": [
+        "vendor-a"
+      ],
+      "valueCeiling": {
+        "amount": "50",
+        "currency": "USD"
+      }
+    },
+    "redelegation": "prohibited",
+    "status": "active",
+    "effectiveFrom": "2026-12-10T12:05:00Z",
+    "effectiveUntil": "2026-12-10T12:30:00Z",
+    "propagation": "immediate",
+    "accountableParties": [
+      "p1"
+    ],
+    "acceptance": {
+      "by": "agent1",
+      "at": "2026-12-10T12:05:00Z"
+    }
+  },
+  "at": "2026-12-10T12:10:00Z",
+  "effect": "pay"
+}
