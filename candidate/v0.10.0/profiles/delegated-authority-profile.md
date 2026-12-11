@@ -26,7 +26,7 @@ This profile defines the GAAM requirements for **delegated authority** conforman
 
 The versioned v0.10.0 machine-readable manifest is authoritative for the profile mapping: [`manifests/delegated-authority.json`](manifests/delegated-authority.json).
 
-This profile maps **32 normative requirements**. Implementations SHALL satisfy every mapped requirement unless a future profile version declares a specific permitted exclusion.
+This profile maps **33 normative requirements**. Implementations SHALL satisfy every mapped requirement unless a future profile version declares a specific permitted exclusion.
 
 ## Required artifacts
 

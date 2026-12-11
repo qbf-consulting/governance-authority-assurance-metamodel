@@ -21,3 +21,11 @@ def test_duplicate_section_and_late_normative_obligation_fail():
     assert any("out of order" in e for e in module.check_structure(duplicate))
     late = text + "\n**GAAM-TEST-999:** A late obligation **MUST** fail.\n"
     assert any("after informative annexes" in e for e in module.check_structure(late))
+
+
+def test_untagged_normative_statement_fails_candidate_validation():
+    text = module.SOURCE.read_text()
+    altered = text.replace("**GAAM-GF-016:** The framework MUST state", "The framework MUST state")
+    assert any("UNTAGGED-NORMATIVE" in e for e in module.check_structure(altered))
+    altered = text.replace("**GAAM-INV-008:** A governance package MUST", "A governance package MUST")
+    assert any("UNTAGGED-NORMATIVE" in e for e in module.check_structure(altered))

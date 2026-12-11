@@ -104,7 +104,7 @@ Normative requirements are assigned stable identifiers in the form `GAAM-<SECTIO
 
 A **governed entity** is any person, organisation, public authority, software system, agent, device, service, registry, credential, record, policy artifact, evidence artifact or other object to which governance requirements apply.
 
-A governed entity may be a legal person, a technical component or an informational artifact. The classification of an entity MUST NOT be used to obscure the person or organisation accountable for its operation.
+**GAAM-CORE-006:** A governed entity may be a legal person, a technical component or an informational artifact. The classification of an entity MUST NOT be used to obscure the person or organisation accountable for its operation.
 
 **GAAM-CORE-001:** A governance framework **MUST** identify the classes of governed entities within its scope.
 
@@ -145,7 +145,7 @@ Agent classes may include:
 
 A **role** is a context-specific capacity in which an actor participates.
 
-A role may carry authority, obligations, eligibility requirements and prohibitions. Roles are not identities and SHOULD be separable from the actors that hold them.
+**GAAM-CORE-007:** A role may carry authority, obligations, eligibility requirements and prohibitions. Roles are not identities and SHOULD be separable from the actors that hold them.
 
 **GAAM-CORE-005:** A role definition **MUST** specify the conditions under which the role is assigned, activated, suspended, transferred and terminated.
 
@@ -232,7 +232,7 @@ A signed, registered or credentialed assertion is not necessarily true, relevant
 
 **Evidence** is information or an artifact used to support or challenge a claim, authority, verification result, assessment, decision or outcome.
 
-Evidence attributes SHOULD include:
+**GAAM-EVID-005:** Evidence attributes SHOULD include:
 
 - producer or issuer;
 - subject;
@@ -274,7 +274,7 @@ Assurance may be organisational, component-level, configuration-level, delegatio
 
 A **trust decision** is a contextual determination made under policy about whether and under what conditions an effect should be allowed, denied, restricted, suspended, degraded or routed for review.
 
-A trust decision SHOULD identify:
+**GAAM-DEC-005:** A trust decision SHOULD identify:
 
 - decision-maker;
 - decision context;
@@ -357,11 +357,11 @@ A **governance event** is an event that changes governance-relevant state. Examp
 
 ## 3. Relationship model
 
-A governance framework may represent relationships as graph edges, registry records, credentials, agreements, policy records or other artifacts. Regardless of representation, each governed relationship SHOULD have a typed semantic meaning.
+**GAAM-REL-007:** A governance framework may represent relationships as graph edges, registry records, credentials, agreements, policy records or other artifacts. Regardless of representation, each governed relationship SHOULD have a typed semantic meaning.
 
 ### 3.1 Required relationship properties
 
-A governed relationship SHOULD identify:
+**GAAM-REL-008:** A governed relationship SHOULD identify:
 
 - relationship type;
 - source and target;
@@ -384,7 +384,7 @@ A governed relationship SHOULD identify:
 
 ### 3.2 Canonical relationship classes
 
-A framework MAY extend the following classes:
+**GAAM-REL-009:** A framework MAY extend the following classes:
 
 | Relationship | Meaning |
 |---|---|
@@ -434,15 +434,15 @@ A **governance framework** is a versioned set of human-readable and machine-acti
 
 ### 4.2 Primary Document
 
-The Primary Document is the authoritative entry point for the governance framework. It MUST contain the sections specified below or provide authoritative references to controlled documents containing the required content.
+**GAAM-GF-013:** The Primary Document is the authoritative entry point for the governance framework. It MUST contain the sections specified below or provide authoritative references to controlled documents containing the required content.
 
 #### 4.2.1 Introduction
 
-The Introduction SHOULD orient readers to the ecosystem, problem, governance context and intended use.
+**GAAM-GF-014:** The Introduction SHOULD orient readers to the ecosystem, problem, governance context and intended use.
 
 #### 4.2.2 Terminology and notation
 
-The Primary Document MUST define normative-language conventions, glossary sources and representation conventions.
+**GAAM-GF-015:** The Primary Document MUST define normative-language conventions, glossary sources and representation conventions.
 
 #### 4.2.3 Localisation
 
@@ -454,31 +454,31 @@ The Primary Document MUST define normative-language conventions, glossary source
 
 #### 4.2.4 Purpose and scope
 
-The framework MUST state its purpose, governed entities, affected parties, consequential effects, interactions, artifacts, jurisdictions and exclusions.
+**GAAM-GF-016:** The framework MUST state its purpose, governed entities, affected parties, consequential effects, interactions, artifacts, jurisdictions and exclusions.
 
 #### 4.2.5 Governance topology
 
-The framework MUST describe whether governance is centralised, hierarchical, federated, polycentric, decentralised, peer-based or hybrid.
+**GAAM-GF-017:** The framework MUST describe whether governance is centralised, hierarchical, federated, polycentric, decentralised, peer-based or hybrid.
 
 **GAAM-GF-006:** The framework **MUST** identify where decision rights, enforcement powers, revision powers and emergency powers reside.
 
 #### 4.2.6 Governing authority
 
-The framework MUST identify each governing authority, its legal or institutional identity, jurisdiction, mandate, persistent identifier, contact route and decision rights.
+**GAAM-GF-018:** The framework MUST identify each governing authority, its legal or institutional identity, jurisdiction, mandate, persistent identifier, contact route and decision rights.
 
 **GAAM-GF-007:** Where no single governing authority exists, the framework **MUST** identify the authority topology and the process by which valid governance decisions are formed.
 
 #### 4.2.7 Administering authority
 
-Where administration is delegated, the framework MUST identify the administering authority, delegated functions, retained powers, oversight and termination conditions.
+**GAAM-GF-019:** Where administration is delegated, the framework MUST identify the administering authority, delegated functions, retained powers, oversight and termination conditions.
 
 #### 4.2.8 Authority model
 
-The Primary Document MUST state how authority originates, is represented, delegated, verified, suspended, revoked, contested and recognised across domains.
+**GAAM-GF-020:** The Primary Document MUST state how authority originates, is represented, delegated, verified, suspended, revoked, contested and recognised across domains.
 
 #### 4.2.9 Trust-decision model
 
-The Primary Document MUST describe how relying parties or decision services combine authority, policy, evidence, status, assurance, risk and context to form decisions.
+**GAAM-GF-021:** The Primary Document MUST describe how relying parties or decision services combine authority, policy, evidence, status, assurance, risk and context to form decisions.
 
 #### 4.2.10 Agentic applicability declaration
 
@@ -486,21 +486,21 @@ The Primary Document MUST describe how relying parties or decision services comb
 
 #### 4.2.11 Accountability and redress model
 
-The Primary Document MUST identify accountable parties, review routes, appeal channels, emergency contacts, remedy powers and applicable time limits.
+**GAAM-GF-022:** The Primary Document MUST identify accountable parties, review routes, appeal channels, emergency contacts, remedy powers and applicable time limits.
 
 #### 4.2.12 Governance-state publication
 
-The framework SHOULD publish current operational state, including active version, deprecated versions, recognised extensions, active authorities, suspended participants, withdrawn accreditations, status endpoints, policy endpoints and dispute channels.
+**GAAM-GF-023:** The framework SHOULD publish current operational state, including active version, deprecated versions, recognised extensions, active authorities, suspended participants, withdrawn accreditations, status endpoints, policy endpoints and dispute channels.
 
 **GAAM-GF-009:** Governance state required for a runtime decision **MUST** be discoverable, authenticated and sufficiently current for the decision context.
 
 #### 4.2.13 Objectives and principles
 
-Objectives MUST be achievable within the framework’s authority. Principles MUST guide requirements but MUST NOT contain directly testable normative provisions.
+**GAAM-GF-024:** Objectives MUST be achievable within the framework’s authority. Principles MUST guide requirements but MUST NOT contain directly testable normative provisions.
 
 #### 4.2.14 General requirements
 
-General Requirements apply across the framework. They SHOULD include responsible use, regulatory compliance, conduct, cross-document consistency and governance of machine-actionable artifacts.
+**GAAM-GF-026:** General Requirements apply across the framework. They SHOULD include responsible use, regulatory compliance, conduct, cross-document consistency and governance of machine-actionable artifacts.
 
 #### 4.2.15 Revisions
 
@@ -512,13 +512,13 @@ General Requirements apply across the framework. They SHOULD include responsible
 
 #### 4.2.16 Extensions and recognition
 
-The framework MUST state whether extensions are permitted and how they are registered, activated, suspended, deactivated and communicated.
+**GAAM-GF-027:** The framework MUST state whether extensions are permitted and how they are registered, activated, suspended, deactivated and communicated.
 
-The framework SHOULD also define recognition of independent peer frameworks without requiring hierarchical extension.
+**GAAM-GF-028:** The framework SHOULD also define recognition of independent peer frameworks without requiring hierarchical extension.
 
 #### 4.2.17 Schedule of Controlled Documents
 
-The Schedule MUST identify each controlled document, exact version, authority, purpose, applicability, status and conformance relevance.
+**GAAM-GF-029:** The Schedule MUST identify each controlled document, exact version, authority, purpose, applicability, status and conformance relevance.
 
 ---
 
@@ -542,7 +542,7 @@ A framework may use one or more patterns:
 
 ### 5.2 Delegation lifecycle
 
-A delegation lifecycle SHOULD include proposal, issuance, acceptance, activation, invocation, monitoring, suspension, revocation, expiry, renewal and archival.
+**GAAM-DEL-014:** A delegation lifecycle SHOULD include proposal, issuance, acceptance, activation, invocation, monitoring, suspension, revocation, expiry, renewal and archival.
 
 **GAAM-DEL-007:** A delegation **MUST NOT** become active before required acceptance, registration, verification or other activation conditions are met.
 
@@ -564,7 +564,7 @@ A delegation lifecycle SHOULD include proposal, issuance, acceptance, activation
 
 ### 5.5 Emergency authority
 
-A framework MAY define emergency powers for containment, suspension or intervention.
+**GAAM-AUTH-009:** A framework MAY define emergency powers for containment, suspension or intervention.
 
 **GAAM-AUTH-008:** Emergency authority **MUST** be narrowly scoped, time-limited, attributable, reviewable and subject to post-event accountability.
 
@@ -576,7 +576,7 @@ A framework MAY define emergency powers for containment, suspension or intervent
 
 A **runtime governance envelope** is the set of governance information evaluated before and, where necessary, during an effect.
 
-It SHOULD include:
+**GAAM-RUN-012:** It SHOULD include:
 
 - proposed effect;
 - requesting actor;
@@ -599,7 +599,9 @@ It SHOULD include:
 
 ### 6.2 Decision outcomes
 
-The base outcome tokens are `permit`, `deny`, `permit-with-conditions`, `restrict`, `suspend`, `require-additional-evidence`, `require-additional-approval`, `route-for-review` and `terminate` (GAAM-OUT-002). `restrict` includes degrading capability. `permit-with-conditions` admits an effect only after its stated conditions are enforced; `restrict` admits only the constrained effect. All other tokens withhold admission until a new valid decision authorises an effect. `terminate` additionally stops ongoing activity. An enforcement point **MUST NOT** interpret a pending review or evidence request as permission.
+The base outcome tokens are `permit`, `deny`, `permit-with-conditions`, `restrict`, `suspend`, `require-additional-evidence`, `require-additional-approval`, `route-for-review` and `terminate` (GAAM-OUT-002). `restrict` includes degrading capability. `permit-with-conditions` admits an effect only after its stated conditions are enforced; `restrict` admits only the constrained effect. All other tokens withhold admission until a new valid decision authorises an effect. `terminate` additionally stops ongoing activity.
+
+**GAAM-RUN-014:** An enforcement point **MUST NOT** interpret a pending review or evidence request as permission.
 
 **GAAM-RUN-004:** Outcome semantics **MUST** be unambiguous to the enforcement point.
 
@@ -607,7 +609,7 @@ The base outcome tokens are `permit`, `deny`, `permit-with-conditions`, `restric
 
 A **decision receipt** is a record sufficient to explain and reconstruct why a consequential effect was allowed, denied, restricted, suspended or routed for review.
 
-A receipt SHOULD identify:
+**GAAM-RUN-013:** A receipt SHOULD identify:
 
 - receipt identifier;
 - decision time;
@@ -733,7 +735,7 @@ A trust graph is not itself a universal source of truth. Different relying parti
 
 ### 8.2 Node classes
 
-A framework SHOULD identify permitted node classes, which may include:
+**GAAM-GRAPH-011:** A framework SHOULD identify permitted node classes, which may include:
 
 - persons;
 - organisations;
@@ -751,7 +753,7 @@ A framework SHOULD identify permitted node classes, which may include:
 
 ### 8.3 Edge classes
 
-A framework MUST define the semantics of edge classes it relies upon. Identity, authority, delegation, recognition, accreditation, assurance, accountability, dependency, prohibition, suspension and revocation MUST remain distinguishable.
+**GAAM-GRAPH-010:** A framework MUST define the semantics of edge classes it relies upon. Identity, authority, delegation, recognition, accreditation, assurance, accountability, dependency, prohibition, suspension and revocation MUST remain distinguishable.
 
 ### 8.4 Graph provenance and integrity
 
@@ -793,7 +795,7 @@ A **registry** is a governed service or dataset that records and makes discovera
 
 ### 8.9 Graph security
 
-A framework SHOULD address:
+**GAAM-GRAPH-012:** A framework SHOULD address:
 
 - sybil attacks;
 - graph poisoning;
@@ -812,7 +814,7 @@ A framework SHOULD address:
 
 ### 9.1 Assurance forms
 
-A framework MAY recognise:
+**GAAM-ASSUR-012:** A framework MAY recognise:
 
 - organisational assurance;
 - service assurance;
@@ -828,7 +830,7 @@ A framework MAY recognise:
 
 ### 9.2 Assurance providers
 
-The framework SHOULD define assessors, auditors, accreditors, certifiers, monitoring services and assurance consumers where applicable.
+**GAAM-ASSUR-013:** The framework SHOULD define assessors, auditors, accreditors, certifiers, monitoring services and assurance consumers where applicable.
 
 **GAAM-ASSUR-006:** Assurance providers **MUST** disclose material conflicts of interest and the basis of their competence and authority.
 
@@ -862,9 +864,9 @@ Observability may include logs, metrics, traces, status signals, policy decision
 
 ### 10.1 Risk model
 
-A framework MUST maintain a risk model covering threats to purpose, objectives, rights, operations, market integrity and public interest.
+**GAAM-RISK-004:** A framework MUST maintain a risk model covering threats to purpose, objectives, rights, operations, market integrity and public interest.
 
-Risk analysis SHOULD consider:
+**GAAM-RISK-005:** Risk analysis SHOULD consider:
 
 - affected actors and non-participants;
 - severity, likelihood and reversibility;
@@ -894,7 +896,7 @@ Risk analysis SHOULD consider:
 
 ### 10.4 Safety controls
 
-Safety controls MAY include capability restriction, sandboxing, dual control, rate limits, value limits, geographic restrictions, mandatory review, reversible execution and emergency suspension.
+**GAAM-SAFE-004:** Safety controls MAY include capability restriction, sandboxing, dual control, rate limits, value limits, geographic restrictions, mandatory review, reversible execution and emergency suspension.
 
 **GAAM-RISK-003:** Controls relied upon to prevent high-impact effects **MUST** be testable or auditable and linked to accountable owners.
 
@@ -936,83 +938,83 @@ Remedies may include correction, reversal, restoration, deletion, explanation, r
 
 ## 12. Controlled documents
 
-Each controlled-document category MAY contain one or more documents. Applicability depends on the framework profiles claimed. A framework MUST explain the omission of any category required by an applicable profile.
+**GAAM-CDOC-020:** Each controlled-document category MAY contain one or more documents. Applicability depends on the framework profiles claimed. A framework MUST explain the omission of any category required by an applicable profile.
 
 ### 12.1 Glossary
 
-The Glossary SHOULD define all ambiguous terms and SHOULD distinguish normative definitions from explanatory notes.
+**GAAM-CDOC-001:** The Glossary SHOULD define all ambiguous terms and SHOULD distinguish normative definitions from explanatory notes.
 
 ### 12.2 Governance and institutional requirements
 
-This category MUST define constituting authority, governing bodies, decision rights, operating rules, conflicts of interest, enforcement, sanctions, revision governance and dispute authority.
+**GAAM-CDOC-002:** This category MUST define constituting authority, governing bodies, decision rights, operating rules, conflicts of interest, enforcement, sanctions, revision governance and dispute authority.
 
 ### 12.3 Risk, safety and impact requirements
 
-This category MUST define risk methodology, threat and harm taxonomy, risk ownership, controls, residual risk, monitoring and treatment.
+**GAAM-CDOC-003:** This category MUST define risk methodology, threat and harm taxonomy, risk ownership, controls, residual risk, monitoring and treatment.
 
 ### 12.4 Authority and delegation requirements
 
-Required for the Delegated Authority and Agentic Systems Profiles. It MUST define authority sources, scope, delegation records, lineage, redelegation, acceptance, revocation, propagation and accountability.
+**GAAM-CDOC-004:** Required for the Delegated Authority and Agentic Systems Profiles. It MUST define authority sources, scope, delegation records, lineage, redelegation, acceptance, revocation, propagation and accountability.
 
 ### 12.5 Agent lifecycle and operational control
 
-Required for the Agentic Systems Profile. It MUST define registration, activation, configuration, material change, tool access, memory governance, monitoring, suspension, compromise response and retirement.
+**GAAM-CDOC-005:** Required for the Agentic Systems Profile. It MUST define registration, activation, configuration, material change, tool access, memory governance, monitoring, suspension, compromise response and retirement.
 
 ### 12.6 Business and market-integrity requirements
 
-This category SHOULD define value exchanges, incentives, sustainability, conflicts of interest, liability allocation, anti-competitive recognition, assurance shopping, registry capture and market manipulation.
+**GAAM-CDOC-006:** This category SHOULD define value exchanges, incentives, sustainability, conflicts of interest, liability allocation, anti-competitive recognition, assurance shopping, registry capture and market manipulation.
 
 ### 12.7 Technical interoperability requirements
 
-This category MUST identify external technical specifications, profiles, discovery methods, status mechanisms, test suites and interoperability requirements without redefining protocol details.
+**GAAM-CDOC-007:** This category MUST identify external technical specifications, profiles, discovery methods, status mechanisms, test suites and interoperability requirements without redefining protocol details.
 
 ### 12.8 Information trust requirements
 
-This category MUST address information security, availability, processing integrity, confidentiality and privacy. It SHOULD address data minimisation, retention, purpose limitation and provenance.
+**GAAM-CDOC-008:** This category MUST address information security, availability, processing integrity, confidentiality and privacy. It SHOULD address data minimisation, retention, purpose limitation and provenance.
 
 ### 12.9 Evidence, provenance and traceability requirements
 
-Required for Machine-Actionable, Agentic, Trust Graph, Continuous Assurance and High-Impact Profiles. It MUST define evidence classes, provenance, integrity, freshness, retention, disclosure and decision reconstruction.
+**GAAM-CDOC-009:** Required for Machine-Actionable, Agentic, Trust Graph, Continuous Assurance and High-Impact Profiles. It MUST define evidence classes, provenance, integrity, freshness, retention, disclosure and decision reconstruction.
 
 ### 12.10 Trust graph and recognition requirements
 
-Required for the Decentralised Trust Graph Profile. It MUST define node and edge semantics, path evaluation, provenance, conflicts, negative assertions, derived values, recognition and graph security.
+**GAAM-CDOC-010:** Required for the Decentralised Trust Graph Profile. It MUST define node and edge semantics, path evaluation, provenance, conflicts, negative assertions, derived values, recognition and graph security.
 
 ### 12.11 Registry and discovery requirements
 
-Required where registries are authoritative or relied upon. It MUST define record authority, lifecycle, discovery, status, correction, federation, history and operator obligations.
+**GAAM-CDOC-011:** Required where registries are authoritative or relied upon. It MUST define record authority, lifecycle, discovery, status, correction, federation, history and operator obligations.
 
 ### 12.12 Trust assurance and certification requirements
 
-This category SHOULD define assessment schemes, assessors, accreditors, certifiers, trust marks, evidence and appeals.
+**GAAM-CDOC-012:** This category SHOULD define assessment schemes, assessors, accreditors, certifiers, trust marks, evidence and appeals.
 
 ### 12.13 Continuous assurance and observability requirements
 
-Required for the Continuous Assurance Profile. It MUST define monitoring sources, controls, freshness, thresholds, drift, incident signals, suspension and gaps.
+**GAAM-CDOC-013:** Required for the Continuous Assurance Profile. It MUST define monitoring sources, controls, freshness, thresholds, drift, incident signals, suspension and gaps.
 
 ### 12.14 Human oversight and intervention requirements
 
-Required where human oversight is a control. It MUST define actors, timing, evidence, authority, intervention power, workload, conflicts and review quality.
+**GAAM-CDOC-014:** Required where human oversight is a control. It MUST define actors, timing, evidence, authority, intervention power, workload, conflicts and review quality.
 
 ### 12.15 Inclusion, equitability and accessibility requirements
 
-This category MUST address access, usability, accommodation, language, digital exclusion and impacts upon vulnerable or marginalised groups.
+**GAAM-CDOC-015:** This category MUST address access, usability, accommodation, language, digital exclusion and impacts upon vulnerable or marginalised groups.
 
 ### 12.16 Incident response, dispute and redress requirements
 
-Required for Agentic, Trust Graph, Continuous Assurance and High-Impact Profiles. It MUST define reporting, triage, containment, preservation, investigation, notification, correction, appeal, remedy and restoration.
+**GAAM-CDOC-016:** Required for Agentic, Trust Graph, Continuous Assurance and High-Impact Profiles. It MUST define reporting, triage, containment, preservation, investigation, notification, correction, appeal, remedy and restoration.
 
 ### 12.17 Legal agreements
 
-This category MUST identify governed parties, applicable law, obligations, liability, enforcement, dispute resolution and relationship to the framework.
+**GAAM-CDOC-017:** This category MUST identify governed parties, applicable law, obligations, liability, enforcement, dispute resolution and relationship to the framework.
 
 ### 12.18 Cross-framework interoperability and conflict requirements
 
-Required where external frameworks are recognised. It MUST define recognition scope, policy mapping, assurance equivalence, conflicts, refusal, withdrawal and dispute coordination.
+**GAAM-CDOC-018:** Required where external frameworks are recognised. It MUST define recognition scope, policy mapping, assurance equivalence, conflicts, refusal, withdrawal and dispute coordination.
 
 ### 12.19 Machine-actionable governance artifacts
 
-Required for the Machine-Actionable Governance Profile. It MUST define governance packages, schemas, policy artifacts, status endpoints, validation, integrity, versioning and normative precedence.
+**GAAM-CDOC-019:** Required for the Machine-Actionable Governance Profile. It MUST define governance packages, schemas, policy artifacts, status endpoints, validation, integrity, versioning and normative precedence.
 
 ---
 
@@ -1020,7 +1022,7 @@ Required for the Machine-Actionable Governance Profile. It MUST define governanc
 
 A **machine-actionable governance package** is a versioned and integrity-protected set of artifacts that allows software to discover and evaluate applicable governance state.
 
-A package SHOULD include:
+**GAAM-MAG-006:** A package SHOULD include:
 
 - framework identifier and version;
 - profile claims;
@@ -1211,7 +1213,7 @@ Evidence may include document review, automated tests, assessment reports, opera
 
 ### 15.4 Exceptions and compensating controls
 
-A framework MAY permit exceptions where an equivalent or stronger outcome is achieved.
+**GAAM-CONF-010:** A framework MAY permit exceptions where an equivalent or stronger outcome is achieved.
 
 **GAAM-CONF-005:** Exceptions **MUST** identify the requirement, rationale, authority, duration, risk, compensating control and review date.
 
@@ -1239,7 +1241,7 @@ These levels describe the evidence behind a scoped conformance claim. They are n
 
 ## 16. Security, privacy and resilience considerations
 
-Governance infrastructure is itself a target for compromise and capture. Frameworks SHOULD address:
+**GAAM-SEC-003:** Governance infrastructure is itself a target for compromise and capture. Frameworks SHOULD address:
 
 - key and credential compromise;
 - unauthorised policy changes;
@@ -1354,18 +1356,20 @@ Governance infrastructure is itself a target for compromise and capture. Framewo
 
 ## 18. Artifact precedence and candidate invariants
 
-When GAAM artifacts conflict, the normative specification governs substantive meaning; normative JSON Schemas govern machine-readable structure; controlled vocabularies govern enumerated terms; profile manifests govern declared profile composition; and conformance tests provide evidence without redefining the specification. A schema that is less constraining than normative text does not waive the text's obligation; the mismatch is a schema defect. A schema that is more constraining applies to machine-readable artifacts, subject to correction through the governed change process. An implementation encountering an unrecorded divergence **MUST** apply the more restrictive reading and record the source versions, affected requirement and schema paths, interpretation and impact in the narrative of its implementation report under `knownDivergences`. A text-based interpretation does not turn an artifact that fails its applicable schema into a passing structural result. Known historical examples and draft status are recorded in the [schema/text divergence register](schema-text-divergences.json); this candidate rule does not revise the frozen v0.9.0 edition.
+When GAAM artifacts conflict, the normative specification governs substantive meaning; normative JSON Schemas govern machine-readable structure; controlled vocabularies govern enumerated terms; profile manifests govern declared profile composition; and conformance tests provide evidence without redefining the specification. A schema that is less constraining than normative text does not waive the text's obligation; the mismatch is a schema defect. A schema that is more constraining applies to machine-readable artifacts, subject to correction through the governed change process.
+
+**GAAM-DIV-001:** An implementation encountering an unrecorded divergence **MUST** apply the more restrictive reading and record the source versions, affected requirement and schema paths, interpretation and impact in the narrative of its implementation report under `knownDivergences`. A text-based interpretation does not turn an artifact that fails its applicable schema into a passing structural result. Known historical examples and draft status are recorded in the [schema/text divergence register](schema-text-divergences.json); this candidate rule does not revise the frozen v0.9.0 edition.
 
 The following candidate invariants apply across profiles where the relevant capability is present:
 
-1. Authority MUST originate from an identifiable authority source and MUST remain within its declared scope and effective period.
-2. Delegation MUST NOT enlarge authority, bypass a prohibition, exceed redelegation permission or obscure the originating principal.
-3. Suspension, expiry and revocation MUST be evaluated before an effect is authorised and MUST propagate to dependent authority where the governing policy requires it.
-4. A trust decision MUST identify the authority, policy, evidence and assurance state used to reach the outcome.
-5. A consequential effect MUST be traceable to a decision receipt and an accountable party.
-6. High-impact operation MUST provide an appeal path, remedy path and affected-party evidence appropriate to the claimed profile.
-7. A conformance claim MUST NOT represent structural validation as behavioural assurance or self-assessment as independent assessment.
-8. A governance package MUST be rejected when required artifacts, integrity evidence or profile dependencies are absent or inconsistent.
+**GAAM-INV-001:** Authority MUST originate from an identifiable authority source and MUST remain within its declared scope and effective period.
+**GAAM-INV-002:** Delegation MUST NOT enlarge authority, bypass a prohibition, exceed redelegation permission or obscure the originating principal.
+**GAAM-INV-003:** Suspension, expiry and revocation MUST be evaluated before an effect is authorised and MUST propagate to dependent authority where the governing policy requires it.
+**GAAM-INV-004:** A trust decision MUST identify the authority, policy, evidence and assurance state used to reach the outcome.
+**GAAM-INV-005:** A consequential effect MUST be traceable to a decision receipt and an accountable party.
+**GAAM-INV-006:** High-impact operation MUST provide an appeal path, remedy path and affected-party evidence appropriate to the claimed profile.
+**GAAM-INV-007:** A conformance claim MUST NOT represent structural validation as behavioural assurance or self-assessment as independent assessment.
+**GAAM-INV-008:** A governance package MUST be rejected when required artifacts, integrity evidence or profile dependencies are absent or inconsistent.
 
 ## 19. References
 

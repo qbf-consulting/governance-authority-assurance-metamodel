@@ -15,6 +15,12 @@ OUTPUT = BASE / "requirement-traceability.json"
 NEW_TESTABILITY = {
     "GAAM-EFF-003": "mixed",
     "GAAM-GF-025": "structural-testable",
+    **{f"GAAM-CDOC-{n:03}": "structural-testable" for n in range(1, 21)},
+    **{f"GAAM-INV-{n:03}": "mixed" for n in range(1, 9)},
+    "GAAM-GRAPH-010": "mixed", "GAAM-RISK-004": "structural-testable",
+    "GAAM-DIV-001": "mixed",
+    **{rid: "mixed" for rid in ['GAAM-CORE-006', 'GAAM-CORE-007', 'GAAM-EVID-005', 'GAAM-DEC-005', 'GAAM-REL-007', 'GAAM-REL-008', 'GAAM-REL-009', 'GAAM-DEL-014', 'GAAM-AUTH-009', 'GAAM-RUN-012', 'GAAM-RUN-013', 'GAAM-GRAPH-011', 'GAAM-GRAPH-012', 'GAAM-ASSUR-012', 'GAAM-ASSUR-013', 'GAAM-RISK-005', 'GAAM-SAFE-004', 'GAAM-MAG-006', 'GAAM-CONF-010', 'GAAM-SEC-003', 'GAAM-RUN-014']},
+    **{f"GAAM-GF-{n:03}": "structural-testable" for n in list(range(13, 25)) + list(range(26, 30))},
     **{f"GAAM-TIME-{n:03}": "behavioural-testable" for n in range(1, 5)},
     "GAAM-RUN-010": "behavioural-testable", "GAAM-RUN-011": "behavioural-testable",
     **{f"GAAM-AGT-{n:03}": "mixed" for n in range(23, 26)},

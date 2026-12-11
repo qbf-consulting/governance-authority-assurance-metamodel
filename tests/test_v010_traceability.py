@@ -3,6 +3,7 @@ import copy
 import csv
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -22,7 +23,7 @@ def inputs():
 
 def test_candidate_catalogue_matches_draft_and_does_not_claim_verification():
     data = module.build(*inputs())
-    assert len(data["requirements"]) == 204
+    assert len(data["requirements"]) == 272
     assert data["testableWithoutExecutableReference"] >= 13
     assert all(not row["requirementSpecificallyVerified"] for row in data["requirements"])
     time = next(row for row in data["requirements"] if row["id"] == "GAAM-TIME-003")
@@ -62,3 +63,31 @@ def test_compound_requirement_is_atomic_and_language_guidance_is_distinct():
     assert "RFC 5646" in rows["GAAM-GF-025"]["wording"]
     assert "foundation" in rows["GAAM-GF-025"]["profiles"]
     assert "missing element fails the whole requirement" in module.SOURCE.read_text()
+
+
+def test_primary_document_sections_have_mapped_ids():
+    data = module.build(*inputs())
+    section = module.SOURCE.read_text().split("### 4.2 Primary Document", 1)[1].split("## 5.", 1)[0]
+    lines = [line for line in section.splitlines() if re.search(r"\b(?:MUST|SHOULD)\b", line)]
+    assert all(re.search(r"\*\*GAAM-GF-\d+:\*\*", line) for line in lines)
+    assert len({row["id"] for row in data["requirements"] if row["id"].startswith("GAAM-GF-")}) == 29
+
+
+def test_controlled_document_and_invariant_obligations_are_indexed():
+    data = module.build(*inputs())
+    text = module.SOURCE.read_text()
+    for start, end in [("## 12. Controlled documents", "## 13."),
+                       ("The following candidate invariants apply", "## 19.")]:
+        section = text.split(start, 1)[1].split(end, 1)[0]
+        assert all(re.search(r"\*\*GAAM-[A-Z]+-\d+:\*\*", line)
+                   for line in section.splitlines() if re.search(r"\b(?:MUST|SHOULD|MAY)\b", line))
+    ids = {row["id"] for row in data["requirements"]}
+    assert {f"GAAM-INV-{n:03}" for n in range(1, 9)} <= ids
+    assert {f"GAAM-CDOC-{n:03}" for n in range(1, 21)} <= ids
+
+
+def test_remaining_normative_keywords_have_an_id_at_the_statement():
+    text = module.SOURCE.read_text().split("## 2. Core metamodel", 1)[1]
+    lines = [(n, line) for n, line in enumerate(text.splitlines(), 1)
+             if re.search(r"\b(?:MUST|SHALL|SHOULD|MAY)\b", line)]
+    assert all(re.match(r"\*\*GAAM-[A-Z]+-\d+:\*\*", line) for _, line in lines)

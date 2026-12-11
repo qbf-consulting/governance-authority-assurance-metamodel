@@ -18,7 +18,7 @@ HOMES = {
     "runtime-governance": {"RUN"},
 }
 FOUNDATION = {"GF", "EVID", "DEC", "EFF", "CTX", "EVT", "HARM",
-              "RISK", "RED", "SEC", "PRIV", "RES", "PROF", "PCOMP", "TIME"}
+              "CORE", "RISK", "CDOC", "INV", "DIV", "RED", "SEC", "PRIV", "RES", "PROF", "PCOMP", "TIME"}
 
 
 def check_structure(specification):
@@ -26,6 +26,11 @@ def check_structure(specification):
     errors = []
     if sections != [str(n) for n in range(1, 20)]:
         errors.append("numbered specification sections are missing, repeated or out of order")
+    normative_body = specification.split("## 2. Core metamodel", 1)[-1]
+    for number, line in enumerate(normative_body.splitlines(), 1):
+        if re.search(r"\b(?:MUST|MUST NOT|SHALL|SHALL NOT|SHOULD|SHOULD NOT|MAY)\b", line):
+            if not re.match(r"^\*\*GAAM-[A-Z]+-\d+:\*\*", line):
+                errors.append(f"UNTAGGED-NORMATIVE: body line {number}")
     if "## Annex A." not in specification:
         errors.append("missing first annex")
     elif re.search(r"\*\*GAAM-[A-Z]+-\d+:\*\*", specification.split("## Annex A.", 1)[1]):

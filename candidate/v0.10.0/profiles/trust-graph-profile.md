@@ -26,7 +26,7 @@ This profile defines the GAAM requirements for **trust graph** conformance targe
 
 The versioned v0.10.0 machine-readable manifest is authoritative for the profile mapping: [`manifests/trust-graph.json`](manifests/trust-graph.json).
 
-This profile maps **24 normative requirements**. Implementations SHALL satisfy every mapped requirement unless a future profile version declares a specific permitted exclusion.
+This profile maps **30 normative requirements**. Implementations SHALL satisfy every mapped requirement unless a future profile version declares a specific permitted exclusion.
 
 ## Required artifacts
 
