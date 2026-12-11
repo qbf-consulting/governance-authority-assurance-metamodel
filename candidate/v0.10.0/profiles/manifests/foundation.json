@@ -97,7 +97,10 @@
     "GAAM-TIME-001",
     "GAAM-TIME-002",
     "GAAM-TIME-003",
-    "GAAM-TIME-004"
+    "GAAM-TIME-004",
+    "GAAM-CONF-007",
+    "GAAM-CONF-008",
+    "GAAM-CONF-009"
   ],
   "requiredArtifacts": [
     "conformance-claim",
