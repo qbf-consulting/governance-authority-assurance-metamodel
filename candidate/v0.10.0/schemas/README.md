@@ -2,6 +2,8 @@
 
 These incomplete schemas derive from the informative `experimental/v0.10.0` extensions and have distinct candidate `$id` values. They do not replace `schemas/` or create a claimable normative edition.
 
+Each draft artifact admits an optional `extensions` object keyed by absolute HTTP(S) IRIs. Unknown extensions are data only: consumers must not use them to alter core scope, status, outcome, or conformance decisions. Top-level unknown fields still fail. This is a bounded candidate encoding of the extension model, not a registry, an endorsement of an extension's semantics, or a complete R14 disposition.
+
 Delegation requires a principal, structured effect scope, and an effective end or termination condition. Active delegation requires acceptance and an accountable party. Bounded propagation carries a maximum delay. Exact scope intersection, parent status, effective intervals and agent state binding still require a governed evaluator; an opaque `delegatedScope` remains for migration but cannot establish attenuation.
 
 Receipts represent an effect, actor, principal, policy version, reason codes, evidence, assurance, integrity statement and status observations. An admitting outcome additionally requires an effect digest, validity end, use count and nonce. `permit-with-conditions` requires nonempty conditions. **JSON Schema does not check a digest, authenticate its issuer, compare times, atomically count uses, or prevent replay.** An in-package digest alone is never proof of authenticity.

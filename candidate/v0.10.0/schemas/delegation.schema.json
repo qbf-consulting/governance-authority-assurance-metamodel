@@ -213,6 +213,14 @@
     "delegateStateDigest": {
       "type": "string",
       "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^https?://[^\\s/?#]+(?:/[^\\s#]*)?$"
+      },
+      "additionalProperties": true
     }
   },
   "additionalProperties": false,
