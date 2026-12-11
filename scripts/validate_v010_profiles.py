@@ -21,6 +21,18 @@ FOUNDATION = {"GF", "EVID", "DEC", "EFF", "CTX", "EVT", "HARM",
               "RISK", "RED", "SEC", "PRIV", "RES", "PROF", "PCOMP", "TIME"}
 
 
+def check_structure(specification):
+    sections = re.findall(r"^## (\d+)\. ", specification, re.MULTILINE)
+    errors = []
+    if sections != [str(n) for n in range(1, 20)]:
+        errors.append("numbered specification sections are missing, repeated or out of order")
+    if "## Annex A." not in specification:
+        errors.append("missing first annex")
+    elif re.search(r"\*\*GAAM-[A-Z]+-\d+:\*\*", specification.split("## Annex A.", 1)[1]):
+        errors.append("normative requirement appears after informative annexes")
+    return errors
+
+
 def check_profiles(specification, manifests, pages, frozen=None, targets=None):
     ids = re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", specification)
     errors = []
@@ -96,6 +108,7 @@ def main():
              for p in PROFILE_DIR.glob("*-profile.md")}
     ids = re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", SOURCE.read_text())
     errors = check_profiles(SOURCE.read_text(), manifests, pages, FROZEN.read_text(), json.loads(TARGETS.read_text()))
+    errors.extend(check_structure(SOURCE.read_text()))
     # The v0.9 schema is a structural check only; v0.10 semantics live in the
     # candidate validator until a versioned schema and specification are ready.
     schema = json.loads((ROOT / "schemas" / "profile-manifest.schema.json").read_text())
