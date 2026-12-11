@@ -94,7 +94,7 @@ The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **
 
 ### 1.5 Conformance notation
 
-Normative requirements are assigned stable identifiers in the form `GAAM-<SECTION>-<NUMBER>`. A governance framework MAY restate a requirement in a controlled document, but it MUST preserve the requirement identifier or provide a traceable mapping.
+Normative requirements are assigned stable identifiers in the form `GAAM-<SECTION>-<NUMBER>`. A governance framework may restate a requirement in a controlled document while preserving its identifier or providing a traceable mapping. A requirement enumerating elements is satisfied only when every applicable element is satisfied; a missing element fails the whole requirement. Implementation reports may reference elements as `GAAM-X-NNN.a`, `.b`, and so on in list order, but those references do not create separately claimable requirements.
 
 ---
 
@@ -446,7 +446,9 @@ The Primary Document MUST define normative-language conventions, glossary source
 
 #### 4.2.3 Localisation
 
-**GAAM-GF-004:** The framework **MUST** identify its official language or languages and SHOULD use RFC 5646 (BCP 47) language tags.
+**GAAM-GF-004:** The framework **MUST** identify its official language or languages.
+
+**GAAM-GF-025:** The framework **SHOULD** use RFC 5646 (BCP 47) language tags for its official languages.
 
 **GAAM-GF-005:** Where multiple official versions exist, the framework **MUST** define how inconsistencies are resolved.
 
