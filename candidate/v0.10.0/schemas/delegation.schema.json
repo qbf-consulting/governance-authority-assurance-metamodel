@@ -187,6 +187,15 @@
               "pattern": "^[A-Z]{3}$"
             }
           }
+        },
+        "timeWindow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "end"],
+          "properties": {
+            "start": {"type": "string", "format": "date-time"},
+            "end": {"type": "string", "format": "date-time"}
+          }
         }
       },
       "required": [
