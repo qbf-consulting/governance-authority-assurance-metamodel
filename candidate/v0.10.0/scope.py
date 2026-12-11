@@ -6,16 +6,24 @@ source authority, status, identity, time, policy and the requested effect.
 """
 import json
 import sys
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 
 SCHEMA = json.loads((Path(__file__).parent / "schemas" / "delegation.schema.json").read_text())
-SCOPE_VALIDATOR = Draft202012Validator(SCHEMA["properties"]["structuredScope"])
+SCOPE_VALIDATOR = Draft202012Validator(SCHEMA["properties"]["structuredScope"], format_checker=FormatChecker())
 SET_DIMENSIONS = ("effects", "resources", "purposes", "jurisdictions")
-SUPPORTED = set(SET_DIMENSIONS) | {"valueCeiling"}
+SUPPORTED = set(SET_DIMENSIONS) | {"valueCeiling", "timeWindow"}
+
+
+def instant(value):
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("offset required")
+    return parsed.astimezone(timezone.utc)
 
 
 def attenuates(parent, child):
@@ -42,6 +50,16 @@ def attenuates(parent, child):
                 return False, "SCOPE_AMPLIFIED"
         except (InvalidOperation, TypeError):
             return False, "INVALID_SCOPE"
+    if "timeWindow" in parent:
+        try:
+            p_start, p_end = (instant(parent["timeWindow"][key]) for key in ("start", "end"))
+            c_start, c_end = (instant(child["timeWindow"][key]) for key in ("start", "end"))
+        except (ValueError, TypeError):
+            return False, "INVALID_SCOPE"
+        if p_start >= p_end or c_start >= c_end:
+            return False, "INVALID_SCOPE"
+        if c_start < p_start or c_end > p_end:
+            return False, "SCOPE_AMPLIFIED"
     return True, "ATTENUATED"
 
 

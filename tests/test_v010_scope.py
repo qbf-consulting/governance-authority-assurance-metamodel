@@ -66,3 +66,34 @@ def test_missing_parent_is_indeterminate():
     output = subprocess.run([sys.executable, str(CLI)], input=json.dumps({"child": base()}),
                             text=True, capture_output=True, check=True)
     assert json.loads(output.stdout) == {"attenuates": False, "reason": "INDETERMINATE"}
+
+
+def test_time_window_uses_instants_and_half_open_bounds():
+    parent = base()
+    parent["timeWindow"] = {"start": "2026-12-11T10:00:00Z", "end": "2026-12-11T12:00:00Z"}
+    child = base()
+    child["timeWindow"] = {"start": "2026-12-11T15:30:00+05:30", "end": "2026-12-11T17:30:00+05:30"}
+    assert evaluate(parent, child) == {"attenuates": True, "reason": "ATTENUATED"}
+    child["timeWindow"]["end"] = "2026-12-11T12:00:01Z"
+    assert evaluate(parent, child) == {"attenuates": False, "reason": "SCOPE_AMPLIFIED"}
+
+
+def test_time_window_rejects_invalid_or_ambiguous_intervals():
+    parent = base()
+    parent["timeWindow"] = {"start": "2026-12-11T10:00:00Z", "end": "2026-12-11T12:00:00Z"}
+    for start, end, reason in (
+        ("2026-12-11T09:59:59Z", "2026-12-11T11:00:00Z", "SCOPE_AMPLIFIED"),
+        ("2026-12-11T12:00:00Z", "2026-12-11T12:00:00Z", "INVALID_SCOPE"),
+        ("2026-12-11T11:00:00Z", "2026-12-11T10:00:00Z", "INVALID_SCOPE"),
+        ("2026-12-11T11:00:00", "2026-12-11T11:30:00Z", "INVALID_SCOPE"),
+        ("yesterday-ish", "2026-12-11T11:30:00Z", "INVALID_SCOPE"),
+    ):
+        child = base()
+        child["timeWindow"] = {"start": start, "end": end}
+        assert evaluate(parent, child) == {"attenuates": False, "reason": reason}
+    child = base()
+    child["timeWindow"] = dict(parent["timeWindow"])
+    parent["timeWindow"]["end"] = parent["timeWindow"]["start"]
+    assert evaluate(parent, child) == {"attenuates": False, "reason": "INVALID_SCOPE"}
+    del child["timeWindow"]
+    assert evaluate(parent, child) == {"attenuates": False, "reason": "INCOMPARABLE_DIMENSIONS"}
