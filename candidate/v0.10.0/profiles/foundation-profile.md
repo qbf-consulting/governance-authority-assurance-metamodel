@@ -25,7 +25,7 @@ This profile defines the GAAM requirements for **foundation** conformance target
 
 The versioned v0.10.0 machine-readable manifest is authoritative for the profile mapping: [`manifests/foundation.json`](manifests/foundation.json).
 
-This profile maps **92 normative requirements**. Implementations SHALL satisfy every mapped requirement unless a future profile version declares a specific permitted exclusion.
+This profile maps **95 normative requirements**. Implementations SHALL satisfy every mapped requirement unless a future profile version declares a specific permitted exclusion.
 
 ## Required artifacts
 

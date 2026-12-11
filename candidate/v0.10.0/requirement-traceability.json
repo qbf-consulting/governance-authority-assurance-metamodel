@@ -1,0 +1,3423 @@
+{
+  "candidateEdition": "0.10.0",
+  "sourceEdition": "0.9.0",
+  "status": "mapping-and-reference-audit-only",
+  "requirements": [
+    {
+      "id": "GAAM-CORE-001",
+      "section": "2.1 Governed entity",
+      "wording": "A governance framework **MUST** identify the classes of governed entities within its scope.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CORE-002",
+      "section": "2.1 Governed entity",
+      "wording": "Where a governed entity is a machine, software component or agent, the framework **MUST** identify one or more accountable persons or organisations and the basis of their accountability.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CORE-003",
+      "section": "2.2 Actor",
+      "wording": "A framework **MUST** define each governed actor role, including its responsibilities, eligibility, authority limits, obligations and lifecycle.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CORE-004",
+      "section": "2.4 Agent",
+      "wording": "A framework permitting agent participation **MUST** state which agent classes are permitted and which effects each class may request, recommend, approve or perform.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [
+        "jurisdiction-conflict-escalated-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CORE-005",
+      "section": "2.5 Role",
+      "wording": "A role definition **MUST** specify the conditions under which the role is assigned, activated, suspended, transferred and terminated.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "obligation-fulfilled-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AUTH-001",
+      "section": "2.6 Authority",
+      "wording": "Every authority recognised by a framework **MUST** identify its source.",
+      "profiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-active-valid",
+        "authority-revoked-rejected",
+        "authority-not-yet-effective-rejected",
+        "authority-expired-rejected",
+        "authority-source-invalid-rejected",
+        "institutional-succession-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AUTH-002",
+      "section": "2.6 Authority",
+      "wording": "Authority **MUST** be bounded by sufficient scope information to determine whether a proposed effect falls within it.",
+      "profiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-active-valid",
+        "authority-revoked-rejected",
+        "authority-not-yet-effective-rejected",
+        "authority-expired-rejected",
+        "authority-source-invalid-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AUTH-003",
+      "section": "2.6 Authority",
+      "wording": "Identification, authentication, possession of a credential, registry inclusion or technical capability **MUST NOT** be treated as sufficient proof of authority unless the framework explicitly defines and validates the authority semantics represented by that artifact or state.",
+      "profiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-active-valid",
+        "authority-revoked-rejected",
+        "authority-not-yet-effective-rejected",
+        "authority-expired-rejected",
+        "authority-source-invalid-rejected",
+        "authority-role-out-of-scope-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AUTH-004",
+      "section": "2.7 Capability",
+      "wording": "A framework **MUST** distinguish capability from authority.",
+      "profiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-active-valid",
+        "authority-revoked-rejected",
+        "authority-not-yet-effective-rejected",
+        "authority-expired-rejected",
+        "authority-source-invalid-rejected",
+        "agent-state-change-reauthorised-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AUTH-005",
+      "section": "2.7 Capability",
+      "wording": "Systems enforcing a framework **MUST NOT** admit a consequential effect solely because an actor possesses the technical means to cause it.",
+      "profiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-active-valid",
+        "authority-revoked-rejected",
+        "authority-not-yet-effective-rejected",
+        "authority-expired-rejected",
+        "authority-source-invalid-rejected",
+        "revocation-propagation-bounded-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-001",
+      "section": "2.8 Delegation",
+      "wording": "A delegation **MUST** identify the delegator, delegate, delegated authority, effective period and termination conditions.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected",
+        "delegation-cycle-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-002",
+      "section": "2.8 Delegation",
+      "wording": "Redelegation **MUST** be expressly authorised.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-003",
+      "section": "2.8 Delegation",
+      "wording": "Each delegation hop **MUST NOT** enlarge the authority available at the parent hop unless an independently valid authority source authorises the enlargement.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-004",
+      "section": "2.8 Delegation",
+      "wording": "Delegated authority **MUST** remain traceable to its authority source and, where applicable, to the originating principal.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-005",
+      "section": "2.8 Delegation",
+      "wording": "Suspension, revocation or expiry of parent authority **MUST** affect descendant authority according to explicit propagation rules.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected",
+        "delegation-upstream-authority-revoked-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-006",
+      "section": "2.8 Delegation",
+      "wording": "Delegation **MUST NOT** extinguish the accountability of a delegator, principal, operator, provider or other party whose accountability is established by law, agreement or framework policy.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-POL-001",
+      "section": "2.9 Permission, prohibition, obligation and constraint",
+      "wording": "A framework **MUST** define how conflicts among permissions, prohibitions, obligations and constraints are resolved.",
+      "profiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-POL-002",
+      "section": "2.9 Permission, prohibition, obligation and constraint",
+      "wording": "A framework **MUST** identify the authority under which a permission, prohibition, obligation or constraint is established.",
+      "profiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-POL-003",
+      "section": "2.10 Policy, rule and control",
+      "wording": "Machine-actionable rules **MUST** be traceable to their normative policy source and the authority that approved that source.",
+      "profiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-POL-004",
+      "section": "2.10 Policy, rule and control",
+      "wording": "A governance framework **MUST** define precedence when human-readable normative text and machine-actionable representations conflict.",
+      "profiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-POL-005",
+      "section": "2.10 Policy, rule and control",
+      "wording": "Unless the framework explicitly designates a machine-actionable representation as co-normative and defines equivalence tests, the human-readable normative text **MUST** prevail.",
+      "profiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-EVID-001",
+      "section": "2.11 Claim and assertion",
+      "wording": "A framework **MUST** define the classes of claims that may be relied upon and the evidence, provenance, status and assurance needed for each class.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "decision-traceable-valid",
+        "decision-missing-evidence-rejected",
+        "decision-stale-evidence-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-EVID-002",
+      "section": "2.12 Evidence",
+      "wording": "Evidence relied upon for a consequential decision **MUST** have sufficient provenance to identify its origin and relevant transformations.",
+      "profiles": [
+        "foundation",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "decision-traceable-valid",
+        "decision-missing-evidence-rejected",
+        "decision-stale-evidence-rejected",
+        "inferred-evidence-bounded-valid",
+        "decision-unattributed-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-EVID-003",
+      "section": "2.12 Evidence",
+      "wording": "A framework **MUST** define freshness requirements for evidence whose relevance may change over time.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "decision-traceable-valid",
+        "decision-missing-evidence-rejected",
+        "decision-stale-evidence-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-EVID-004",
+      "section": "2.12 Evidence",
+      "wording": "An inability to validate required evidence **MUST** result in denial, restriction, suspension or human review according to framework policy; it **MUST NOT** silently result in acceptance.",
+      "profiles": [
+        "foundation",
+        "runtime-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "decision-traceable-valid",
+        "decision-missing-evidence-rejected",
+        "decision-stale-evidence-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASSUR-001",
+      "section": "2.13 Verification and assessment",
+      "wording": "A framework **MUST** distinguish verification results from broader assurance conclusions.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASSUR-002",
+      "section": "2.13 Verification and assessment",
+      "wording": "Verification and assessment results **MUST** identify the criteria, evaluator, time, scope, limitations and evidence used.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected",
+        "assurance-stale-evidence-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASSUR-003",
+      "section": "2.14 Assurance",
+      "wording": "Assurance **MUST NOT** be represented as permanent where the underlying conditions, evidence or system state may change.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASSUR-004",
+      "section": "2.14 Assurance",
+      "wording": "A framework **MUST** define the validity, renewal, suspension, withdrawal and review conditions of each assurance conclusion it recognises.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEC-001",
+      "section": "2.15 Trust decision",
+      "wording": "A trust decision **MUST** be attributable to a decision-maker or accountable decision service.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "decision-traceable-valid",
+        "decision-missing-evidence-rejected",
+        "decision-stale-evidence-rejected",
+        "decision-policy-superseded-rejected",
+        "decision-receipt-digest-mismatch-rejected",
+        "decision-replay-rejected",
+        "decision-unattributed-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEC-002",
+      "section": "2.15 Trust decision",
+      "wording": "A trust path, credential, registry entry, reputation value or assurance mark **MUST NOT** by itself constitute a trust decision.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "decision-traceable-valid",
+        "decision-missing-evidence-rejected",
+        "decision-stale-evidence-rejected",
+        "decision-policy-superseded-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEC-003",
+      "section": "2.15 Trust decision",
+      "wording": "A decision **MUST** be evaluated in the context of the relying party’s applicable policy, purpose and risk tolerance.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "decision-traceable-valid",
+        "decision-missing-evidence-rejected",
+        "decision-stale-evidence-rejected",
+        "decision-policy-superseded-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-EFF-001",
+      "section": "2.16 Effect",
+      "wording": "A framework **MUST** identify the consequential effect classes within its scope.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-EFF-002",
+      "section": "2.16 Effect",
+      "wording": "A consequential effect **MUST NOT** be admitted unless the applicable authority, policy, evidence and runtime conditions have been evaluated to the level required by the framework.",
+      "profiles": [
+        "foundation",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "authority-role-out-of-scope-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-EFF-003",
+      "section": "2.16 Effect",
+      "wording": "A framework **MUST** classify at least the following as consequential: transfer of value; disclosure of personal data to a new recipient; denial or termination of service, benefit or status; creation, modification or revocation of authority or delegation; and publication of a registry or status record. A framework **MAY** classify additional effects as consequential but **MUST NOT** remove a floor class by renaming or splitting it.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-CTX-001",
+      "section": "2.17 Governance context",
+      "wording": "A framework **MUST** identify the governance contexts in which its requirements apply.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CTX-002",
+      "section": "2.17 Governance context",
+      "wording": "Cross-context reliance **MUST** be governed by explicit recognition, mapping or conflict-resolution rules.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-EVT-001",
+      "section": "2.18 Governance event",
+      "wording": "A framework **MUST** define the governance events that materially affect authority, assurance, status, eligibility, policy or accountability.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "lifecycle-event-order-valid",
+        "lifecycle-event-order-invalid-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-EVT-002",
+      "section": "2.18 Governance event",
+      "wording": "Material governance events **MUST** be attributable, time-stamped and reconstructable.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "lifecycle-event-order-valid",
+        "lifecycle-event-order-invalid-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ACC-001",
+      "section": "2.19 Accountability",
+      "wording": "Every consequential effect **MUST** have at least one identifiable accountable party.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-review-not-independent-rejected",
+        "decision-unattributed-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ACC-002",
+      "section": "2.19 Accountability",
+      "wording": "Machine actors and agents **MUST NOT** be treated as the terminal point of accountability.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-review-not-independent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ACC-003",
+      "section": "2.19 Accountability",
+      "wording": "A framework **MUST** define how accountability is allocated when multiple actors, agents, services, registries or authorities contribute to an effect.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-review-not-independent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-HARM-001",
+      "section": "2.20 Harm and remedy",
+      "wording": "A framework **MUST** identify material harms that may arise from governed effects, including cumulative and systemic harms where applicable.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-HARM-002",
+      "section": "2.20 Harm and remedy",
+      "wording": "A framework governing consequential effects **MUST** define accessible challenge, review and remedy mechanisms.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-TIME-001",
+      "section": "2.21 Time and freshness",
+      "wording": "Validity intervals **MUST** be evaluated as half-open intervals: the start instant is included and the end instant is excluded. A missing end is open-ended only when the governing artifact explicitly permits it.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-TIME-002",
+      "section": "2.21 Time and freshness",
+      "wording": "Machine-actionable timestamps used to decide validity or freshness **MUST** be RFC 3339 date-times with explicit UTC offset; comparisons **MUST** use instants rather than local clock representations.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-TIME-003",
+      "section": "2.21 Time and freshness",
+      "wording": "A framework **MUST** declare maximum clock skew for each consequential effect class. When uncertainty overlaps a validity boundary, the decision point **MUST** select the more restrictive outcome; missing or unbounded skew **MUST NOT** establish validity.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-TIME-004",
+      "section": "2.21 Time and freshness",
+      "wording": "Status and evidence freshness **MUST** be measured from the source observation or check time to decision time against a declared maximum age; artifact issue time alone **MUST NOT** establish current status. Future-dated observations outside declared skew **MUST** be treated as indeterminate.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-REL-001",
+      "section": "3.1 Required relationship properties",
+      "wording": "A relationship used in an automated trust decision **MUST** have an unambiguous type and declared semantics.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-REL-002",
+      "section": "3.1 Required relationship properties",
+      "wording": "A relationship **MUST NOT** imply broader authority or recognition than its declared scope.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [
+        "authority-role-out-of-scope-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-REL-003",
+      "section": "3.3 Relationship invariants",
+      "wording": "Recognition **MUST NOT** be treated as delegation unless the relationship explicitly grants authority.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-REL-004",
+      "section": "3.3 Relationship invariants",
+      "wording": "Accreditation **MUST NOT** be treated as a guarantee of every output produced by the accredited actor.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-REL-005",
+      "section": "3.3 Relationship invariants",
+      "wording": "Registry inclusion **MUST NOT** be treated as universal trustworthiness.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-REL-006",
+      "section": "3.3 Relationship invariants",
+      "wording": "Revocation and suspension semantics **MUST** identify the affected relationship, effective time, authority and propagation consequences.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-upstream-authority-revoked-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GF-001",
+      "section": "4.1 Governance framework",
+      "wording": "A conforming governance framework **MUST** include a Primary Document and an authoritative Schedule of Controlled Documents.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GF-002",
+      "section": "4.1 Governance framework",
+      "wording": "The Primary Document **MUST** identify the exact framework version using a persistent identifier.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-GF-003",
+      "section": "4.1 Governance framework",
+      "wording": "The framework **MUST** publish a conformance statement identifying the profiles and conformance targets claimed.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GF-004",
+      "section": "4.2 Primary Document",
+      "wording": "The framework **MUST** identify its official language or languages and SHOULD use BCP 47 language tags.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GF-005",
+      "section": "4.2 Primary Document",
+      "wording": "Where multiple official versions exist, the framework **MUST** define how inconsistencies are resolved.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GF-006",
+      "section": "4.2 Primary Document",
+      "wording": "The framework **MUST** identify where decision rights, enforcement powers, revision powers and emergency powers reside.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-GF-007",
+      "section": "4.2 Primary Document",
+      "wording": "Where no single governing authority exists, the framework **MUST** identify the authority topology and the process by which valid governance decisions are formed.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-GF-008",
+      "section": "4.2 Primary Document",
+      "wording": "Every framework **MUST** declare whether agents may participate and, if so, whether they may recommend, decide, transact, delegate, use tools, create sub-agents or produce binding effects.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-GF-009",
+      "section": "4.2 Primary Document",
+      "wording": "Governance state required for a runtime decision **MUST** be discoverable, authenticated and sufficiently current for the decision context.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-GF-010",
+      "section": "4.2 Primary Document",
+      "wording": "The framework **MUST** define how revisions are proposed, reviewed, approved, versioned, published, deprecated and withdrawn.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GF-011",
+      "section": "4.2 Primary Document",
+      "wording": "A publicly available framework **SHOULD** include a public review period for substantive revisions.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GF-012",
+      "section": "4.2 Primary Document",
+      "wording": "Material policy changes affecting active authority or runtime decisions **MUST** define transition and notification rules.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AUTH-006",
+      "section": "5.1 Authority topology patterns",
+      "wording": "A framework **MUST** identify conflicts that may arise among authorities and the procedure for resolving or containing them.",
+      "profiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-active-valid",
+        "authority-revoked-rejected",
+        "authority-not-yet-effective-rejected",
+        "authority-expired-rejected",
+        "authority-source-invalid-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AUTH-007",
+      "section": "5.1 Authority topology patterns",
+      "wording": "Where authorities overlap, the framework **MUST** define precedence, coordination, refusal or escalation semantics.",
+      "profiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-active-valid",
+        "authority-revoked-rejected",
+        "authority-not-yet-effective-rejected",
+        "authority-expired-rejected",
+        "authority-source-invalid-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-007",
+      "section": "5.2 Delegation lifecycle",
+      "wording": "A delegation **MUST NOT** become active before required acceptance, registration, verification or other activation conditions are met.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-008",
+      "section": "5.2 Delegation lifecycle",
+      "wording": "The framework **MUST** define whether delegation is transferable and whether an agent or actor may substitute another delegate.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-009",
+      "section": "5.2 Delegation lifecycle",
+      "wording": "Material substitution of an agent, model, operator, toolchain or execution environment **MUST** trigger reassessment where it may affect authority, assurance or risk.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-010",
+      "section": "5.3 Multi-hop delegation",
+      "wording": "A multi-hop delegation decision **MUST** validate each active hop, parent-child scope compatibility, originating-principal continuity, redelegation permission and revocation state.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-011",
+      "section": "5.3 Multi-hop delegation",
+      "wording": "A framework **MUST** define maximum delegation depth or the policy by which depth is determined.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-012",
+      "section": "5.4 Fan-out and convergence",
+      "wording": "Where authority is divided among multiple delegates, the framework **MUST** define whether branches are independent, cumulative, mutually exclusive or jointly controlled.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-DEL-013",
+      "section": "5.4 Fan-out and convergence",
+      "wording": "Where delegated branches converge on one effect, the aggregate effect **MUST** be evaluated against the originating authority and applicable aggregate limits.",
+      "profiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "delegation-attenuated-valid",
+        "delegation-amplification-rejected",
+        "delegation-depth-rejected",
+        "delegation-redelegation-prohibited-rejected",
+        "delegation-parent-revoked-rejected",
+        "delegation-child-outlives-parent-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AUTH-008",
+      "section": "5.5 Emergency authority",
+      "wording": "Emergency authority **MUST** be narrowly scoped, time-limited, attributable, reviewable and subject to post-event accountability.",
+      "profiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-active-valid",
+        "authority-revoked-rejected",
+        "authority-not-yet-effective-rejected",
+        "authority-expired-rejected",
+        "authority-source-invalid-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RUN-001",
+      "section": "6.1 Runtime governance envelope",
+      "wording": "A framework governing consequential effects **MUST** define the minimum runtime governance envelope required for each effect class.",
+      "profiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RUN-002",
+      "section": "6.1 Runtime governance envelope",
+      "wording": "A runtime decision **MUST** fail safely when required authority, policy, evidence, status or context cannot be validated.",
+      "profiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RUN-003",
+      "section": "6.1 Runtime governance envelope",
+      "wording": "Runtime governance **MUST** evaluate current revocation and suspension state to the freshness required by the effect’s risk.",
+      "profiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RUN-004",
+      "section": "6.2 Decision outcomes",
+      "wording": "Outcome semantics **MUST** be unambiguous to the enforcement point.",
+      "profiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected",
+        "degraded-operation-fail-safe-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RUN-005",
+      "section": "6.3 Decision receipt",
+      "wording": "Each consequential effect **MUST** produce or reference a decision receipt proportionate to the effect’s risk and accountability requirements.",
+      "profiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RUN-006",
+      "section": "6.3 Decision receipt",
+      "wording": "A receipt **MUST NOT** expose confidential evidence beyond what is necessary for authorised audit, review or challenge.",
+      "profiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RUN-007",
+      "section": "6.3 Decision receipt",
+      "wording": "The framework **MUST** define retention, access, disclosure, correction and deletion rules for receipts.",
+      "profiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RUN-008",
+      "section": "6.4 Ongoing evaluation",
+      "wording": "Where authority, risk or evidence may materially change during execution, the framework **MUST** define conditions for re-evaluation, interruption or containment.",
+      "profiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RUN-009",
+      "section": "6.4 Ongoing evaluation",
+      "wording": "Runtime revocation **MUST** be capable of stopping or constraining ongoing activity where technically and legally feasible.",
+      "profiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RUN-010",
+      "section": "6.4 Ongoing evaluation",
+      "wording": "A decision admitting a consequential effect **MUST** bind the effect's material parameters, intended enforcement point, validity interval and permitted use count. An enforcement point **MUST NOT** apply the decision to a changed effect, another enforcement point, outside the interval or more times than permitted. Unknown, expired or previously consumed bindings are not permission.",
+      "profiles": [
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-RUN-011",
+      "section": "6.4 Ongoing evaluation",
+      "wording": "Before admission, an enforcement point **MUST** re-evaluate revocation and suspension when the decision's source status is older than the declared maximum status age, including changes between decision and execution. A missing status observation **MUST NOT** be treated as current.",
+      "profiles": [
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-001",
+      "section": "7.1 Agent identity and continuity",
+      "wording": "A framework **MUST** define the attributes needed to identify an agent for governance purposes.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-002",
+      "section": "7.1 Agent identity and continuity",
+      "wording": "A framework **MUST** define when changes to model, instructions, memory, tools, operator, provider, execution environment or policy configuration constitute a material change of agent state or identity.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-003",
+      "section": "7.1 Agent identity and continuity",
+      "wording": "Material changes **MUST** trigger re-registration, renewed assurance, restricted operation or another declared lifecycle response where necessary.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-004",
+      "section": "7.2 Agent principals and accountable parties",
+      "wording": "An agent performing an effect on behalf of a principal **MUST** carry or reference verifiable authority for that effect.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-005",
+      "section": "7.2 Agent principals and accountable parties",
+      "wording": "The framework **MUST** identify the principal, operator, provider, deployer and supervisor roles applicable to each agent class and allocate accountability among them.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-006",
+      "section": "7.3 Task-bound authority",
+      "wording": "Agent authority **SHOULD** be bound to a task, purpose or effect class wherever practical.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-007",
+      "section": "7.3 Task-bound authority",
+      "wording": "Tool access **SHOULD** be limited to what is necessary for the authorised task.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-008",
+      "section": "7.3 Task-bound authority",
+      "wording": "An agent **MUST NOT** infer authority from mere access to accounts, credentials, data, APIs or tools.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-009",
+      "section": "7.4 Planning and policy evaluation",
+      "wording": "An agent or supervising service **MUST** evaluate applicable governance constraints before executing a consequential plan step.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-010",
+      "section": "7.4 Planning and policy evaluation",
+      "wording": "Where an agent cannot determine whether a planned effect is authorised, it **MUST** deny, restrict or escalate rather than assume permission.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-011",
+      "section": "7.5 Redelegation and sub-agents",
+      "wording": "An agent **MUST NOT** create a sub-agent, substitute another agent or redelegate authority unless explicitly permitted.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-012",
+      "section": "7.5 Redelegation and sub-agents",
+      "wording": "A sub-agent **MUST** receive no more authority than the delegating agent is authorised to redelegate.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-013",
+      "section": "7.5 Redelegation and sub-agents",
+      "wording": "The originating principal and accountable-party chain **MUST** remain discoverable across sub-agent relationships.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-014",
+      "section": "7.6 Multi-agent coordination",
+      "wording": "A framework permitting multi-agent coordination **MUST** define how authority, task state, evidence, obligations and accountability are partitioned and reconciled.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-015",
+      "section": "7.6 Multi-agent coordination",
+      "wording": "Coordination protocols **MUST NOT** be assumed to provide governance semantics unless those semantics are explicitly defined and validated.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-016",
+      "section": "7.6 Multi-agent coordination",
+      "wording": "Where multiple agents contribute to one effect, the decision receipt **MUST** identify the material contributions and accountable parties.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-017",
+      "section": "7.7 Tool governance",
+      "wording": "Tools capable of producing consequential effects **MUST** enforce or receive sufficient authority and policy context to prevent unauthorised invocation.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-018",
+      "section": "7.7 Tool governance",
+      "wording": "Tool outputs used as evidence **MUST** carry provenance and integrity appropriate to the decision.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-023",
+      "section": "7.7 Tool governance",
+      "wording": "Content received through data channels, including tool outputs, retrieved documents, peer messages and affected-party inputs, **MUST NOT** be treated as authority, delegation, policy or changes to the agent's task or constraints merely because it is in the agent's context. An embedded authority artifact is usable only after its issuer authority, integrity, scope, status and applicability are independently validated.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-024",
+      "section": "7.7 Tool governance",
+      "wording": "For an agent proposing a consequential effect, an admission decision **MUST** be made by a governed decision point from the runtime governance envelope; free-text reasoning produced inside an agent's context **MUST NOT** be the sole basis for admission.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-025",
+      "section": "7.7 Tool governance",
+      "wording": "A decision receipt for an agent-initiated consequential effect **MUST** identify the data-channel inputs that materially influenced its parameters, using purpose-bound references subject to receipt access and minimisation rules. The receipt **MUST NOT** disclose confidential source content merely to establish the reference.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-019",
+      "section": "7.8 Human oversight and guardianship",
+      "wording": "A framework requiring human oversight **MUST** specify who performs it, when it occurs, what information is available, and what intervention powers exist.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-020",
+      "section": "7.8 Human oversight and guardianship",
+      "wording": "A guardian or supervisory agent **MUST** itself be governed by explicit authority, constraints and accountability.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-021",
+      "section": "7.9 Agent suspension and termination",
+      "wording": "A framework **MUST** define mechanisms to suspend, isolate, contain or terminate an agent when authority, assurance or safety conditions fail.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-AGT-022",
+      "section": "7.9 Agent suspension and termination",
+      "wording": "Termination **MUST** address outstanding tasks, delegated authority, retained data, tools, obligations and evidence preservation.",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-GRAPH-001",
+      "section": "8.1 Trust graph",
+      "wording": "Graph relationships used for automated decisions **MUST** be typed, scoped, attributable, time-bounded where applicable and linked to status or revocation semantics.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-GRAPH-002",
+      "section": "8.1 Trust graph",
+      "wording": "A graph path **MUST** be treated as evidence for a decision, not as the decision itself.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-GRAPH-003",
+      "section": "8.4 Graph provenance and integrity",
+      "wording": "Each material graph assertion **MUST** identify the asserting party and authority basis.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GRAPH-004",
+      "section": "8.4 Graph provenance and integrity",
+      "wording": "A graph implementation **MUST** provide integrity and provenance sufficient to detect unauthorised alteration of relied-upon assertions.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GRAPH-005",
+      "section": "8.4 Graph provenance and integrity",
+      "wording": "Derived edges or computed trust values **MUST** identify their derivation method, input sources and applicable policy.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GRAPH-006",
+      "section": "8.5 Graph traversal",
+      "wording": "A framework **MUST** define permitted traversal depth, relationship types, path constraints and evidence thresholds for each automated decision class.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-GRAPH-007",
+      "section": "8.5 Graph traversal",
+      "wording": "A relying party **MUST** apply its own policy to determine whether a discovered path is sufficient.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GRAPH-008",
+      "section": "8.6 Conflicting claims",
+      "wording": "A framework **MUST** define how conflicting, stale, superseded or contested graph assertions are represented and evaluated.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-GRAPH-009",
+      "section": "8.6 Conflicting claims",
+      "wording": "Absence of a negative assertion **MUST NOT** automatically be interpreted as positive trust unless the framework explicitly justifies that inference.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-REG-001",
+      "section": "8.7 Registry governance",
+      "wording": "Registry inclusion **MUST** have explicit semantics and **MUST NOT** be represented as general trustworthiness.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-REG-002",
+      "section": "8.7 Registry governance",
+      "wording": "A registry framework **MUST** define who may create, update, suspend, revoke, correct and archive each record class.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-REG-003",
+      "section": "8.7 Registry governance",
+      "wording": "Registry records used for decisions **MUST** expose sufficient status, provenance, authority and version information.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-REG-004",
+      "section": "8.7 Registry governance",
+      "wording": "A registry **MUST** provide a correction and dispute path for materially incorrect or unauthorised records.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-REG-005",
+      "section": "8.8 Registry federation and recognition",
+      "wording": "Federation **MUST** distinguish data replication, technical interoperability, recognition of authority and reliance upon determinations.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-REG-006",
+      "section": "8.8 Registry federation and recognition",
+      "wording": "Recognition of another registry **MUST** state the accepted record classes, purposes, assurance thresholds, jurisdictional limits and withdrawal conditions.",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-ASSUR-005",
+      "section": "9.1 Assurance forms",
+      "wording": "The framework **MUST** define what each assurance form establishes and what it does not establish.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected",
+        "assurance-stale-evidence-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASSUR-006",
+      "section": "9.2 Assurance providers",
+      "wording": "Assurance providers **MUST** disclose material conflicts of interest and the basis of their competence and authority.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASSUR-007",
+      "section": "9.2 Assurance providers",
+      "wording": "Assurance results **MUST** be challengeable and correctable when materially wrong.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASSUR-008",
+      "section": "9.3 Continuous assurance",
+      "wording": "A Continuous Assurance Profile framework **MUST** define monitored controls, evidence sources, sampling or event frequency, thresholds, drift conditions, escalation and suspension actions.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "observable",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASSUR-009",
+      "section": "9.3 Continuous assurance",
+      "wording": "A continuous assurance service **MUST** identify data gaps, blind spots and periods during which assurance could not be maintained.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "observable",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected",
+        "runtime-unknown-authority-fail-closed-valid"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-OBS-001",
+      "section": "9.4 Observability",
+      "wording": "Observability requirements **MUST** be proportionate and **MUST** account for privacy, confidentiality, minimisation and security.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected",
+        "runtime-unknown-authority-fail-closed-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-OBS-002",
+      "section": "9.4 Observability",
+      "wording": "The absence of observable data **MUST NOT** be presented as evidence of compliant behaviour.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "runtime-revocation-fail-closed-valid",
+        "runtime-stale-state-fail-open-rejected",
+        "runtime-unknown-authority-fail-closed-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASSUR-010",
+      "section": "9.5 Trust marks",
+      "wording": "A trust mark **MUST** identify or resolve to its issuer, scope, criteria, validity, status and limitations.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASSUR-011",
+      "section": "9.5 Trust marks",
+      "wording": "A trust mark **MUST NOT** imply broader assurance than the underlying assessment supports.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RISK-001",
+      "section": "10.1 Risk model",
+      "wording": "Risk assessment **MUST** examine authority paths, evidence paths, dependencies, graph edges, delegated capabilities and affected parties, not only roles and processes.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-RISK-002",
+      "section": "10.2 Impact thresholds",
+      "wording": "A framework **MUST** define effect classes or thresholds that require enhanced evidence, approval, assurance, monitoring or human review.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "observable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-HARM-003",
+      "section": "10.3 Cumulative and systemic harm",
+      "wording": "A framework **MUST** consider harms arising cumulatively across repeated low-level decisions where such harms are reasonably foreseeable.",
+      "profiles": [
+        "foundation",
+        "high-impact-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected",
+        "remedy-propagation-verified-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-HARM-004",
+      "section": "10.3 Cumulative and systemic harm",
+      "wording": "A framework **SHOULD** identify concentration, lock-in, exclusion, manipulation and market-power risks created by trust infrastructure.",
+      "profiles": [
+        "foundation",
+        "high-impact-systems"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RISK-003",
+      "section": "10.4 Safety controls",
+      "wording": "Controls relied upon to prevent high-impact effects **MUST** be testable or auditable and linked to accountable owners.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-RED-001",
+      "section": "11.1 Affected parties",
+      "wording": "A framework **MUST** identify affected-party classes, including persons who are not members of the trust community.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected",
+        "high-impact-review-not-independent-rejected",
+        "high-impact-notice-missing-rejected",
+        "appeal-record-without-state-change-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RED-002",
+      "section": "11.2 Notice and explanation",
+      "wording": "Affected parties **SHOULD** receive notice of consequential decisions where lawful and practicable.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected",
+        "high-impact-review-not-independent-rejected",
+        "high-impact-notice-missing-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RED-003",
+      "section": "11.2 Notice and explanation",
+      "wording": "A framework **MUST** define the explanation information available for consequential decisions, including reason codes, applicable policy and review route.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected",
+        "high-impact-review-not-independent-rejected",
+        "high-impact-notice-missing-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RED-004",
+      "section": "11.3 Challenge and review",
+      "wording": "A challenge mechanism **MUST** permit submission of corrections, contrary evidence and claims of unauthorised action.",
+      "profiles": [
+        "foundation",
+        "high-impact-systems"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected",
+        "high-impact-review-not-independent-rejected",
+        "high-impact-notice-missing-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RED-005",
+      "section": "11.3 Challenge and review",
+      "wording": "Review **MUST** be performed by an actor or process with authority to confirm, modify, reverse or remedy the decision.",
+      "profiles": [
+        "foundation",
+        "high-impact-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected",
+        "high-impact-review-not-independent-rejected",
+        "high-impact-notice-missing-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RED-006",
+      "section": "11.3 Challenge and review",
+      "wording": "A framework **MUST** define response and resolution time expectations proportionate to the potential harm.",
+      "profiles": [
+        "foundation",
+        "high-impact-systems"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected",
+        "high-impact-review-not-independent-rejected",
+        "high-impact-notice-missing-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RED-007",
+      "section": "11.4 Remedy",
+      "wording": "A framework **MUST** identify which remedies are available, who may order them and how compliance is verified.",
+      "profiles": [
+        "foundation",
+        "high-impact-systems"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected",
+        "high-impact-review-not-independent-rejected",
+        "high-impact-notice-missing-rejected",
+        "appeal-record-without-state-change-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-RED-008",
+      "section": "11.5 Cross-framework disputes",
+      "wording": "Where an effect depends on multiple governance frameworks, the frameworks **SHOULD** define coordination, evidence sharing, jurisdiction and fallback procedures for disputes.",
+      "profiles": [
+        "foundation",
+        "high-impact-systems"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "high-impact-remedy-valid",
+        "high-impact-no-remedy-rejected",
+        "high-impact-review-not-independent-rejected",
+        "high-impact-notice-missing-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-MAG-001",
+      "section": "13. Machine-actionable governance package",
+      "wording": "A machine-actionable package **MUST** be traceable to the authoritative human-readable framework.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-MAG-002",
+      "section": "13. Machine-actionable governance package",
+      "wording": "The package **MUST** identify its version, effective period, status and integrity mechanism.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-MAG-003",
+      "section": "13. Machine-actionable governance package",
+      "wording": "A material package change **MUST** follow the framework’s revision and transition requirements.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-MAG-004",
+      "section": "13. Machine-actionable governance package",
+      "wording": "A package **MUST NOT** silently broaden authority or reduce obligations relative to the authoritative framework.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-MAG-005",
+      "section": "13. Machine-actionable governance package",
+      "wording": "Conformance tests **SHOULD** include valid, invalid and boundary-condition examples.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-PROF-001",
+      "section": "14.8 Runtime Governance Profile",
+      "wording": "A profile claim **MUST** identify the specification version, profile version, applicable conformance targets, exclusions and evidence location.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "profile-composition-foundation-delegated-valid",
+        "profile-composition-missing-foundation-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-PROF-002",
+      "section": "14.8 Runtime Governance Profile",
+      "wording": "A framework **MUST NOT** claim a profile when a mandatory category or requirement is omitted without an explicitly permitted exception.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "profile-composition-foundation-delegated-valid",
+        "profile-composition-missing-foundation-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CONF-007",
+      "section": "15.2 Conformance claim",
+      "wording": "A conformance claim **MUST** identify:",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-CONF-001",
+      "section": "15.2 Conformance claim",
+      "wording": "Conformance claims **MUST** be scoped to an identified target and **MUST NOT** be generalised to related entities or transactions without evidence.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CONF-002",
+      "section": "15.2 Conformance claim",
+      "wording": "Framework conformance **MUST NOT** be presented as proof that every governed actor, agent, decision or transaction conforms.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CONF-003",
+      "section": "15.2 Conformance claim",
+      "wording": "An agent conformance claim **MUST NOT** be presented as proof that every future action of that agent is authorised or safe.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CONF-004",
+      "section": "15.3 Evidence of conformance",
+      "wording": "Evidence **MUST** be sufficient to reproduce or independently evaluate the conformance conclusion to the degree required by the claimed profile.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CONF-005",
+      "section": "15.4 Exceptions and compensating controls",
+      "wording": "Exceptions **MUST** identify the requirement, rationale, authority, duration, risk, compensating control and review date.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CONF-006",
+      "section": "15.5 Non-conformance",
+      "wording": "A framework **MUST** define classification, notification, remediation, suspension and appeal procedures for non-conformance.",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-CONF-008",
+      "section": "15.6 Conformance evidence levels",
+      "wording": "A claim **MUST NOT** state a conformance evidence level above the lowest level supported across its applicable requirements, evidence and dependencies. Missing, stale or contradictory evidence **MUST NOT** be silently treated as a pass.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-CONF-009",
+      "section": "15.6 Conformance evidence levels",
+      "wording": "An L4 claim **MUST** identify an assessor independent of the implementation operator and entities under its control, with an assessment report for the declared target and scope. An `independent` field value alone **MUST NOT** establish independence.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-SEC-001",
+      "section": "16. Security, privacy and resilience considerations",
+      "wording": "Governance-critical artifacts **MUST** be protected against unauthorised modification and rollback.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "package-integrity"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-SEC-002",
+      "section": "16. Security, privacy and resilience considerations",
+      "wording": "Frameworks **MUST** define recovery and continuity procedures for unavailable or compromised governance services.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "package-integrity"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-PRIV-001",
+      "section": "16. Security, privacy and resilience considerations",
+      "wording": "Evidence, receipts and observability data **MUST** be minimised to what is necessary for governance, assurance, accountability and lawful obligations.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-PRIV-002",
+      "section": "16. Security, privacy and resilience considerations",
+      "wording": "Access to sensitive governance records **MUST** be controlled, auditable and purpose-bound.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-RES-001",
+      "section": "16. Security, privacy and resilience considerations",
+      "wording": "A framework **MUST** identify critical dependencies and define safe behaviour when they are unavailable or untrustworthy.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ART-001",
+      "section": "18.1 Canonical authority records",
+      "wording": "A machine-actionable authority record **MUST** identify its authority source, issuer, subject, permitted effects, scope, effective period, status, revocation authority and accountable parties.",
+      "profiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [
+        "package-integrity"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ART-002",
+      "section": "18.1 Canonical authority records",
+      "wording": "An authority record **MUST** distinguish permissions, prohibitions, obligations and constraints.",
+      "profiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [
+        "package-integrity"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ART-003",
+      "section": "18.1 Canonical authority records",
+      "wording": "A system **MUST NOT** treat an authority record as operative when its status, effective period, governing context or integrity cannot be validated.",
+      "profiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [
+        "package-integrity"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ART-004",
+      "section": "18.2 Canonical delegation records",
+      "wording": "A delegation record **MUST** identify its parent authority, delegator, delegate, delegated scope, effective period, redelegation rule, status and propagation behaviour.",
+      "profiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [
+        "package-integrity"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ART-005",
+      "section": "18.2 Canonical delegation records",
+      "wording": "Effective child authority **MUST** be no broader than the intersection of valid parent authority, delegated scope, applicable policy, current context, active status, valid time and applicable constraints.",
+      "profiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "package-integrity"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ART-006",
+      "section": "18.2 Canonical delegation records",
+      "wording": "A delegation transition **MUST** emit or preserve a governance event sufficient to reconstruct the transition authority, time, prior state, new state and supporting evidence.",
+      "profiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "package-integrity"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-LIFE-001",
+      "section": "18.3 Governance artifact lifecycles",
+      "wording": "A conformant implementation **MUST** apply declared lifecycle states and transitions to governance-critical artifacts.",
+      "profiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-revoked-rejected",
+        "authority-expired-rejected",
+        "lifecycle-event-order-invalid-rejected",
+        "lifecycle-event-order-replay-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-LIFE-002",
+      "section": "18.3 Governance artifact lifecycles",
+      "wording": "Lifecycle transition rules **MUST** identify the authority permitted to cause each transition and the evidence required for that transition.",
+      "profiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-revoked-rejected",
+        "authority-expired-rejected",
+        "lifecycle-event-order-invalid-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-LIFE-003",
+      "section": "18.3 Governance artifact lifecycles",
+      "wording": "An invalid, unauthorised or out-of-sequence lifecycle transition **MUST** fail without activating the requested governance state.",
+      "profiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-revoked-rejected",
+        "authority-expired-rejected",
+        "lifecycle-event-order-invalid-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-LIFE-004",
+      "section": "18.3 Governance artifact lifecycles",
+      "wording": "Suspension, revocation, expiry, supersession and termination **MUST** have explicit effects on dependent artifacts and active decisions.",
+      "profiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "authority-revoked-rejected",
+        "authority-expired-rejected",
+        "lifecycle-event-order-invalid-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-LIFE-005",
+      "section": "18.3 Governance artifact lifecycles",
+      "wording": "Archived governance artifacts **MUST** remain reconstructable but **MUST NOT** be treated as operative unless explicitly restored through an authorised transition.",
+      "profiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "authority-revoked-rejected",
+        "authority-expired-rejected",
+        "lifecycle-event-order-invalid-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASR-001",
+      "section": "18.4 Assurance expressions",
+      "wording": "An assurance assertion **MUST** identify its subject, evaluated property, criteria, evaluator, method, evidence, scope, governance context, validity period, status, limitations and challenge route.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASR-002",
+      "section": "18.4 Assurance expressions",
+      "wording": "Assurance labels from different domains or profiles **MUST NOT** be treated as equivalent without an explicit mapping of criteria, scope, evidence, evaluator competence, context and validity.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-ASR-003",
+      "section": "18.4 Assurance expressions",
+      "wording": "Stale, suspended, withdrawn or contradicted assurance **MUST** trigger profile-defined safe behaviour.",
+      "profiles": [
+        "continuous-assurance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "assurance-expired-rejected",
+        "assurance-independence-insufficient-rejected",
+        "future-assurance-composition-bounded-valid"
+      ],
+      "nonTestPlaceholders": [
+        "claim-level-evidence"
+      ],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-PCOMP-001",
+      "section": "18.5 Profile composition",
+      "wording": "Every profile other than the Foundation Profile **MUST** declare the Foundation Profile as a dependency.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "profile-composition-foundation-delegated-valid",
+        "profile-composition-missing-foundation-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-PCOMP-002",
+      "section": "18.5 Profile composition",
+      "wording": "A profile **MUST** declare its conformance targets, normative requirement mappings, required artifacts, required evidence, required tests, permitted exclusions and dependencies.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "profile-composition-foundation-delegated-valid",
+        "profile-composition-missing-foundation-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-PROF-003",
+      "section": "18.5 Profile composition",
+      "wording": "A composite profile claim **MUST** satisfy dependency closure and **MUST NOT** suppress conflicting or additional requirements without an explicit resolution rule.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "profile-composition-foundation-delegated-valid",
+        "profile-composition-missing-foundation-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-PROF-004",
+      "section": "18.5 Profile composition",
+      "wording": "A partial implementation **MUST NOT** claim full profile conformance.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "profile-composition-foundation-delegated-valid",
+        "profile-composition-missing-foundation-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-OUT-001",
+      "section": "18.6 Decision outcomes and receipts",
+      "wording": "A trust decision **MUST** use a declared outcome vocabulary and identify any conditions attached to the outcome.",
+      "profiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-OUT-002",
+      "section": "18.6 Decision outcomes and receipts",
+      "wording": "The base outcome vocabulary **MUST** support permit, deny, permit-with-conditions, restrict, suspend, require-additional-evidence, require-additional-approval, route-for-review and terminate.",
+      "profiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-OUT-003",
+      "section": "18.6 Decision outcomes and receipts",
+      "wording": "A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party.",
+      "profiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-DEC-004",
+      "section": "18.6 Decision outcomes and receipts",
+      "wording": "A receipt **MUST** minimise disclosed information while preserving sufficient provenance for review and reconstruction.",
+      "profiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [
+        "decision-traceable-valid",
+        "decision-missing-evidence-rejected",
+        "decision-stale-evidence-rejected",
+        "decision-policy-superseded-rejected"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-SAFE-001",
+      "section": "18.7 Privacy, safety and affected-party protections",
+      "wording": "Governance evidence and receipts **MUST** be limited to information necessary for the declared purpose and review obligations.",
+      "profiles": [
+        "agentic-systems",
+        "high-impact-systems",
+        "runtime-governance"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-SAFE-002",
+      "section": "18.7 Privacy, safety and affected-party protections",
+      "wording": "A high-impact system **MUST** define interruption authority, degraded operation, safe failure, recovery and post-event review.",
+      "profiles": [
+        "agentic-systems",
+        "high-impact-systems",
+        "runtime-governance"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-SAFE-003",
+      "section": "18.7 Privacy, safety and affected-party protections",
+      "wording": "Emergency authority **MUST** be time-bounded, purpose-bounded, attributable and subject to independent or otherwise conflict-controlled review.",
+      "profiles": [
+        "agentic-systems",
+        "high-impact-systems",
+        "runtime-governance"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-APR-001",
+      "section": "18.7 Privacy, safety and affected-party protections",
+      "wording": "A consequential effect **MUST** identify affected-party notice, explanation, challenge, review and remedy arrangements proportionate to the effect.",
+      "profiles": [
+        "high-impact-systems"
+      ],
+      "testability": "reviewable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-APR-002",
+      "section": "18.7 Privacy, safety and affected-party protections",
+      "wording": "A review mechanism **MUST** have practical authority to suspend, reverse, correct or remediate an outcome.",
+      "profiles": [
+        "high-impact-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-APR-003",
+      "section": "18.7 Privacy, safety and affected-party protections",
+      "wording": "Remedy completion **MUST** produce evidence linked to the original decision and effect.",
+      "profiles": [
+        "high-impact-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-SYS-001",
+      "section": "18.7 Privacy, safety and affected-party protections",
+      "wording": "A high-impact framework **MUST** define how individual effect records are aggregated to detect recurring, cohort-level or systemic harm.",
+      "profiles": [
+        "high-impact-systems"
+      ],
+      "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-SYS-002",
+      "section": "18.7 Privacy, safety and affected-party protections",
+      "wording": "Detection of a declared systemic-harm threshold **MUST** trigger a governed intervention and preserve evidence of the response.",
+      "profiles": [
+        "high-impact-systems"
+      ],
+      "testability": "procedural",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-MKT-001",
+      "section": "18.8 Market integrity and recognition",
+      "wording": "Registry inclusion, accreditation or recognition **MUST NOT** be represented as universal trustworthiness.",
+      "profiles": [
+        "high-impact-systems",
+        "trust-graph"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "profile-composition-foundation-delegated-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-MKT-002",
+      "section": "18.8 Market integrity and recognition",
+      "wording": "A framework **MUST** disclose material conflicts of interest affecting registry, accreditation or assurance decisions.",
+      "profiles": [
+        "high-impact-systems",
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [
+        "profile-composition-foundation-delegated-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    },
+    {
+      "id": "GAAM-MKT-003",
+      "section": "18.8 Market integrity and recognition",
+      "wording": "A high-impact recognition arrangement **MUST** address opaque exclusion, portability barriers, self-preferencing and unsupported equivalence claims.",
+      "profiles": [
+        "high-impact-systems",
+        "trust-graph"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [
+        "profile-composition-foundation-delegated-valid"
+      ],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "reference-only",
+      "gapIssue": null
+    }
+  ],
+  "counts": {
+    "not-established": 99,
+    "reference-only": 104
+  },
+  "testableWithoutExecutableReference": 51,
+  "limitations": [
+    "Fixture links are associations, not requirement-specific executable assertions.",
+    "Candidate schema and scope tests do not establish independent implementation or runtime authorization.",
+    "Human governance and operational evidence require separate assessment."
+  ]
+}

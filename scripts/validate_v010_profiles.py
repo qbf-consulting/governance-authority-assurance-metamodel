@@ -80,6 +80,8 @@ def check_profiles(specification, manifests, pages, frozen=None, targets=None):
         missing = required - set(manifests.get(slug, {}).get("requirements", []))
         if missing:
             errors.append(f"{slug}: missing home requirements {sorted(missing)}")
+    if not {f"GAAM-CONF-{n:03}" for n in range(7, 10)} <= set(manifests.get("foundation", {}).get("requirements", [])):
+        errors.append("foundation: missing proposed conformance evidence rules")
     if set(manifests.get("foundation", {}).get("conformanceTargets", [])) != {"framework"}:
         errors.append("Foundation target must be the framework; documents are assessed within it")
     unmapped = expected_ids - mapped

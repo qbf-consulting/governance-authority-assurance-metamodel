@@ -1179,7 +1179,7 @@ The versioned [target vocabulary](vocabularies/conformance-targets.json) defines
 
 For a proposed v0.10.0 claim, `profiles` identifies profiles directly assessed for the named target. A dependency whose conformance target differs (for example, an agent's Foundation framework) is identified by a separate `dependencyClaims` reference containing its profile, target and claim reference. The dependency claim has its own subject, evidence, status and validity; the consuming assessor must verify those properties and their applicability to the claimed target. A schema-valid reference alone does not establish dependency closure. Historical v0.9.0 claims retain their prior interpretation.
 
-A conformance claim MUST identify:
+**GAAM-CONF-007:** A conformance claim **MUST** identify:
 
 - claimant;
 - target;
@@ -1214,6 +1214,22 @@ A framework MAY permit exceptions where an equivalent or stronger outcome is ach
 ### 15.5 Non-conformance
 
 **GAAM-CONF-006:** A framework **MUST** define classification, notification, remediation, suspension and appeal procedures for non-conformance.
+
+### 15.6 Conformance evidence levels
+
+These levels describe the evidence behind a scoped conformance claim. They are not a scalar measure of contextual assurance or a certification of future effects. An automated test reference is not by itself proof that a specific requirement was exercised.
+
+| Level | Minimum evidence for the claimed target and applicable profile |
+|---|---|
+| L0 — Documented | Identified target, profile, applicable requirements, governing artifacts and limitations exist and can be reviewed. |
+| L1 — Structurally valid | L0 plus required machine-readable artifacts pass the applicable versioned schemas, vocabularies and profile dependency checks. |
+| L2 — Behaviourally tested | L1 plus applicable profile invariants have passing positive, negative and boundary tests with results bound to the assessed implementation and version. Human-governance requirements retain review evidence. |
+| L3 — Evidence supported | L2 plus attributable operational or assessment observations bound to the claimed target, edition, configuration and time; missing or contradictory evidence is disclosed. |
+| L4 — Independently assessed | L3 plus a scoped report by an assessor independent of the implementation operator and entities under its control, stating method, exceptions, validity and limitations. |
+
+**GAAM-CONF-008:** A claim **MUST NOT** state a conformance evidence level above the lowest level supported across its applicable requirements, evidence and dependencies. Missing, stale or contradictory evidence **MUST NOT** be silently treated as a pass.
+
+**GAAM-CONF-009:** An L4 claim **MUST** identify an assessor independent of the implementation operator and entities under its control, with an assessment report for the declared target and scope. An `independent` field value alone **MUST NOT** establish independence.
 
 ---
 
