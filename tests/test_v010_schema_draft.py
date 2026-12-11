@@ -1,0 +1,104 @@
+"""Candidate structure tests; a schema-valid artifact is not an authorised effect."""
+import copy
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1] / "candidate" / "v0.10.0" / "schemas"
+NOW = "2026-12-10T12:00:00Z"
+LATER = "2026-12-10T12:05:00Z"
+
+
+def validator(name):
+    schema = json.loads((ROOT / f"{name}.schema.json").read_text())
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema, format_checker=FormatChecker())
+
+
+def delegation():
+    return {
+        "id": "d1", "type": "delegation", "parentAuthority": "a1",
+        "delegator": "p1", "delegate": "agent1", "originatingPrincipal": "p1",
+        "delegatedScope": {}, "structuredScope": {"effects": ["pay"]},
+        "redelegation": "prohibited", "status": "active", "effectiveFrom": NOW,
+        "effectiveUntil": LATER, "propagation": "immediate",
+        "accountableParties": ["p1"], "acceptance": {"by": "agent1", "at": NOW},
+    }
+
+
+def receipt():
+    return {
+        "id": "r1", "type": "decision-receipt", "decision": "decision1",
+        "authority": ["a1"], "policy": ["p1"], "policyVersions": ["p1@2"],
+        "evidence": ["e1"], "assurance": ["s1"], "outcome": "permit",
+        "decisionTime": NOW, "enforcementPoint": "ep1", "accountableParty": "p1",
+        "effect": "pay-vendor", "effectDigest": "a" * 64, "validUntil": LATER,
+        "maxUses": 1, "nonce": "n1", "actor": "agent1", "principal": "p1",
+        "reasonCodes": ["AUTHORIZED"], "statusChecks": [{"source": "a1", "checkedAt": NOW}],
+        "integrity": {"alg": "sha-256", "canonicalization": "RFC8785", "digest": "b" * 64},
+    }
+
+
+def test_delegation_rejects_unbounded_or_unaccepted_active_authority():
+    v = validator("delegation")
+    valid = delegation()
+    assert list(v.iter_errors(valid)) == []
+    for key in ("originatingPrincipal", "effectiveUntil", "acceptance"):
+        x = copy.deepcopy(valid)
+        del x[key]
+        assert list(v.iter_errors(x))
+    x = copy.deepcopy(valid)
+    x["terminationConditions"] = ["completed"]
+    del x["effectiveUntil"]
+    assert list(v.iter_errors(x)) == []
+
+
+def test_bounded_propagation_and_unknown_scope_fail_structurally():
+    v = validator("delegation")
+    valid = delegation()
+    for propagation in ("bounded-delay", {"mode": "bounded-delay"}):
+        x = copy.deepcopy(valid)
+        x["propagation"] = propagation
+        assert list(v.iter_errors(x))
+    x = copy.deepcopy(valid)
+    x["propagation"] = {"mode": "bounded-delay", "maxDelaySeconds": 30}
+    assert list(v.iter_errors(x)) == []
+    x["structuredScope"]["overrideScope"] = True
+    assert list(v.iter_errors(x))
+    x = delegation()
+    x["structuredScope"]["valueCeiling"] = {"amount": 0.1, "currency": "USD"}
+    assert list(v.iter_errors(x))
+
+
+def test_permit_binding_and_conditions_cannot_be_omitted():
+    v = validator("decision-receipt")
+    valid = receipt()
+    assert list(v.iter_errors(valid)) == []
+    for key in ("effectDigest", "validUntil", "maxUses", "nonce", "statusChecks", "policyVersions", "integrity"):
+        x = copy.deepcopy(valid)
+        del x[key]
+        assert list(v.iter_errors(x))
+    x = copy.deepcopy(valid)
+    x["outcome"] = "permit-with-conditions"
+    assert list(v.iter_errors(x))
+    x["conditions"] = ["approval-recorded"]
+    assert list(v.iter_errors(x)) == []
+
+
+def test_invalid_times_and_claimed_empty_evidence_fail():
+    v = validator("decision-receipt")
+    valid = receipt()
+    for key, value in (("validUntil", "2026-12-10T12:05:00"),
+                       ("decisionTime", "yesterday-ish"), ("evidence", [])):
+        x = copy.deepcopy(valid)
+        x[key] = value
+        assert list(v.iter_errors(x))
+
+
+def test_schema_does_not_claim_to_verify_replay_or_digest():
+    v = validator("decision-receipt")
+    x = receipt()
+    x["effect"] = "different-vendor"
+    # Application-level digest verification and atomic use counting remain gates.
+    assert list(v.iter_errors(x)) == []
