@@ -1,0 +1,14 @@
+{
+  "id": "gaam:appeal-states:0.10.0",
+  "version": "0.10.0",
+  "values": [
+    "submitted",
+    "under-review",
+    "upheld",
+    "partially-upheld",
+    "dismissed",
+    "withdrawn"
+  ],
+  "extensionPolicy": "closed",
+  "status": "incomplete-candidate"
+}
