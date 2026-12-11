@@ -990,7 +990,7 @@
     {
       "id": "GAAM-GF-004",
       "section": "4.2 Primary Document",
-      "wording": "The framework **MUST** identify its official language or languages and SHOULD use BCP 47 language tags.",
+      "wording": "The framework **MUST** identify its official language or languages and SHOULD use RFC 5646 (BCP 47) language tags.",
       "profiles": [
         "foundation"
       ],
@@ -2820,7 +2820,7 @@
     },
     {
       "id": "GAAM-ART-001",
-      "section": "18.1 Canonical authority records",
+      "section": "17.1 Canonical authority records",
       "wording": "A machine-actionable authority record **MUST** identify its authority source, issuer, subject, permitted effects, scope, effective period, status, revocation authority and accountable parties.",
       "profiles": [
         "delegated-authority",
@@ -2838,7 +2838,7 @@
     },
     {
       "id": "GAAM-ART-002",
-      "section": "18.1 Canonical authority records",
+      "section": "17.1 Canonical authority records",
       "wording": "An authority record **MUST** distinguish permissions, prohibitions, obligations and constraints.",
       "profiles": [
         "delegated-authority",
@@ -2856,7 +2856,7 @@
     },
     {
       "id": "GAAM-ART-003",
-      "section": "18.1 Canonical authority records",
+      "section": "17.1 Canonical authority records",
       "wording": "A system **MUST NOT** treat an authority record as operative when its status, effective period, governing context or integrity cannot be validated.",
       "profiles": [
         "delegated-authority",
@@ -2874,7 +2874,7 @@
     },
     {
       "id": "GAAM-ART-004",
-      "section": "18.2 Canonical delegation records",
+      "section": "17.2 Canonical delegation records",
       "wording": "A delegation record **MUST** identify its parent authority, delegator, delegate, delegated scope, effective period, redelegation rule, status and propagation behaviour.",
       "profiles": [
         "delegated-authority",
@@ -2892,7 +2892,7 @@
     },
     {
       "id": "GAAM-ART-005",
-      "section": "18.2 Canonical delegation records",
+      "section": "17.2 Canonical delegation records",
       "wording": "Effective child authority **MUST** be no broader than the intersection of valid parent authority, delegated scope, applicable policy, current context, active status, valid time and applicable constraints.",
       "profiles": [
         "delegated-authority",
@@ -2910,7 +2910,7 @@
     },
     {
       "id": "GAAM-ART-006",
-      "section": "18.2 Canonical delegation records",
+      "section": "17.2 Canonical delegation records",
       "wording": "A delegation transition **MUST** emit or preserve a governance event sufficient to reconstruct the transition authority, time, prior state, new state and supporting evidence.",
       "profiles": [
         "delegated-authority",
@@ -2928,7 +2928,7 @@
     },
     {
       "id": "GAAM-LIFE-001",
-      "section": "18.3 Governance artifact lifecycles",
+      "section": "17.3 Governance artifact lifecycles",
       "wording": "A conformant implementation **MUST** apply declared lifecycle states and transitions to governance-critical artifacts.",
       "profiles": [
         "continuous-assurance",
@@ -2951,7 +2951,7 @@
     },
     {
       "id": "GAAM-LIFE-002",
-      "section": "18.3 Governance artifact lifecycles",
+      "section": "17.3 Governance artifact lifecycles",
       "wording": "Lifecycle transition rules **MUST** identify the authority permitted to cause each transition and the evidence required for that transition.",
       "profiles": [
         "continuous-assurance",
@@ -2973,7 +2973,7 @@
     },
     {
       "id": "GAAM-LIFE-003",
-      "section": "18.3 Governance artifact lifecycles",
+      "section": "17.3 Governance artifact lifecycles",
       "wording": "An invalid, unauthorised or out-of-sequence lifecycle transition **MUST** fail without activating the requested governance state.",
       "profiles": [
         "continuous-assurance",
@@ -2995,7 +2995,7 @@
     },
     {
       "id": "GAAM-LIFE-004",
-      "section": "18.3 Governance artifact lifecycles",
+      "section": "17.3 Governance artifact lifecycles",
       "wording": "Suspension, revocation, expiry, supersession and termination **MUST** have explicit effects on dependent artifacts and active decisions.",
       "profiles": [
         "continuous-assurance",
@@ -3017,7 +3017,7 @@
     },
     {
       "id": "GAAM-LIFE-005",
-      "section": "18.3 Governance artifact lifecycles",
+      "section": "17.3 Governance artifact lifecycles",
       "wording": "Archived governance artifacts **MUST** remain reconstructable but **MUST NOT** be treated as operative unless explicitly restored through an authorised transition.",
       "profiles": [
         "continuous-assurance",
@@ -3039,7 +3039,7 @@
     },
     {
       "id": "GAAM-ASR-001",
-      "section": "18.4 Assurance expressions",
+      "section": "17.4 Assurance expressions",
       "wording": "An assurance assertion **MUST** identify its subject, evaluated property, criteria, evaluator, method, evidence, scope, governance context, validity period, status, limitations and challenge route.",
       "profiles": [
         "continuous-assurance"
@@ -3058,7 +3058,7 @@
     },
     {
       "id": "GAAM-ASR-002",
-      "section": "18.4 Assurance expressions",
+      "section": "17.4 Assurance expressions",
       "wording": "Assurance labels from different domains or profiles **MUST NOT** be treated as equivalent without an explicit mapping of criteria, scope, evidence, evaluator competence, context and validity.",
       "profiles": [
         "continuous-assurance"
@@ -3077,7 +3077,7 @@
     },
     {
       "id": "GAAM-ASR-003",
-      "section": "18.4 Assurance expressions",
+      "section": "17.4 Assurance expressions",
       "wording": "Stale, suspended, withdrawn or contradicted assurance **MUST** trigger profile-defined safe behaviour.",
       "profiles": [
         "continuous-assurance"
@@ -3097,7 +3097,7 @@
     },
     {
       "id": "GAAM-PCOMP-001",
-      "section": "18.5 Profile composition",
+      "section": "17.5 Profile composition",
       "wording": "Every profile other than the Foundation Profile **MUST** declare the Foundation Profile as a dependency.",
       "profiles": [
         "foundation"
@@ -3114,7 +3114,7 @@
     },
     {
       "id": "GAAM-PCOMP-002",
-      "section": "18.5 Profile composition",
+      "section": "17.5 Profile composition",
       "wording": "A profile **MUST** declare its conformance targets, normative requirement mappings, required artifacts, required evidence, required tests, permitted exclusions and dependencies.",
       "profiles": [
         "foundation"
@@ -3131,7 +3131,7 @@
     },
     {
       "id": "GAAM-PROF-003",
-      "section": "18.5 Profile composition",
+      "section": "17.5 Profile composition",
       "wording": "A composite profile claim **MUST** satisfy dependency closure and **MUST NOT** suppress conflicting or additional requirements without an explicit resolution rule.",
       "profiles": [
         "foundation"
@@ -3148,7 +3148,7 @@
     },
     {
       "id": "GAAM-PROF-004",
-      "section": "18.5 Profile composition",
+      "section": "17.5 Profile composition",
       "wording": "A partial implementation **MUST NOT** claim full profile conformance.",
       "profiles": [
         "foundation"
@@ -3165,7 +3165,7 @@
     },
     {
       "id": "GAAM-OUT-001",
-      "section": "18.6 Decision outcomes and receipts",
+      "section": "17.6 Decision outcomes and receipts",
       "wording": "A trust decision **MUST** use a declared outcome vocabulary and identify any conditions attached to the outcome.",
       "profiles": [
         "agentic-systems",
@@ -3183,7 +3183,7 @@
     },
     {
       "id": "GAAM-OUT-002",
-      "section": "18.6 Decision outcomes and receipts",
+      "section": "17.6 Decision outcomes and receipts",
       "wording": "The base outcome vocabulary **MUST** support permit, deny, permit-with-conditions, restrict, suspend, require-additional-evidence, require-additional-approval, route-for-review and terminate.",
       "profiles": [
         "agentic-systems",
@@ -3201,7 +3201,7 @@
     },
     {
       "id": "GAAM-OUT-003",
-      "section": "18.6 Decision outcomes and receipts",
+      "section": "17.6 Decision outcomes and receipts",
       "wording": "A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party.",
       "profiles": [
         "agentic-systems",
@@ -3219,7 +3219,7 @@
     },
     {
       "id": "GAAM-DEC-004",
-      "section": "18.6 Decision outcomes and receipts",
+      "section": "17.6 Decision outcomes and receipts",
       "wording": "A receipt **MUST** minimise disclosed information while preserving sufficient provenance for review and reconstruction.",
       "profiles": [
         "agentic-systems",
@@ -3242,7 +3242,7 @@
     },
     {
       "id": "GAAM-SAFE-001",
-      "section": "18.7 Privacy, safety and affected-party protections",
+      "section": "17.7 Privacy, safety and affected-party protections",
       "wording": "Governance evidence and receipts **MUST** be limited to information necessary for the declared purpose and review obligations.",
       "profiles": [
         "agentic-systems",
@@ -3258,7 +3258,7 @@
     },
     {
       "id": "GAAM-SAFE-002",
-      "section": "18.7 Privacy, safety and affected-party protections",
+      "section": "17.7 Privacy, safety and affected-party protections",
       "wording": "A high-impact system **MUST** define interruption authority, degraded operation, safe failure, recovery and post-event review.",
       "profiles": [
         "agentic-systems",
@@ -3274,7 +3274,7 @@
     },
     {
       "id": "GAAM-SAFE-003",
-      "section": "18.7 Privacy, safety and affected-party protections",
+      "section": "17.7 Privacy, safety and affected-party protections",
       "wording": "Emergency authority **MUST** be time-bounded, purpose-bounded, attributable and subject to independent or otherwise conflict-controlled review.",
       "profiles": [
         "agentic-systems",
@@ -3290,7 +3290,7 @@
     },
     {
       "id": "GAAM-APR-001",
-      "section": "18.7 Privacy, safety and affected-party protections",
+      "section": "17.7 Privacy, safety and affected-party protections",
       "wording": "A consequential effect **MUST** identify affected-party notice, explanation, challenge, review and remedy arrangements proportionate to the effect.",
       "profiles": [
         "high-impact-systems"
@@ -3304,7 +3304,7 @@
     },
     {
       "id": "GAAM-APR-002",
-      "section": "18.7 Privacy, safety and affected-party protections",
+      "section": "17.7 Privacy, safety and affected-party protections",
       "wording": "A review mechanism **MUST** have practical authority to suspend, reverse, correct or remediate an outcome.",
       "profiles": [
         "high-impact-systems"
@@ -3318,7 +3318,7 @@
     },
     {
       "id": "GAAM-APR-003",
-      "section": "18.7 Privacy, safety and affected-party protections",
+      "section": "17.7 Privacy, safety and affected-party protections",
       "wording": "Remedy completion **MUST** produce evidence linked to the original decision and effect.",
       "profiles": [
         "high-impact-systems"
@@ -3332,7 +3332,7 @@
     },
     {
       "id": "GAAM-SYS-001",
-      "section": "18.7 Privacy, safety and affected-party protections",
+      "section": "17.7 Privacy, safety and affected-party protections",
       "wording": "A high-impact framework **MUST** define how individual effect records are aggregated to detect recurring, cohort-level or systemic harm.",
       "profiles": [
         "high-impact-systems"
@@ -3346,7 +3346,7 @@
     },
     {
       "id": "GAAM-SYS-002",
-      "section": "18.7 Privacy, safety and affected-party protections",
+      "section": "17.7 Privacy, safety and affected-party protections",
       "wording": "Detection of a declared systemic-harm threshold **MUST** trigger a governed intervention and preserve evidence of the response.",
       "profiles": [
         "high-impact-systems"
@@ -3360,7 +3360,7 @@
     },
     {
       "id": "GAAM-MKT-001",
-      "section": "18.8 Market integrity and recognition",
+      "section": "17.8 Market integrity and recognition",
       "wording": "Registry inclusion, accreditation or recognition **MUST NOT** be represented as universal trustworthiness.",
       "profiles": [
         "high-impact-systems",
@@ -3377,7 +3377,7 @@
     },
     {
       "id": "GAAM-MKT-002",
-      "section": "18.8 Market integrity and recognition",
+      "section": "17.8 Market integrity and recognition",
       "wording": "A framework **MUST** disclose material conflicts of interest affecting registry, accreditation or assurance decisions.",
       "profiles": [
         "high-impact-systems",
@@ -3394,7 +3394,7 @@
     },
     {
       "id": "GAAM-MKT-003",
-      "section": "18.8 Market integrity and recognition",
+      "section": "17.8 Market integrity and recognition",
       "wording": "A high-impact recognition arrangement **MUST** address opaque exclusion, portability barriers, self-preferencing and unsupported equivalence claims.",
       "profiles": [
         "high-impact-systems",

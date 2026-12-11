@@ -90,7 +90,7 @@ This specification is designed to be:
 
 ### 1.4 Normative language
 
-The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **MAY** and **OPTIONAL** are to be interpreted as described in BCP 14 when, and only when, they appear in all capitals.
+The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **MAY** and **OPTIONAL** are to be interpreted as described in RFC 2119 and RFC 8174 (BCP 14) when, and only when, they appear in all capitals.
 
 ### 1.5 Conformance notation
 
@@ -446,7 +446,7 @@ The Primary Document MUST define normative-language conventions, glossary source
 
 #### 4.2.3 Localisation
 
-**GAAM-GF-004:** The framework **MUST** identify its official language or languages and SHOULD use BCP 47 language tags.
+**GAAM-GF-004:** The framework **MUST** identify its official language or languages and SHOULD use RFC 5646 (BCP 47) language tags.
 
 **GAAM-GF-005:** Where multiple official versions exist, the framework **MUST** define how inconsistencies are resolved.
 
@@ -1263,44 +1263,118 @@ Governance infrastructure is itself a target for compromise and capture. Framewo
 
 ---
 
-## 17. Illustrative examples
+## 17. Canonical governance artifacts
 
-### 17.1 Delegated purchasing agent
+### 17.1 Canonical authority records
 
-A person delegates authority to a purchasing agent to acquire office equipment up to a defined value, from approved vendors, before a deadline. The agent has technical capability to use a payment tool, but the runtime decision service verifies the task-bound delegation, vendor status, aggregate spend, evidence freshness and prohibition against redelegation. A decision receipt records the authority chain, policy version, evidence and payment effect.
+**GAAM-ART-001:** A machine-actionable authority record **MUST** identify its authority source, issuer, subject, permitted effects, scope, effective period, status, revocation authority and accountable parties.
 
-The example demonstrates that account access is not authority; the transaction is admitted only after contextual evaluation.
+**GAAM-ART-002:** An authority record **MUST** distinguish permissions, prohibitions, obligations and constraints.
 
-### 17.2 Cross-border professional registry
+**GAAM-ART-003:** A system **MUST NOT** treat an authority record as operative when its status, effective period, governing context or integrity cannot be validated.
 
-A relying organisation discovers a professional through a foreign registry. The local framework recognises only specified registration classes, for a defined purpose, subject to current status and assurance. The registry path supports the local decision but does not determine it. A conflicting suspension notice routes the request for review.
+### 17.2 Canonical delegation records
 
-### 17.3 Multi-agent benefit application
+**GAAM-ART-004:** A delegation record **MUST** identify its parent authority, delegator, delegate, delegated scope, effective period, redelegation rule, status and propagation behaviour.
 
-An intake agent gathers information, an evidence agent validates documents, and an eligibility agent recommends an outcome. None has unilateral authority to issue a benefit. A decision service applies policy, records each agent’s contribution and routes high-impact denials for accountable review. The affected person receives notice and a correction route.
+**GAAM-ART-005:** Effective child authority **MUST** be no broader than the intersection of valid parent authority, delegated scope, applicable policy, current context, active status, valid time and applicable constraints.
 
-### 17.4 Continuous assurance failure
+**GAAM-ART-006:** A delegation transition **MUST** emit or preserve a governance event sufficient to reconstruct the transition authority, time, prior state, new state and supporting evidence.
 
-A certified service loses access to required monitoring data. The continuous assurance service reports an assurance gap rather than silently preserving a green status. High-risk effects are suspended while low-risk effects are restricted according to policy.
+### 17.3 Governance artifact lifecycles
 
----
+**GAAM-LIFE-001:** A conformant implementation **MUST** apply declared lifecycle states and transitions to governance-critical artifacts.
 
-## 18. Implementation guidance
+**GAAM-LIFE-002:** Lifecycle transition rules **MUST** identify the authority permitted to cause each transition and the evidence required for that transition.
 
-This section is informative.
+**GAAM-LIFE-003:** An invalid, unauthorised or out-of-sequence lifecycle transition **MUST** fail without activating the requested governance state.
 
-Framework authors should begin with effects and accountability rather than documents. A useful sequence is:
+**GAAM-LIFE-004:** Suspension, revocation, expiry, supersession and termination **MUST** have explicit effects on dependent artifacts and active decisions.
 
-1. Identify consequential effects.
-2. Identify affected parties and harms.
-3. Identify legitimate authority sources.
-4. Define roles, delegations and accountability.
-5. Define the evidence and assurance needed before each effect.
-6. Define runtime decisions, enforcement and receipts.
-7. Define lifecycle, incident and redress procedures.
-8. Package these requirements into controlled documents and profiles.
+**GAAM-LIFE-005:** Archived governance artifacts **MUST** remain reconstructable but **MUST NOT** be treated as operative unless explicitly restored through an authorised transition.
 
-Implementations should avoid representing trust as a single scalar score. Where scores are used, the derivation, context, limitations and decision policy should remain visible.
+### 17.4 Assurance expressions
+
+**GAAM-ASR-001:** An assurance assertion **MUST** identify its subject, evaluated property, criteria, evaluator, method, evidence, scope, governance context, validity period, status, limitations and challenge route.
+
+**GAAM-ASR-002:** Assurance labels from different domains or profiles **MUST NOT** be treated as equivalent without an explicit mapping of criteria, scope, evidence, evaluator competence, context and validity.
+
+**GAAM-ASR-003:** Stale, suspended, withdrawn or contradicted assurance **MUST** trigger profile-defined safe behaviour.
+
+### 17.5 Profile composition
+
+**GAAM-PCOMP-001:** Every profile other than the Foundation Profile **MUST** declare the Foundation Profile as a dependency.
+
+**GAAM-PCOMP-002:** A profile **MUST** declare its conformance targets, normative requirement mappings, required artifacts, required evidence, required tests, permitted exclusions and dependencies.
+
+**GAAM-PROF-003:** A composite profile claim **MUST** satisfy dependency closure and **MUST NOT** suppress conflicting or additional requirements without an explicit resolution rule.
+
+**GAAM-PROF-004:** A partial implementation **MUST NOT** claim full profile conformance.
+
+### 17.6 Decision outcomes and receipts
+
+**GAAM-OUT-001:** A trust decision **MUST** use a declared outcome vocabulary and identify any conditions attached to the outcome.
+
+**GAAM-OUT-002:** The base outcome vocabulary **MUST** support permit, deny, permit-with-conditions, restrict, suspend, require-additional-evidence, require-additional-approval, route-for-review and terminate.
+
+**GAAM-OUT-003:** A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party.
+
+**GAAM-DEC-004:** A receipt **MUST** minimise disclosed information while preserving sufficient provenance for review and reconstruction.
+
+### 17.7 Privacy, safety and affected-party protections
+
+**GAAM-SAFE-001:** Governance evidence and receipts **MUST** be limited to information necessary for the declared purpose and review obligations.
+
+**GAAM-SAFE-002:** A high-impact system **MUST** define interruption authority, degraded operation, safe failure, recovery and post-event review.
+
+**GAAM-SAFE-003:** Emergency authority **MUST** be time-bounded, purpose-bounded, attributable and subject to independent or otherwise conflict-controlled review.
+
+**GAAM-APR-001:** A consequential effect **MUST** identify affected-party notice, explanation, challenge, review and remedy arrangements proportionate to the effect.
+
+**GAAM-APR-002:** A review mechanism **MUST** have practical authority to suspend, reverse, correct or remediate an outcome.
+
+**GAAM-APR-003:** Remedy completion **MUST** produce evidence linked to the original decision and effect.
+
+**GAAM-SYS-001:** A high-impact framework **MUST** define how individual effect records are aggregated to detect recurring, cohort-level or systemic harm.
+
+**GAAM-SYS-002:** Detection of a declared systemic-harm threshold **MUST** trigger a governed intervention and preserve evidence of the response.
+
+### 17.8 Market integrity and recognition
+
+**GAAM-MKT-001:** Registry inclusion, accreditation or recognition **MUST NOT** be represented as universal trustworthiness.
+
+**GAAM-MKT-002:** A framework **MUST** disclose material conflicts of interest affecting registry, accreditation or assurance decisions.
+
+**GAAM-MKT-003:** A high-impact recognition arrangement **MUST** address opaque exclusion, portability barriers, self-preferencing and unsupported equivalence claims.
+
+
+## 18. Artifact precedence and candidate invariants
+
+When GAAM artifacts conflict, the normative specification governs substantive meaning; normative JSON Schemas govern machine-readable structure; controlled vocabularies govern enumerated terms; profile manifests govern declared profile composition; and conformance tests provide evidence without redefining the specification. An implementation MUST disclose any unresolved conflict rather than selecting the least restrictive interpretation.
+
+The following candidate invariants apply across profiles where the relevant capability is present:
+
+1. Authority MUST originate from an identifiable authority source and MUST remain within its declared scope and effective period.
+2. Delegation MUST NOT enlarge authority, bypass a prohibition, exceed redelegation permission or obscure the originating principal.
+3. Suspension, expiry and revocation MUST be evaluated before an effect is authorised and MUST propagate to dependent authority where the governing policy requires it.
+4. A trust decision MUST identify the authority, policy, evidence and assurance state used to reach the outcome.
+5. A consequential effect MUST be traceable to a decision receipt and an accountable party.
+6. High-impact operation MUST provide an appeal path, remedy path and affected-party evidence appropriate to the claimed profile.
+7. A conformance claim MUST NOT represent structural validation as behavioural assurance or self-assessment as independent assessment.
+8. A governance package MUST be rejected when required artifacts, integrity evidence or profile dependencies are absent or inconsistent.
+
+## 19. References
+
+### 19.1 Normative references
+
+- RFC 2119 and RFC 8174 (BCP 14), requirement keywords.
+- RFC 5646 (BCP 47), language tags.
+- RFC 3339, date and time on the Internet.
+- JSON Schema Draft 2020-12, machine-readable artifact syntax and validation.
+
+### 19.2 Informative references
+
+- RFC 8785, JSON canonicalization. A schema field naming this algorithm does not verify a digest or signature.
 
 ---
 
@@ -1403,107 +1477,7 @@ Implementations should avoid representing trust as a single scalar score. Where 
 ---
 
 
-## 18. Feature-complete governance artifacts
-
-### 18.1 Canonical authority records
-
-**GAAM-ART-001:** A machine-actionable authority record **MUST** identify its authority source, issuer, subject, permitted effects, scope, effective period, status, revocation authority and accountable parties.
-
-**GAAM-ART-002:** An authority record **MUST** distinguish permissions, prohibitions, obligations and constraints.
-
-**GAAM-ART-003:** A system **MUST NOT** treat an authority record as operative when its status, effective period, governing context or integrity cannot be validated.
-
-### 18.2 Canonical delegation records
-
-**GAAM-ART-004:** A delegation record **MUST** identify its parent authority, delegator, delegate, delegated scope, effective period, redelegation rule, status and propagation behaviour.
-
-**GAAM-ART-005:** Effective child authority **MUST** be no broader than the intersection of valid parent authority, delegated scope, applicable policy, current context, active status, valid time and applicable constraints.
-
-**GAAM-ART-006:** A delegation transition **MUST** emit or preserve a governance event sufficient to reconstruct the transition authority, time, prior state, new state and supporting evidence.
-
-### 18.3 Governance artifact lifecycles
-
-**GAAM-LIFE-001:** A conformant implementation **MUST** apply declared lifecycle states and transitions to governance-critical artifacts.
-
-**GAAM-LIFE-002:** Lifecycle transition rules **MUST** identify the authority permitted to cause each transition and the evidence required for that transition.
-
-**GAAM-LIFE-003:** An invalid, unauthorised or out-of-sequence lifecycle transition **MUST** fail without activating the requested governance state.
-
-**GAAM-LIFE-004:** Suspension, revocation, expiry, supersession and termination **MUST** have explicit effects on dependent artifacts and active decisions.
-
-**GAAM-LIFE-005:** Archived governance artifacts **MUST** remain reconstructable but **MUST NOT** be treated as operative unless explicitly restored through an authorised transition.
-
-### 18.4 Assurance expressions
-
-**GAAM-ASR-001:** An assurance assertion **MUST** identify its subject, evaluated property, criteria, evaluator, method, evidence, scope, governance context, validity period, status, limitations and challenge route.
-
-**GAAM-ASR-002:** Assurance labels from different domains or profiles **MUST NOT** be treated as equivalent without an explicit mapping of criteria, scope, evidence, evaluator competence, context and validity.
-
-**GAAM-ASR-003:** Stale, suspended, withdrawn or contradicted assurance **MUST** trigger profile-defined safe behaviour.
-
-### 18.5 Profile composition
-
-**GAAM-PCOMP-001:** Every profile other than the Foundation Profile **MUST** declare the Foundation Profile as a dependency.
-
-**GAAM-PCOMP-002:** A profile **MUST** declare its conformance targets, normative requirement mappings, required artifacts, required evidence, required tests, permitted exclusions and dependencies.
-
-**GAAM-PROF-003:** A composite profile claim **MUST** satisfy dependency closure and **MUST NOT** suppress conflicting or additional requirements without an explicit resolution rule.
-
-**GAAM-PROF-004:** A partial implementation **MUST NOT** claim full profile conformance.
-
-### 18.6 Decision outcomes and receipts
-
-**GAAM-OUT-001:** A trust decision **MUST** use a declared outcome vocabulary and identify any conditions attached to the outcome.
-
-**GAAM-OUT-002:** The base outcome vocabulary **MUST** support permit, deny, permit-with-conditions, restrict, suspend, require-additional-evidence, require-additional-approval, route-for-review and terminate.
-
-**GAAM-OUT-003:** A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party.
-
-**GAAM-DEC-004:** A receipt **MUST** minimise disclosed information while preserving sufficient provenance for review and reconstruction.
-
-### 18.7 Privacy, safety and affected-party protections
-
-**GAAM-SAFE-001:** Governance evidence and receipts **MUST** be limited to information necessary for the declared purpose and review obligations.
-
-**GAAM-SAFE-002:** A high-impact system **MUST** define interruption authority, degraded operation, safe failure, recovery and post-event review.
-
-**GAAM-SAFE-003:** Emergency authority **MUST** be time-bounded, purpose-bounded, attributable and subject to independent or otherwise conflict-controlled review.
-
-**GAAM-APR-001:** A consequential effect **MUST** identify affected-party notice, explanation, challenge, review and remedy arrangements proportionate to the effect.
-
-**GAAM-APR-002:** A review mechanism **MUST** have practical authority to suspend, reverse, correct or remediate an outcome.
-
-**GAAM-APR-003:** Remedy completion **MUST** produce evidence linked to the original decision and effect.
-
-**GAAM-SYS-001:** A high-impact framework **MUST** define how individual effect records are aggregated to detect recurring, cohort-level or systemic harm.
-
-**GAAM-SYS-002:** Detection of a declared systemic-harm threshold **MUST** trigger a governed intervention and preserve evidence of the response.
-
-### 18.8 Market integrity and recognition
-
-**GAAM-MKT-001:** Registry inclusion, accreditation or recognition **MUST NOT** be represented as universal trustworthiness.
-
-**GAAM-MKT-002:** A framework **MUST** disclose material conflicts of interest affecting registry, accreditation or assurance decisions.
-
-**GAAM-MKT-003:** A high-impact recognition arrangement **MUST** address opaque exclusion, portability barriers, self-preferencing and unsupported equivalence claims.
-
-
-## Annex B.1. Normative artifact precedence and candidate invariants
-
-When GAAM artifacts conflict, the normative specification governs substantive meaning; normative JSON Schemas govern machine-readable structure; controlled vocabularies govern enumerated terms; profile manifests govern declared profile composition; and conformance tests provide evidence without redefining the specification. An implementation MUST disclose any unresolved conflict rather than selecting the least restrictive interpretation.
-
-The following candidate invariants apply across profiles where the relevant capability is present:
-
-1. Authority MUST originate from an identifiable authority source and MUST remain within its declared scope and effective period.
-2. Delegation MUST NOT enlarge authority, bypass a prohibition, exceed redelegation permission or obscure the originating principal.
-3. Suspension, expiry and revocation MUST be evaluated before an effect is authorised and MUST propagate to dependent authority where the governing policy requires it.
-4. A trust decision MUST identify the authority, policy, evidence and assurance state used to reach the outcome.
-5. A consequential effect MUST be traceable to a decision receipt and an accountable party.
-6. High-impact operation MUST provide an appeal path, remedy path and affected-party evidence appropriate to the claimed profile.
-7. A conformance claim MUST NOT represent structural validation as behavioural assurance or self-assessment as independent assessment.
-8. A governance package MUST be rejected when required artifacts, integrity evidence or profile dependencies are absent or inconsistent.
-
-## Annex C. Resolved architectural decisions for v0.9.0
+## Annex C. Resolved architectural decisions for edition v0.9.0
 
 The v0.9.0 Candidate Specification adopts the following decisions:
 
@@ -1521,3 +1495,43 @@ The v0.9.0 Candidate Specification adopts the following decisions:
 ## Annex D. Architectural provenance and compatibility posture
 
 GAAM is an independent metamodel. Informative mappings may assist adoption from other governance models, but they do not create specification lineage, normative incorporation, semantic equivalence or dependency. Conformance claims apply only to the GAAM version and profiles explicitly identified by the claimant.
+## Annex E. Illustrative examples (informative)
+
+### E.1 Delegated purchasing agent
+
+A person delegates authority to a purchasing agent to acquire office equipment up to a defined value, from approved vendors, before a deadline. The agent has technical capability to use a payment tool, but the runtime decision service verifies the task-bound delegation, vendor status, aggregate spend, evidence freshness and prohibition against redelegation. A decision receipt records the authority chain, policy version, evidence and payment effect.
+
+The example demonstrates that account access is not authority; the transaction is admitted only after contextual evaluation.
+
+### E.2 Cross-border professional registry
+
+A relying organisation discovers a professional through a foreign registry. The local framework recognises only specified registration classes, for a defined purpose, subject to current status and assurance. The registry path supports the local decision but does not determine it. A conflicting suspension notice yields `route-for-review`.
+
+### E.3 Multi-agent benefit application
+
+An intake agent gathers information, an evidence agent validates documents, and an eligibility agent recommends an outcome. None has unilateral authority to issue a benefit. A decision service applies policy, records each agent’s contribution and routes high-impact denials for accountable review. The affected person receives notice and a correction route.
+
+### E.4 Continuous assurance failure
+
+A certified service loses access to required monitoring data. The continuous assurance service reports an assurance gap rather than silently preserving a green status. High-risk effects are suspended while low-risk effects are restricted according to policy.
+
+---
+
+## Annex F. Implementation guidance (informative)
+
+This section is informative.
+
+Framework authors should begin with effects and accountability rather than documents. A useful sequence is:
+
+1. Identify consequential effects.
+2. Identify affected parties and harms.
+3. Identify legitimate authority sources.
+4. Define roles, delegations and accountability.
+5. Define the evidence and assurance needed before each effect.
+6. Define runtime decisions, enforcement and receipts.
+7. Define lifecycle, incident and redress procedures.
+8. Package these requirements into controlled documents and profiles.
+
+Implementations should avoid representing trust as a single scalar score. Where scores are used, the derivation, context, limitations and decision policy should remain visible.
+
+---
