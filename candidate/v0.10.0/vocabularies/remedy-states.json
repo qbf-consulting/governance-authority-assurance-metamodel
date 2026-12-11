@@ -1,0 +1,12 @@
+{
+  "id": "gaam:remedy-states:0.10.0",
+  "version": "0.10.0",
+  "values": [
+    "pending",
+    "in-progress",
+    "completed",
+    "cancelled"
+  ],
+  "extensionPolicy": "closed",
+  "status": "incomplete-candidate"
+}
