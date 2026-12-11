@@ -1,0 +1,27 @@
+---
+title: "GAAM v0.10.0 Candidate change decision and evidence gates"
+nav_exclude: true
+artifact_type: "Candidate change record"
+normative_status: "Maintainer direction accepted; release decision pending"
+---
+# GAAM v0.10.0 Candidate change decision and evidence gates
+
+**Status:** Maintainer direction accepted on 10 December 2026; detailed v0.10.0 contract and release acceptance pending.
+
+The maintainer approved a new Candidate normative baseline and breaking semantic corrections to address [review #135](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135). The approved licensing allocation is CC BY 4.0 for prose and governed content, Apache-2.0 for repository-authored code, schemas and executable conformance assets. PR #140 implemented that allocation. This decision does not claim a separate patent commitment for the specification or rights over third-party contributions.
+
+## Compatibility decision
+
+The v0.9.0 normative edition, its schema `$id`s, profile identifiers and claims retain their historical meaning. A corrected v0.10.0 edition uses distinct profile and schema identifiers. A distribution version is not a normative edition. No existing claim is upgraded by changing a release number, changing a URL or passing a draft validator.
+
+The [proposed draft](specification.md) changes profile coverage and target semantics, establishes a consequential-effect classification floor, defines time and freshness boundaries, separates data-channel content from authority, and binds admission decisions to effects and enforcement. These are compatibility-significant because they can invalidate behaviour previously accepted under v0.9.0. They are proposed contractual details, not an assertion that the full release has been accepted.
+
+## Threat, privacy and assurance consequences
+
+The intended fail-safe boundary rejects authority laundering from retrieved content, widened or unfamiliar delegation scope, expired or replayed admissions, and stale status. A schema-valid digest does not authenticate an issuer or prevent replay; a subset result does not establish parent authority; and a linked framework claim does not prove that it governs a specific agent. Receipt references can create cross-context correlation and require purpose-bound access and minimisation. The threat register, privacy controls, and raw positive and negative conformance vectors still need to match the final obligations.
+
+## Evidence and release gates
+
+Author-side validation presently checks draft identifier/profile closure, structural schema constraints, a limited exact-set scope comparison, claim-link consistency, and [catalogue](requirement-traceability.json) freshness. The catalogue explicitly reports testable requirements without executable references and does not claim requirement-specific verification. Before replacing the current normative pointer, the remaining review findings must be dispositioned against a complete versioned specification and schema set; normative IDs, profiles, vocabularies, traceability, examples and tests must agree; migration and historical resolution must work; and the release head must pass repository CI and publication checks. An explicit release decision then records the final source commit and compatibility boundary. The v1.0.0 independent-implementation exit criteria remain distinct from this Candidate release decision.
+
+This record is the rationale for undertaking the versioned correction, not a waiver of the repository's evidence and release gates. The [migration note](migration.md) lists current consumer actions and the dependencies that prevent production migration today.

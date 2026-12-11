@@ -1,0 +1,28 @@
+---
+title: "GAAM v0.9.0 to proposed v0.10.0 migration"
+nav_exclude: true
+artifact_type: "Preliminary migration guidance"
+normative_status: "Incomplete candidate; no v0.10.0 claim yet"
+---
+# GAAM v0.9.0 to proposed v0.10.0 migration
+
+**Current publication:** specification edition v0.9.0, distribution v0.9.5. **Proposed:** v0.10.0 Candidate, incomplete and not claimable. Keep v0.9.0 artifacts and evidence under their original identifiers for historical interpretation.
+
+| Consumer surface | Proposed change | Migration action |
+|---|---|---|
+| Profile claims | Eight v0.10.0 manifest IDs change obligation coverage; 66 formerly unprofiled source IDs are mapped and additional draft IDs exist. | Reassess the target against the new mapping and issue a new claim with fresh evidence. Do not relabel an old claim. |
+| Foundation target | Old Foundation allowed `framework`, `document`, `package`; the proposal claims Foundation for `framework`. | Assess controlled documents within a framework claim. Determine whether an old `package` was a governed artifact or an independently claimable `governance-package`; there is no automatic translation. |
+| Other profile targets | The candidate [target vocabulary](vocabularies/conformance-targets.json) limits profile claims to the declared target tokens. | Select the actual assessed subject. Artifact-level review of a decision, receipt or authority record is not a profile claim for the whole service. |
+| Composed claims | A non-Foundation claim references a distinct Foundation claim and identifies its governing framework. | Bind the dependency to the actual framework subject and re-evaluate its status and validity at assessment time. A reference or digest alone is not proof of applicability or issuer authority. |
+| Machine-readable artifacts | Distinct draft schema `$id`s encode stronger delegation, receipt and claim fields; the rest of the canonical schema set has not been migrated. | Preserve old schemas for old artifacts. Prototype the new fields on separate artifacts, verify digest and replay semantics outside JSON Schema, and wait for the complete versioned schema set before operational migration. |
+| Runtime decisions | Proposed classification, time, authority-source and enforcement rules can reject previously admitted effects. | Inventory effect classes, including the minimum consequential floor; declare time/freshness bounds; locate admission enforcement and status sources; test positive, negative and boundary cases before switching policy. |
+| Evidence levels | Draft §15.6 distinguishes conformance evidence levels from contextual assurance. | Re-evaluate each claim against its lowest supported level and dependency evidence; an `independent` label is not an independent assessment. |
+| Identifiers and publication | Frozen v0.9 schema IDs remain historical; draft schema IDs use a QBF host. | Do not rewrite archived artifacts. Verify candidate ID resolution, provenance and publication integrity before migration; the final mapping and trust anchor remain pending. |
+
+## Rollout boundary
+
+Maintain v0.9.0 evaluation for historical claims while piloting v0.10.0 on isolated artifacts. Never interpret a v0.9.0 profile identifier as the new obligation set. Treat a draft validator's positive result as structural evidence only. Publish a final cross-edition mapping, release notes and recovery procedure when the complete v0.10.0 release is validated. Existing evidence may be reused only after its subject, edition, configuration, time, provenance and applicability are re-established; otherwise request fresh evidence.
+
+## Not ready for operational migration
+
+The candidate lacks a complete schema set, an authenticated decision-receipt verification and atomic replay contract, a full scope algebra, live authority/status integration, requirement-specific tests for the [reported gaps](requirement-traceability.json), threat/privacy disposition, and final publication evidence. These are dependencies, not approvals being withheld. [Review #135](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135) remains the tracking record.
