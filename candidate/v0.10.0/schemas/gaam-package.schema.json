@@ -59,7 +59,8 @@
         "required": [
           "id",
           "path",
-          "mediaType"
+          "mediaType",
+          "sha256"
         ],
         "properties": {
           "id": {
@@ -73,6 +74,10 @@
           "mediaType": {
             "type": "string",
             "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
         },
         "additionalProperties": false

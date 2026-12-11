@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Structural candidate package intake; does not authenticate integrity or authority."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -33,6 +34,9 @@ def check(package, package_dir=None):
             path = root / artifact["path"]
             if not path.resolve().is_relative_to(root) or not path.is_file():
                 errors.append(f"missing or escaping artifact: {artifact['path']}")
+            elif isinstance(artifact.get("sha256"), str):
+                if hashlib.sha256(path.read_bytes()).hexdigest() != artifact["sha256"]:
+                    errors.append(f"artifact digest mismatch: {artifact['path']}")
     return errors
 
 

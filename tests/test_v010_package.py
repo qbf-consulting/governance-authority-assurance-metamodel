@@ -45,8 +45,11 @@ def test_missing_or_mismatched_declaration_and_unsafe_floor_fail():
 
 def test_artifact_escape_missing_file_and_symlink_are_rejected(tmp_path):
     base = example()
-    (tmp_path / "declared-parameters.json").write_text("{}")
+    (tmp_path / "declared-parameters.json").write_bytes((BASE / "examples/declared-parameters.json").read_bytes())
     assert module.check(base, tmp_path) == []
+    (tmp_path / "declared-parameters.json").write_text("tampered")
+    assert any("digest mismatch" in error for error in module.check(base, tmp_path))
+    (tmp_path / "declared-parameters.json").write_bytes((BASE / "examples/declared-parameters.json").read_bytes())
     for path in ("../secret.json", "missing.json", "/tmp/secret.json"):
         bad = copy.deepcopy(base)
         bad["artifacts"][0]["path"] = path

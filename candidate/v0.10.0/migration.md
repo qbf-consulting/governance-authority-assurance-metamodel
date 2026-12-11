@@ -41,4 +41,4 @@ A v0.9.0 emergency-authority assessment that only documented a reviewable route 
 
 ## Parameter package binding
 
-A v0.10.0 package now carries an effect-class declaration with the same framework identifier and a local artifact list. A structurally passing candidate intake does not authenticate the listed artifacts or the package integrity statement; downstream consumers must not treat this result as a governance acceptance or runtime authorization. Historical v0.9.0 packages retain their schema and meaning.
+A v0.10.0 package now carries an effect-class declaration with the same framework identifier and a local artifact list. A structurally passing candidate intake checks local artifact digests but does not authenticate the publisher or the package integrity statement; downstream consumers must not treat this result as a governance acceptance or runtime authorization. Historical v0.9.0 packages retain their schema and meaning.

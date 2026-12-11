@@ -11,7 +11,8 @@
     {
       "id": "urn:example:artifact:parameter-declaration",
       "path": "declared-parameters.json",
-      "mediaType": "application/json"
+      "mediaType": "application/json",
+      "sha256": "78da70d7af7e5c0789aca354a79b53b781f3c961eae60025d702fbdee351bcf1"
     }
   ],
   "schemas": [
