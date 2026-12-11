@@ -38,3 +38,7 @@ The candidate lacks a complete schema set, an authenticated decision-receipt ver
 ## Emergency review and high-impact notice
 
 A v0.9.0 emergency-authority assessment that only documented a reviewable route must be re-evaluated against v0.10.0 conflict-controlled review. For high-impact effects, a notice arrangement alone does not establish delivery: a claimant must show notice where lawful and practicable, or a recorded basis for withholding or delay and an alternate review route. A receipt reference must resolve to an existing receipt for the effect; a dangling reference does not satisfy GAAM-RUN-005. These are breaking normative readings of GAAM-AUTH-008 and GAAM-RED-002; historical claims are not upgraded.
+
+## Parameter package binding
+
+A v0.10.0 package now carries an effect-class declaration with the same framework identifier and a local artifact list. A structurally passing candidate intake does not authenticate the listed artifacts or the package integrity statement; downstream consumers must not treat this result as a governance acceptance or runtime authorization. Historical v0.9.0 packages retain their schema and meaning.
