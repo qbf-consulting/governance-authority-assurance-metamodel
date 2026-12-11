@@ -29,3 +29,17 @@ def test_untagged_normative_statement_fails_candidate_validation():
     assert any("UNTAGGED-NORMATIVE" in e for e in module.check_structure(altered))
     altered = text.replace("**GAAM-INV-008:** A governance package MUST", "A governance package MUST")
     assert any("UNTAGGED-NORMATIVE" in e for e in module.check_structure(altered))
+
+
+def test_overlap_register_rejects_unknown_or_double_counted_ids():
+    import copy
+    import json
+    register = json.loads((ROOT / "candidate/v0.10.0/requirement-aliases.json").read_text())
+    text = module.SOURCE.read_text()
+    assert module.check_overlaps(register, text) == []
+    bad = copy.deepcopy(register)
+    bad["clusters"][0]["members"][0]["id"] = "GAAM-NOT-999"
+    assert module.check_overlaps(bad, text)
+    bad = copy.deepcopy(register)
+    bad["clusters"][1]["members"][0]["id"] = bad["clusters"][0]["canonical"]
+    assert module.check_overlaps(bad, text)

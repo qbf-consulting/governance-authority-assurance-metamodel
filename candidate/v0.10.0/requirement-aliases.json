@@ -1,0 +1,16 @@
+{
+  "candidateEdition": "0.10.0",
+  "status": "interpretation-register",
+  "rule": "Only exact restatements share an assessment result. Complementary IDs retain their distinct obligations and profile applicability; neither is silently waived by satisfying the other.",
+  "clusters": [
+    {"topic": "emergency-authority", "canonical": "GAAM-AUTH-008", "members": [{"id": "GAAM-SAFE-003", "relation": "restatement", "assessment": "The same conflict-controlled review evidence is required for both; emergency scope and time bounds also apply."}]},
+    {"topic": "affected-party-notice", "canonical": "GAAM-RED-002", "members": [{"id": "GAAM-APR-001", "relation": "complement", "assessment": "An arrangement is required for consequential effects; high-impact notice delivery or recorded lawful/practical exception and alternate review is assessed separately."}]},
+    {"topic": "decision-receipt", "canonical": "GAAM-RUN-005", "members": [{"id": "GAAM-OUT-003", "relation": "complement", "assessment": "A receipt is required for each consequential effect; the referenced receipt must exist and meet content and accountability obligations."}, {"id": "GAAM-INV-005", "relation": "complement", "assessment": "Traceability to the effect and accountable party remains separately assessable."}]},
+    {"topic": "minimisation", "canonical": "GAAM-PRIV-001", "members": [{"id": "GAAM-RUN-006", "relation": "complement", "assessment": "Runtime receipt confidentiality adds an authorised audit/review/challenge boundary."}, {"id": "GAAM-DEC-004", "relation": "complement", "assessment": "Receipt disclosure must retain review and reconstruction provenance."}, {"id": "GAAM-SAFE-001", "relation": "complement", "assessment": "Declared purpose and review obligations constrain governance evidence and receipts."}]},
+    {"topic": "registry-trust", "canonical": "GAAM-REG-001", "members": [{"id": "GAAM-REL-005", "relation": "restatement", "assessment": "Registry inclusion alone cannot establish universal trustworthiness."}, {"id": "GAAM-MKT-001", "relation": "complement", "assessment": "The market rule also covers accreditation and recognition."}]},
+    {"topic": "review-authority", "canonical": "GAAM-RED-005", "members": [{"id": "GAAM-APR-002", "relation": "complement", "assessment": "Confirm/modify and suspend/reverse/correct/remediate powers must each be assessed where applicable; one list does not erase the other."}]},
+    {"topic": "graph-path-decision", "canonical": "GAAM-DEC-002", "members": [{"id": "GAAM-GRAPH-002", "relation": "restatement", "assessment": "A graph path is evidence, not a decision."}, {"id": "GAAM-INV-004", "relation": "complement", "assessment": "The decision must identify authority, policy, evidence and assurance state."}]},
+    {"topic": "conflicts-of-interest", "canonical": "GAAM-ASSUR-006", "members": [{"id": "GAAM-MKT-002", "relation": "complement", "assessment": "Provider competence/conflict disclosure and framework-level registry/accreditation/assurance decision conflicts have different subjects."}]},
+    {"topic": "partial-profile-claims", "canonical": "GAAM-PROF-002", "members": [{"id": "GAAM-PROF-004", "relation": "complement", "assessment": "A missing mandatory category or requirement and a partial implementation each bar a full claim unless an explicitly permitted exception applies."}]}
+  ]
+}

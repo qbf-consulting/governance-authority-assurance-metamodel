@@ -34,3 +34,7 @@ Maintain v0.9.0 evaluation for historical claims while piloting v0.10.0 on isola
 ## Not ready for operational migration
 
 The candidate lacks a complete schema set, an authenticated decision-receipt verification and atomic replay contract, a full scope algebra, live authority/status integration, requirement-specific tests for the [reported gaps](requirement-traceability.json), threat/privacy disposition, and final publication evidence. These are dependencies, not approvals being withheld. [Review #135](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135) remains the tracking record.
+
+## Emergency review and high-impact notice
+
+A v0.9.0 emergency-authority assessment that only documented a reviewable route must be re-evaluated against v0.10.0 conflict-controlled review. For high-impact effects, a notice arrangement alone does not establish delivery: a claimant must show notice where lawful and practicable, or a recorded basis for withholding or delay and an alternate review route. A receipt reference must resolve to an existing receipt for the effect; a dangling reference does not satisfy GAAM-RUN-005. These are breaking normative readings of GAAM-AUTH-008 and GAAM-RED-002; historical claims are not upgraded.

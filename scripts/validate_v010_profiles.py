@@ -107,6 +107,25 @@ def check_profiles(specification, manifests, pages, frozen=None, targets=None):
     return errors
 
 
+def check_overlaps(register, specification):
+    ids = set(re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", specification))
+    errors = []
+    seen = set()
+    if register.get("candidateEdition") != "0.10.0":
+        errors.append("overlap register edition mismatch")
+    for cluster in register.get("clusters", []):
+        canonical = cluster.get("canonical")
+        if canonical not in ids or canonical in seen:
+            errors.append(f"overlap canonical missing or repeated: {canonical}")
+        seen.add(canonical)
+        for member in cluster.get("members", []):
+            rid = member.get("id")
+            if rid not in ids or rid in seen or member.get("relation") not in {"restatement", "complement"}:
+                errors.append(f"overlap member invalid or repeated: {rid}")
+            seen.add(rid)
+    return errors
+
+
 def main():
     manifests = {p.stem: json.loads(p.read_text()) for p in (PROFILE_DIR / "manifests").glob("*.json")}
     pages = {p.name.removesuffix("-profile.md"): p.read_text()
@@ -114,6 +133,8 @@ def main():
     ids = re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", SOURCE.read_text())
     errors = check_profiles(SOURCE.read_text(), manifests, pages, FROZEN.read_text(), json.loads(TARGETS.read_text()))
     errors.extend(check_structure(SOURCE.read_text()))
+    overlaps = json.loads((ROOT / "candidate" / "v0.10.0" / "requirement-aliases.json").read_text())
+    errors.extend(check_overlaps(overlaps, SOURCE.read_text()))
     # The v0.9 schema is a structural check only; v0.10 semantics live in the
     # candidate validator until a versioned schema and specification are ready.
     schema = json.loads((ROOT / "schemas" / "profile-manifest.schema.json").read_text())

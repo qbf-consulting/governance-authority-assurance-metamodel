@@ -1676,7 +1676,7 @@
     {
       "id": "GAAM-AUTH-008",
       "section": "5.5 Emergency authority",
-      "wording": "Emergency authority **MUST** be narrowly scoped, time-limited, attributable, reviewable and subject to post-event accountability.",
+      "wording": "Emergency authority **MUST** be narrowly scoped, time-limited, attributable, subject to independent or otherwise conflict-controlled review and post-event accountability.",
       "profiles": [
         "delegated-authority",
         "foundation"
@@ -1812,7 +1812,7 @@
     {
       "id": "GAAM-RUN-005",
       "section": "6.3 Decision receipt",
-      "wording": "Each consequential effect **MUST** produce or reference a decision receipt proportionate to the effect’s risk and accountability requirements.",
+      "wording": "Each consequential effect **MUST** produce a decision receipt or reference an existing receipt that identifies that effect and satisfies the applicable profile contents. The receipt **MUST** meet the effect’s declared risk and accountability requirements; a dangling reference is not a receipt.",
       "profiles": [
         "agentic-systems",
         "runtime-governance"
@@ -2872,7 +2872,7 @@
     {
       "id": "GAAM-RED-002",
       "section": "11.2 Notice and explanation",
-      "wording": "Affected parties **SHOULD** receive notice of consequential decisions where lawful and practicable.",
+      "wording": "Affected parties **SHOULD** receive notice of consequential decisions where lawful and practicable. For high-impact effects, affected parties **MUST** receive notice where lawful and practicable; a withheld or delayed notice **MUST** have a recorded legal or practical basis and an alternate review route.",
       "profiles": [
         "foundation"
       ],
@@ -4115,7 +4115,7 @@
     {
       "id": "GAAM-SAFE-003",
       "section": "17.7 Privacy, safety and affected-party protections",
-      "wording": "Emergency authority **MUST** be time-bounded, purpose-bounded, attributable and subject to independent or otherwise conflict-controlled review.",
+      "wording": "Emergency authority **MUST** be time-bounded, purpose-bounded, attributable and subject to independent or otherwise conflict-controlled review. This restates the review condition in GAAM-AUTH-008; the same evidence is assessed for both IDs.",
       "profiles": [
         "agentic-systems",
         "high-impact-systems",
@@ -4131,7 +4131,7 @@
     {
       "id": "GAAM-APR-001",
       "section": "17.7 Privacy, safety and affected-party protections",
-      "wording": "A consequential effect **MUST** identify affected-party notice, explanation, challenge, review and remedy arrangements proportionate to the effect.",
+      "wording": "A consequential effect **MUST** identify affected-party notice, explanation, challenge, review and remedy arrangements proportionate to the effect. Identifying an arrangement does not establish delivery of notice under GAAM-RED-002.",
       "profiles": [
         "high-impact-systems"
       ],
