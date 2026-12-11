@@ -1177,6 +1177,8 @@ The versioned [target vocabulary](vocabularies/conformance-targets.json) defines
 
 ### 15.2 Conformance claim
 
+For a proposed v0.10.0 claim, `profiles` identifies profiles directly assessed for the named target. A dependency whose conformance target differs (for example, an agent's Foundation framework) is identified by a separate `dependencyClaims` reference containing its profile, target and claim reference. The dependency claim has its own subject, evidence, status and validity; the consuming assessor must verify those properties and their applicability to the claimed target. A schema-valid reference alone does not establish dependency closure. Historical v0.9.0 claims retain their prior interpretation.
+
 A conformance claim MUST identify:
 
 - claimant;

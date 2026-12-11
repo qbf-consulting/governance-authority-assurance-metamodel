@@ -108,6 +108,11 @@ def main():
         errors.append("claim schema target enum differs from claimable vocabulary")
     if set(claim_schema["properties"]["profiles"]["items"].get("enum", [])) != {m["id"] for m in manifests.values()}:
         errors.append("claim schema profile enum differs from manifests")
+    dependencies = claim_schema["properties"]["dependencyClaims"]["items"]["properties"]
+    if set(dependencies["profile"].get("enum", [])) != {m["id"] for m in manifests.values()}:
+        errors.append("dependency claim profile enum differs from manifests")
+    if set(dependencies["target"].get("enum", [])) != expected_targets:
+        errors.append("dependency claim target enum differs from vocabulary")
     if errors:
         for error in errors:
             print(error)

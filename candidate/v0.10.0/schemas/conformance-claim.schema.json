@@ -22,7 +22,8 @@
     "limitations",
     "testSuiteVersion",
     "assessmentIndependence",
-    "status"
+    "status",
+    "dependencyClaims"
   ],
   "properties": {
     "id": {
@@ -168,6 +169,54 @@
     "withdrawalMechanism": {
       "type": "string",
       "minLength": 1
+    },
+    "dependencyClaims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile",
+          "target",
+          "claimRef"
+        ],
+        "properties": {
+          "profile": {
+            "enum": [
+              "gaam:profile:agentic-systems:0.10.0",
+              "gaam:profile:continuous-assurance:0.10.0",
+              "gaam:profile:delegated-authority:0.10.0",
+              "gaam:profile:foundation:0.10.0",
+              "gaam:profile:high-impact-systems:0.10.0",
+              "gaam:profile:machine-actionable-governance:0.10.0",
+              "gaam:profile:runtime-governance:0.10.0",
+              "gaam:profile:trust-graph:0.10.0"
+            ]
+          },
+          "target": {
+            "enum": [
+              "agent",
+              "agent-platform",
+              "assurance-service",
+              "authority-service",
+              "delegation-service",
+              "framework",
+              "governance-package",
+              "governed-system",
+              "high-impact-system",
+              "policy-engine",
+              "registry",
+              "runtime-enforcement-point",
+              "trust-graph-service"
+            ]
+          },
+          "claimRef": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "uniqueItems": true
     }
   },
   "additionalProperties": false,
@@ -188,6 +237,29 @@
         "properties": {
           "assessmentIndependence": {
             "const": "independent"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {
+              "not": {
+                "const": "gaam:profile:foundation:0.10.0"
+              }
+            }
+          }
+        },
+        "required": [
+          "profiles"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dependencyClaims": {
+            "minItems": 1
           }
         }
       }

@@ -13,7 +13,7 @@ def claim():
         "assessmentMethod": "document review", "evaluator": "reviewer1",
         "exclusions": [], "evidenceLocation": "bundle1", "withdrawalMechanism": "status1",
         "limitations": [], "testSuiteVersion": "0.10.0-draft",
-        "assessmentIndependence": "self", "status": "active",
+        "assessmentIndependence": "self", "status": "active", "dependencyClaims": [],
     }
 
 
@@ -54,6 +54,19 @@ def test_missing_assessment_or_invalid_date_is_not_valid():
 def test_schema_alone_does_not_prove_profile_target_compatibility():
     x = claim()
     x["profiles"] = ["gaam:profile:agentic-systems:0.10.0"]
+    x["dependencyClaims"] = [{"profile": "gaam:profile:foundation:0.10.0",
+                              "target": "framework", "claimRef": "framework-claim1"}]
     # A cross-record validator must compare the profile's target and dependency
     # closure. This deliberately passes shape validation and remains a gate.
     assert list(validator("conformance-claim").iter_errors(x)) == []
+
+
+def test_nonfoundation_claim_requires_context_dependency_reference():
+    v = validator("conformance-claim")
+    x = claim()
+    x["profiles"] = ["gaam:profile:agentic-systems:0.10.0"]
+    assert list(v.iter_errors(x))
+    x["dependencyClaims"] = [{"profile": "gaam:profile:foundation:0.10.0",
+                              "target": "framework", "claimRef": "framework-claim1"}]
+    x["target"] = "agent"
+    assert list(v.iter_errors(x)) == []
