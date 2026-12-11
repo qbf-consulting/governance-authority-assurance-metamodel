@@ -227,6 +227,14 @@
         "minLength": 1
       },
       "minItems": 1
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^https?://[^\\s/?#]+(?:/[^\\s#]*)?$"
+      },
+      "additionalProperties": true
     }
   },
   "additionalProperties": false,

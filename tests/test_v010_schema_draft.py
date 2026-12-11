@@ -102,3 +102,20 @@ def test_schema_does_not_claim_to_verify_replay_or_digest():
     x["effect"] = "different-vendor"
     # Application-level digest verification and atomic use counting remain gates.
     assert list(v.iter_errors(x)) == []
+
+
+def test_extensions_are_namespaced_data_without_core_override():
+    for name, artifact in (("delegation", delegation()), ("decision-receipt", receipt())):
+        v = validator(name)
+        artifact["extensions"] = {"https://example.org/gaam/overrideScope": True}
+        assert list(v.iter_errors(artifact)) == []
+        artifact["extensions"] = {"overrideScope": True}
+        assert list(v.iter_errors(artifact))
+        artifact["extensions"] = {"https://example.org/gaam/overrideScope": True}
+        artifact["unknownCoreField"] = True
+        assert list(v.iter_errors(artifact))
+    x = receipt()
+    x["extensions"] = {"https://example.org/gaam/outcome": "permit"}
+    x["outcome"] = "deny"
+    assert list(validator("decision-receipt").iter_errors(x)) == []
+    assert x["outcome"] == "deny"  # An extension cannot rewrite the core outcome.
