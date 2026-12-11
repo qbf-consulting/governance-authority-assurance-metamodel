@@ -96,6 +96,12 @@ The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **
 
 Normative requirements are assigned stable identifiers in the form `GAAM-<SECTION>-<NUMBER>`. A governance framework may restate a requirement in a controlled document while preserving its identifier or providing a traceable mapping. A requirement enumerating elements is satisfied only when every applicable element is satisfied; a missing element fails the whole requirement. Implementation reports may reference elements as `GAAM-X-NNN.a`, `.b`, and so on in list order, but those references do not create separately claimable requirements.
 
+### 1.6 Declared parameters
+
+**GAAM-GF-030:** Where a requirement qualifies an obligation by sufficiency, proportionality, risk, feasibility or a framework-defined level, the framework **MUST** declare the governing parameter and assessment rule for each applicable effect class in its machine-actionable package, or in its Primary Document for a Foundation-only claim. An undeclared parameter does not establish satisfaction merely because an implementation describes its outcome as sufficient or proportionate. A declared value is a test input, not evidence that the threshold itself is legitimate or met.
+
+The [candidate parameter registry](vocabularies/declared-parameters.json) names the initial cross-profile parameters. The [draft declaration schema](schemas/declared-parameters.schema.json) defines a standalone structural representation pending package integration. High-impact effects require a fail-closed `failureMode` of `deny`, `suspend` or `route-for-review` and `receiptLevel` of `full`. A declaration cannot relax the independent obligations in the applicable profile.
+
 ---
 
 ## 2. Core metamodel

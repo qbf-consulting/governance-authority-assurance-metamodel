@@ -23,7 +23,7 @@ def inputs():
 
 def test_candidate_catalogue_matches_draft_and_does_not_claim_verification():
     data = module.build(*inputs())
-    assert len(data["requirements"]) == 272
+    assert len(data["requirements"]) == 273
     assert data["testableWithoutExecutableReference"] >= 13
     assert all(not row["requirementSpecificallyVerified"] for row in data["requirements"])
     time = next(row for row in data["requirements"] if row["id"] == "GAAM-TIME-003")
@@ -70,7 +70,7 @@ def test_primary_document_sections_have_mapped_ids():
     section = module.SOURCE.read_text().split("### 4.2 Primary Document", 1)[1].split("## 5.", 1)[0]
     lines = [line for line in section.splitlines() if re.search(r"\b(?:MUST|SHOULD)\b", line)]
     assert all(re.search(r"\*\*GAAM-GF-\d+:\*\*", line) for line in lines)
-    assert len({row["id"] for row in data["requirements"] if row["id"].startswith("GAAM-GF-")}) == 29
+    assert len({row["id"] for row in data["requirements"] if row["id"].startswith("GAAM-GF-")}) == 30
 
 
 def test_controlled_document_and_invariant_obligations_are_indexed():

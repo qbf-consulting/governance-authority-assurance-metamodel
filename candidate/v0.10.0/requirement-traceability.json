@@ -4,6 +4,20 @@
   "status": "mapping-and-reference-audit-only",
   "requirements": [
     {
+      "id": "GAAM-GF-030",
+      "section": "1.6 Declared parameters",
+      "wording": "Where a requirement qualifies an obligation by sufficiency, proportionality, risk, feasibility or a framework-defined level, the framework **MUST** declare the governing parameter and assessment rule for each applicable effect class in its machine-actionable package, or in its Primary Document for a Foundation-only claim. An undeclared parameter does not establish satisfaction merely because an implementation describes its outcome as sufficient or proportionate. A declared value is a test input, not evidence that the threshold itself is legitimate or met.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
       "id": "GAAM-CORE-006",
       "section": "2.1 Governed entity",
       "wording": "A governed entity may be a legal person, a technical component or an informational artifact. The classification of an entity MUST NOT be used to obscure the person or organisation accountable for its operation.",
@@ -4377,10 +4391,10 @@
     }
   ],
   "counts": {
-    "not-established": 168,
+    "not-established": 169,
     "reference-only": 104
   },
-  "testableWithoutExecutableReference": 120,
+  "testableWithoutExecutableReference": 121,
   "limitations": [
     "Fixture links are associations, not requirement-specific executable assertions.",
     "Candidate schema and scope tests do not establish independent implementation or runtime authorization.",

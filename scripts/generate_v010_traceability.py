@@ -15,6 +15,7 @@ OUTPUT = BASE / "requirement-traceability.json"
 NEW_TESTABILITY = {
     "GAAM-EFF-003": "mixed",
     "GAAM-GF-025": "structural-testable",
+    "GAAM-GF-030": "mixed",
     **{f"GAAM-CDOC-{n:03}": "structural-testable" for n in range(1, 21)},
     **{f"GAAM-INV-{n:03}": "mixed" for n in range(1, 9)},
     "GAAM-GRAPH-010": "mixed", "GAAM-RISK-004": "structural-testable",
