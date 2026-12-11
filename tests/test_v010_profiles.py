@@ -13,7 +13,7 @@ def inputs():
     base = ROOT / "candidate" / "v0.10.0" / "profiles"
     manifests = {p.stem: json.loads(p.read_text()) for p in (base / "manifests").glob("*.json")}
     pages = {p.name.removesuffix("-profile.md"): p.read_text() for p in base.glob("*-profile.md")}
-    source = (ROOT / "specification" / "governance-authority-assurance-metamodel.md").read_text()
+    source = (ROOT / "candidate" / "v0.10.0" / "specification.md").read_text()
     return source, manifests, pages
 
 
@@ -43,3 +43,21 @@ def test_older_dependency_and_unknown_requirement_cannot_pass():
     errors = module.check_profiles(source, manifests, pages)
     assert any("missing dependency" in e for e in errors)
     assert any("GAAM-AGT-999" in e for e in errors)
+
+
+def test_new_agent_and_time_obligations_are_mapped():
+    source, manifests, pages = inputs()
+    assert module.check_profiles(source, manifests, pages) == []
+    manifests["agentic-systems"]["requirements"].remove("GAAM-AGT-023")
+    manifests["foundation"]["requirements"].remove("GAAM-TIME-003")
+    errors = module.check_profiles(source, manifests, pages)
+    assert any("GAAM-AGT-023" in e for e in errors)
+    assert any("GAAM-TIME-003" in e for e in errors)
+
+
+def test_frozen_id_cannot_be_dropped_from_draft():
+    source, manifests, pages = inputs()
+    frozen = module.FROZEN.read_text()
+    source = source.replace("**GAAM-EFF-001:**", "**GAAM-EFF-REMOVED:**")
+    errors = module.check_profiles(source, manifests, pages, frozen)
+    assert any("candidate removed frozen requirement IDs" in e for e in errors)

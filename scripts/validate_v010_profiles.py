@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the proposed v0.10 profile closure against the frozen source edition."""
+"""Check proposed v0.10 profile closure and retention of frozen source IDs."""
 import json
 import re
 from pathlib import Path
@@ -7,22 +7,29 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE_DIR = ROOT / "candidate" / "v0.10.0" / "profiles"
-SOURCE = ROOT / "specification" / "governance-authority-assurance-metamodel.md"
+SOURCE = ROOT / "candidate" / "v0.10.0" / "specification.md"
+FROZEN = ROOT / "specification" / "governance-authority-assurance-metamodel.md"
 HOMES = {
     "trust-graph": {"GRAPH", "REL"},
     "machine-actionable-governance": {"MAG"},
     "continuous-assurance": {"OBS"},
+    "agentic-systems": {"AGT"},
+    "runtime-governance": {"RUN"},
 }
 FOUNDATION = {"GF", "EVID", "DEC", "EFF", "CTX", "EVT", "HARM",
-              "RISK", "RED", "SEC", "PRIV", "RES", "PROF", "PCOMP"}
+              "RISK", "RED", "SEC", "PRIV", "RES", "PROF", "PCOMP", "TIME"}
 
 
-def check_profiles(specification, manifests, pages):
+def check_profiles(specification, manifests, pages, frozen=None):
     ids = re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", specification)
     errors = []
     if len(ids) != len(set(ids)):
         errors.append("duplicate normative requirement identifier")
     expected_ids = set(ids)
+    if frozen is not None:
+        historic = set(re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", frozen))
+        if len(historic) != 190 or not historic <= expected_ids:
+            errors.append(f"candidate removed frozen requirement IDs {sorted(historic - expected_ids)}")
     mapped = set()
     names = set(manifests)
     profile_ids = {m.get("id") for m in manifests.values()}
@@ -61,8 +68,6 @@ def check_profiles(specification, manifests, pages):
     unmapped = expected_ids - mapped
     if unmapped:
         errors.append(f"unprofiled normative requirements {sorted(unmapped)}")
-    if len(ids) != 190:
-        errors.append(f"source edition changed: expected 190 IDs, found {len(ids)}")
     return errors
 
 
@@ -70,7 +75,8 @@ def main():
     manifests = {p.stem: json.loads(p.read_text()) for p in (PROFILE_DIR / "manifests").glob("*.json")}
     pages = {p.name.removesuffix("-profile.md"): p.read_text()
              for p in PROFILE_DIR.glob("*-profile.md")}
-    errors = check_profiles(SOURCE.read_text(), manifests, pages)
+    ids = re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", SOURCE.read_text())
+    errors = check_profiles(SOURCE.read_text(), manifests, pages, FROZEN.read_text())
     # The v0.9 schema is a structural check only; v0.10 semantics live in the
     # candidate validator until a versioned schema and specification are ready.
     schema = json.loads((ROOT / "schemas" / "profile-manifest.schema.json").read_text())
@@ -81,7 +87,7 @@ def main():
         for error in errors:
             print(error)
         raise SystemExit(1)
-    print(f"v0.10 profile candidate: PASS ({len(manifests)} profiles, 190/190 source IDs mapped)")
+    print(f"v0.10 profile candidate: PASS ({len(manifests)} profiles, {len(ids)}/{len(ids)} draft IDs mapped; 190 frozen IDs retained)")
 
 
 if __name__ == "__main__":

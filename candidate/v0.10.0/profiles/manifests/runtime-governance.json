@@ -30,7 +30,9 @@
     "GAAM-SAFE-003",
     "GAAM-EVID-002",
     "GAAM-EVID-004",
-    "GAAM-EFF-002"
+    "GAAM-EFF-002",
+    "GAAM-RUN-010",
+    "GAAM-RUN-011"
   ],
   "requiredArtifacts": [
     "conformance-claim",

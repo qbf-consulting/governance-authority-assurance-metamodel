@@ -92,7 +92,12 @@
     "GAAM-PROF-003",
     "GAAM-PROF-004",
     "GAAM-PCOMP-001",
-    "GAAM-PCOMP-002"
+    "GAAM-PCOMP-002",
+    "GAAM-EFF-003",
+    "GAAM-TIME-001",
+    "GAAM-TIME-002",
+    "GAAM-TIME-003",
+    "GAAM-TIME-004"
   ],
   "requiredArtifacts": [
     "conformance-claim",
