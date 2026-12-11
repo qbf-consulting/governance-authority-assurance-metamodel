@@ -42,3 +42,7 @@ A v0.9.0 emergency-authority assessment that only documented a reviewable route 
 ## Parameter package binding
 
 A v0.10.0 package now carries an effect-class declaration with the same framework identifier and a local artifact list. A structurally passing candidate intake checks local artifact digests but does not authenticate the publisher or the package integrity statement; downstream consumers must not treat this result as a governance acceptance or runtime authorization. Historical v0.9.0 packages retain their schema and meaning.
+
+## Versioned authority, assurance, runtime and profile schemas
+
+The v0.10.0 schemas for these four artifact families use distinct identifiers. An authority assertion now carries a typed `structuredScope`; a runtime envelope identifies its framework, principal, effect class and parameter declaration. These fields are new candidate requirements for structural intake, so historical v0.9.0 artifacts cannot be mechanically relabelled. Assessments must still resolve the actual source authority, policy, state and applicable declaration before effect admission.

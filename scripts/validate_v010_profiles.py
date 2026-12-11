@@ -135,9 +135,7 @@ def main():
     errors.extend(check_structure(SOURCE.read_text()))
     overlaps = json.loads((ROOT / "candidate" / "v0.10.0" / "requirement-aliases.json").read_text())
     errors.extend(check_overlaps(overlaps, SOURCE.read_text()))
-    # The v0.9 schema is a structural check only; v0.10 semantics live in the
-    # candidate validator until a versioned schema and specification are ready.
-    schema = json.loads((ROOT / "schemas" / "profile-manifest.schema.json").read_text())
+    schema = json.loads((ROOT / "candidate" / "v0.10.0" / "schemas" / "profile-manifest.schema.json").read_text())
     validator = Draft202012Validator(schema)
     for slug, manifest in manifests.items():
         errors.extend(f"{slug}: schema: {error.message}" for error in validator.iter_errors(manifest))
