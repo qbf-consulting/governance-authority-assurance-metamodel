@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE_DIR = ROOT / "candidate" / "v0.10.0" / "profiles"
 SOURCE = ROOT / "candidate" / "v0.10.0" / "specification.md"
 FROZEN = ROOT / "specification" / "governance-authority-assurance-metamodel.md"
+TARGETS = ROOT / "candidate" / "v0.10.0" / "vocabularies" / "conformance-targets.json"
 HOMES = {
     "trust-graph": {"GRAPH", "REL"},
     "machine-actionable-governance": {"MAG"},
@@ -20,7 +21,7 @@ FOUNDATION = {"GF", "EVID", "DEC", "EFF", "CTX", "EVT", "HARM",
               "RISK", "RED", "SEC", "PRIV", "RES", "PROF", "PCOMP", "TIME"}
 
 
-def check_profiles(specification, manifests, pages, frozen=None):
+def check_profiles(specification, manifests, pages, frozen=None, targets=None):
     ids = re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", specification)
     errors = []
     if len(ids) != len(set(ids)):
@@ -32,6 +33,22 @@ def check_profiles(specification, manifests, pages, frozen=None):
             errors.append(f"candidate removed frozen requirement IDs {sorted(historic - expected_ids)}")
     mapped = set()
     names = set(manifests)
+    if targets is not None:
+        definitions = targets.get("targets", [])
+        ids_in_vocab = [t.get("id") for t in definitions]
+        if len(ids_in_vocab) != len(set(ids_in_vocab)):
+            errors.append("duplicate conformance target identifier")
+        claimable = {t["id"] for t in definitions if t.get("profileClaimable") is True}
+        used = {t for m in manifests.values() for t in m.get("conformanceTargets", [])}
+        if used != claimable:
+            errors.append(f"target vocabulary/profile mismatch: {sorted(used ^ claimable)}")
+        for entry in definitions:
+            if not entry.get("profileClaimable") and entry.get("assessedWithin") not in claimable:
+                errors.append(f"unscoped artifact target: {entry.get('id')}")
+        section = specification.split("### 15.1 Conformance targets", 1)[-1].split("### 15.2", 1)[0]
+        table_ids = re.findall(r"^\| `([a-z-]+)` \|", section, re.MULTILINE)
+        if set(table_ids) != set(ids_in_vocab) or len(table_ids) != len(ids_in_vocab):
+            errors.append("§15.1 target table/vocabulary mismatch")
     profile_ids = {m.get("id") for m in manifests.values()}
     if len(profile_ids) != len(names):
         errors.append("duplicate profile identifier")
@@ -76,13 +93,21 @@ def main():
     pages = {p.name.removesuffix("-profile.md"): p.read_text()
              for p in PROFILE_DIR.glob("*-profile.md")}
     ids = re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", SOURCE.read_text())
-    errors = check_profiles(SOURCE.read_text(), manifests, pages, FROZEN.read_text())
+    errors = check_profiles(SOURCE.read_text(), manifests, pages, FROZEN.read_text(), json.loads(TARGETS.read_text()))
     # The v0.9 schema is a structural check only; v0.10 semantics live in the
     # candidate validator until a versioned schema and specification are ready.
     schema = json.loads((ROOT / "schemas" / "profile-manifest.schema.json").read_text())
     validator = Draft202012Validator(schema)
     for slug, manifest in manifests.items():
         errors.extend(f"{slug}: schema: {error.message}" for error in validator.iter_errors(manifest))
+    claim_schema = json.loads((ROOT / "candidate" / "v0.10.0" / "schemas" / "conformance-claim.schema.json").read_text())
+    Draft202012Validator.check_schema(claim_schema)
+    target_definitions = json.loads(TARGETS.read_text())["targets"]
+    expected_targets = {t["id"] for t in target_definitions if t["profileClaimable"]}
+    if set(claim_schema["properties"]["target"].get("enum", [])) != expected_targets:
+        errors.append("claim schema target enum differs from claimable vocabulary")
+    if set(claim_schema["properties"]["profiles"]["items"].get("enum", [])) != {m["id"] for m in manifests.values()}:
+        errors.append("claim schema profile enum differs from manifests")
     if errors:
         for error in errors:
             print(error)

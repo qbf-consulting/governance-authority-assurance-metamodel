@@ -61,3 +61,15 @@ def test_frozen_id_cannot_be_dropped_from_draft():
     source = source.replace("**GAAM-EFF-001:**", "**GAAM-EFF-REMOVED:**")
     errors = module.check_profiles(source, manifests, pages, frozen)
     assert any("candidate removed frozen requirement IDs" in e for e in errors)
+
+
+def test_claimable_targets_match_manifests_and_spec_table():
+    source, manifests, pages = inputs()
+    targets = json.loads(module.TARGETS.read_text())
+    assert module.check_profiles(source, manifests, pages, targets=targets) == []
+    manifests["foundation"]["conformanceTargets"] = ["unregistered-framework"]
+    errors = module.check_profiles(source, manifests, pages, targets=targets)
+    assert any("target vocabulary/profile mismatch" in e for e in errors)
+    source = source.replace("| `decision-receipt` |", "| `missing-receipt` |")
+    errors = module.check_profiles(source, inputs()[1], pages, targets=targets)
+    assert "§15.1 target table/vocabulary mismatch" in errors

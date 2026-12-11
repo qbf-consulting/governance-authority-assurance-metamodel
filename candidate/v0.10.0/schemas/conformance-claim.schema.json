@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/conformance-claim.schema.json",
+  "title": "Conformance Claim",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "gaamVersion",
+    "profiles",
+    "target",
+    "level",
+    "evidence",
+    "issuedBy",
+    "issuedAt",
+    "applicableRequirements",
+    "assessmentMethod",
+    "evaluator",
+    "exclusions",
+    "evidenceLocation",
+    "withdrawalMechanism",
+    "limitations",
+    "testSuiteVersion",
+    "assessmentIndependence",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "const": "gaam-conformance-claim"
+    },
+    "gaamVersion": {
+      "const": "0.10.0"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "gaam:profile:agentic-systems:0.10.0",
+          "gaam:profile:continuous-assurance:0.10.0",
+          "gaam:profile:delegated-authority:0.10.0",
+          "gaam:profile:foundation:0.10.0",
+          "gaam:profile:high-impact-systems:0.10.0",
+          "gaam:profile:machine-actionable-governance:0.10.0",
+          "gaam:profile:runtime-governance:0.10.0",
+          "gaam:profile:trust-graph:0.10.0"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "target": {
+      "enum": [
+        "agent",
+        "agent-platform",
+        "assurance-service",
+        "authority-service",
+        "delegation-service",
+        "framework",
+        "governance-package",
+        "governed-system",
+        "high-impact-system",
+        "policy-engine",
+        "registry",
+        "runtime-enforcement-point",
+        "trust-graph-service"
+      ]
+    },
+    "level": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "issuedBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "testSuiteVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessmentIndependence": {
+      "enum": [
+        "self",
+        "second-party",
+        "independent"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "expired",
+        "withdrawn",
+        "superseded",
+        "invalidated"
+      ]
+    },
+    "reviewBy": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "releaseVersion": {
+      "type": "string",
+      "pattern": "^0\\.[0-9]+\\.[0-9]+$"
+    },
+    "applicableRequirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^GAAM-[A-Z]+-[0-9]{3}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "assessmentMethod": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^GAAM-[A-Z]+-[0-9]{3}$"
+      },
+      "uniqueItems": true
+    },
+    "evidenceLocation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "withdrawalMechanism": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false,
+  "x-gaam-status": "incomplete-proposed-v0.10.0; not published as current",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "level": {
+            "const": "L4"
+          }
+        },
+        "required": [
+          "level"
+        ]
+      },
+      "then": {
+        "properties": {
+          "assessmentIndependence": {
+            "const": "independent"
+          }
+        }
+      }
+    }
+  ]
+}

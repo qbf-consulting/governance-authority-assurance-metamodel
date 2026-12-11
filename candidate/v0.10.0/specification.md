@@ -1147,22 +1147,33 @@ Adds runtime envelope evaluation, decision and enforcement separation, outcome s
 
 ### 15.1 Conformance targets
 
-This specification defines the following targets:
+The versioned [target vocabulary](vocabularies/conformance-targets.json) defines identifiers and descriptions. A profile claim uses a `profileClaimable` target and one or more applicable profile identifiers. The other targets are assessed as artifacts or participants **within** the listed target; an artifact-level structural assessment is not a full profile claim for that artifact. An identified target does not generalise conformance to related decisions, actors or effects.
 
-- governance framework;
-- controlled document;
-- governed organisation;
-- authority record;
-- delegation record;
-- agent;
-- registry;
-- trust graph;
-- trust decision;
-- transaction or effect;
-- evidence package;
-- decision receipt;
-- assurance service;
-- machine-actionable governance package.
+| Target ID | Profile claim? | Assessment context |
+|---|---|---|
+| `agent` | yes | A governed software agent in its declared state and context. |
+| `agent-platform` | yes | A service operating or supervising governed agents. |
+| `assurance-service` | yes | A service issuing or evaluating contextual assurance. |
+| `authority-service` | yes | A service publishing or evaluating authority records. |
+| `delegation-service` | yes | A service issuing or evaluating delegations. |
+| `framework` | yes | A versioned governance framework and its controlled documents. |
+| `governance-package` | yes | A machine-actionable governance package under an identified framework. |
+| `governed-system` | yes | A system subject to the framework, including its monitoring controls. |
+| `high-impact-system` | yes | A governed system with high-impact effects. |
+| `policy-engine` | yes | A service evaluating declared policy and outcome semantics. |
+| `registry` | yes | A governed registry service with its recognition and status rules. |
+| `runtime-enforcement-point` | yes | An enforcement point applying governed decisions to effects. |
+| `trust-graph-service` | yes | A service publishing or evaluating governed trust relationships. |
+| `authority-record` | no | An authority artifact, assessed within its issuing authority service. |
+| `controlled-document` | no | A controlled document, assessed within a framework claim. |
+| `decision-receipt` | no | A decision receipt, assessed within its runtime enforcement point. |
+| `delegation-record` | no | A delegation artifact, assessed within its issuing delegation service. |
+| `effect` | no | A transaction or effect, assessed within its runtime enforcement point. |
+| `evidence-package` | no | An evidence package, assessed within an assurance service. |
+| `governed-organisation` | no | A participating organisation, assessed within a framework claim. |
+| `trust-decision` | no | A decision instance, assessed within its policy engine. |
+| `trust-graph` | no | A graph artifact, assessed within its trust-graph service. |
+
 
 ### 15.2 Conformance claim
 
