@@ -30,7 +30,13 @@
     "GAAM-GRAPH-006",
     "GAAM-GRAPH-007",
     "GAAM-GRAPH-008",
-    "GAAM-GRAPH-009"
+    "GAAM-GRAPH-009",
+    "GAAM-GRAPH-010",
+    "GAAM-REL-007",
+    "GAAM-REL-008",
+    "GAAM-REL-009",
+    "GAAM-GRAPH-011",
+    "GAAM-GRAPH-012"
   ],
   "requiredArtifacts": [
     "conformance-claim",
