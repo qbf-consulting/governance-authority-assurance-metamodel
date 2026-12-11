@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/profile-manifest.schema.json",
+  "title": "GAAM Candidate Profile Manifest",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "version",
+    "conformanceTargets",
+    "requirements",
+    "requiredArtifacts",
+    "requiredEvidence",
+    "requiredTests",
+    "permittedExclusions",
+    "dependencies"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^gaam:profile:[a-z-]+:0\\.10\\.0$"
+    },
+    "type": {
+      "const": "gaam-profile-manifest"
+    },
+    "version": {
+      "const": "0.10.0"
+    },
+    "conformanceTargets": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "agent",
+          "agent-platform",
+          "assurance-service",
+          "authority-service",
+          "delegation-service",
+          "framework",
+          "governance-package",
+          "governed-system",
+          "high-impact-system",
+          "policy-engine",
+          "registry",
+          "runtime-enforcement-point",
+          "trust-graph-service"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^GAAM-[A-Z]+-[0-9]{3}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "requiredArtifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "requiredEvidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "requiredTests": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "permittedExclusions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^gaam:profile:[a-z-]+:0\\.10\\.0$"
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^https?://[^ ]+$"
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
