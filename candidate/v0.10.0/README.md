@@ -14,7 +14,7 @@ The eight [profile manifests](profiles/manifests/) use distinct v0.10.0 identifi
 
 Existing v0.9.0 profile IDs and claims remain historical and are not rewritten. A claimant migrating to v0.10.0 must re-evaluate the additional mapped obligations, declare the applicable target and evidence, and issue a new claim. A passing manifest validator does **not** establish that those requirements are met, that the new profile's semantics are approved for current publication, or that an implementation is independently conformant.
 
-A separate [draft implementation-report schema](schemas/implementation-report.schema.json) identifies v0.10.0 and records known schema/text divergences. It does not make a draft report eligible for the current v0.9.5 readiness pipeline or prove that all divergences were discovered. See the [migration note](migration.md) for the reporting and ingestion boundary.
+A separate [draft implementation-report schema](schemas/implementation-report.schema.json) identifies v0.10.0 and records known schema/text divergences. Its [candidate-only intake](validate_report.py) checks local structure and evidence integrity without producing acceptance or feeding the current v0.9.5 readiness pipeline. It does not prove that all divergences were discovered or that evidence is authentic and sufficient. See the [migration note](migration.md) for the reporting and ingestion boundary.
 
 The [scope comparator](scope.py) and [claim-link check](validate_claim.py) are intentionally narrow executable examples. The former checks strict typed attenuation; the latter compares profile targets and declared dependency records. Neither admits an effect nor establishes conformance.
 
