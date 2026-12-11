@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/delegation.schema.json",
+  "title": "Delegation",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "parentAuthority",
+    "delegator",
+    "delegate",
+    "delegatedScope",
+    "redelegation",
+    "status",
+    "effectiveFrom",
+    "propagation",
+    "originatingPrincipal",
+    "structuredScope"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "const": "delegation"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "issued",
+        "accepted",
+        "active",
+        "restricted",
+        "suspended",
+        "revoked",
+        "expired",
+        "superseded",
+        "terminated",
+        "archived",
+        "contested",
+        "remediated"
+      ]
+    },
+    "effectiveFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effectiveUntil": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "parentAuthority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delegator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delegate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delegatedScope": {
+      "type": "object"
+    },
+    "redelegation": {
+      "enum": [
+        "prohibited",
+        "permitted-with-attenuation",
+        "permitted-as-specified"
+      ]
+    },
+    "propagation": {
+      "oneOf": [
+        {
+          "enum": [
+            "immediate",
+            "explicit-review"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "maxDelaySeconds"
+          ],
+          "properties": {
+            "mode": {
+              "const": "bounded-delay"
+            },
+            "maxDelaySeconds": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "originatingPrincipal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "at"
+      ],
+      "properties": {
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "structuredScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "purposes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "jurisdictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "valueCeiling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            }
+          }
+        }
+      },
+      "required": [
+        "effects"
+      ]
+    },
+    "terminationConditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "accountableParties": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "delegateStateDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    }
+  },
+  "additionalProperties": false,
+  "x-gaam-status": "incomplete-proposed-v0.10.0; not published as current",
+  "anyOf": [
+    {
+      "required": [
+        "effectiveUntil"
+      ]
+    },
+    {
+      "required": [
+        "terminationConditions"
+      ]
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "acceptance",
+          "accountableParties"
+        ]
+      }
+    }
+  ]
+}
