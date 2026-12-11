@@ -26,12 +26,19 @@ TESTABLE = {"behavioural-testable", "structural-testable", "mixed"}
 def requirements(spec):
     section = "document-status"
     found = []
+    collecting = False
     for line in spec.splitlines():
         if re.match(r"^#{2,3} ", line):
             section = line.lstrip("# ")
         match = re.match(r"^\*\*(GAAM-[A-Z]+-\d+):\*\* (.+)", line)
         if match:
             found.append((match.group(1), section, match.group(2)))
+            collecting = match.group(2).endswith(":")
+        elif collecting and line.startswith("- "):
+            rid, heading, wording = found[-1]
+            found[-1] = (rid, heading, wording + " " + line[2:].strip())
+        elif line.strip():
+            collecting = False
     if len(found) != len({x[0] for x in found}):
         raise ValueError("duplicate candidate requirement ID")
     return found

@@ -1183,8 +1183,10 @@ For a proposed v0.10.0 claim, `profiles` identifies profiles directly assessed f
 
 - claimant;
 - target;
+- subject identifier and, for a non-Foundation claim, the governing framework identifier;
 - specification version;
 - profiles;
+- dependency claims with their distinct subjects and status;
 - applicable requirements;
 - assessment method;
 - evidence;

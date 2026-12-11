@@ -46,3 +46,10 @@ def test_referenced_fixture_is_not_mistaken_for_specific_verification():
     row = next(r for r in data["requirements"] if r["associatedTestReferences"])
     assert row["evidenceState"] == "reference-only"
     assert row["requirementSpecificallyVerified"] is False
+
+
+def test_enumerated_claim_contents_are_retained_in_catalogue():
+    data = module.build(*inputs())
+    row = next(r for r in data["requirements"] if r["id"] == "GAAM-CONF-007")
+    assert "subject identifier" in row["wording"]
+    assert "withdrawal mechanism" in row["wording"]

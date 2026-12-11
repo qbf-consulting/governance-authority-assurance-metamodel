@@ -23,7 +23,9 @@
     "testSuiteVersion",
     "assessmentIndependence",
     "status",
-    "dependencyClaims"
+    "dependencyClaims",
+    "subjectId",
+    "reviewBy"
   ],
   "properties": {
     "id": {
@@ -217,6 +219,14 @@
         }
       },
       "uniqueItems": true
+    },
+    "subjectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "governingFramework": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "additionalProperties": false,
@@ -261,7 +271,10 @@
           "dependencyClaims": {
             "minItems": 1
           }
-        }
+        },
+        "required": [
+          "governingFramework"
+        ]
       }
     }
   ]

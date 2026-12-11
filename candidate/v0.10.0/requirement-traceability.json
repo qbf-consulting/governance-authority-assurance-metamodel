@@ -2597,7 +2597,7 @@
     {
       "id": "GAAM-CONF-007",
       "section": "15.2 Conformance claim",
-      "wording": "A conformance claim **MUST** identify:",
+      "wording": "A conformance claim **MUST** identify: claimant; target; subject identifier and, for a non-Foundation claim, the governing framework identifier; specification version; profiles; dependency claims with their distinct subjects and status; applicable requirements; assessment method; evidence; evaluator; date and validity; limitations; status and withdrawal mechanism.",
       "profiles": [
         "foundation"
       ],
