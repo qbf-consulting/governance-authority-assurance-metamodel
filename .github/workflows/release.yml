@@ -63,13 +63,12 @@ jobs:
               raise SystemExit(f"VERSION {version} != release.json {release['version']}")
           if release.get("normativeVersion") != version or release.get("candidateBaseline") != version:
               raise SystemExit("release version must equal current normative candidate baseline")
-          if release.get("semanticBaseline") != "0.9.0" or release.get("canonicalArtifactVersion") != "0.9.0":
-              raise SystemExit("v0.9.x maintenance publication must preserve the frozen v0.9.0 semantic/canonical artifact baseline")
           notes = Path("releases") / f"v{version}.md"
           if not notes.exists():
               raise SystemExit(f"missing release notes: {notes}")
           print(f"release metadata coherent for v{version}")
           PY
+          python scripts/version_identity.py
           echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
 
       - name: Check whether release already exists
