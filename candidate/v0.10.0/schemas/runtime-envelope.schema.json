@@ -78,7 +78,7 @@
     "extensions": {
       "type": "object",
       "propertyNames": {
-        "pattern": "^https?://[^ ]+$"
+        "pattern": "^https?://[^\\s/?#]+(?:/[^\\s#]*)?$"
       },
       "additionalProperties": true
     },

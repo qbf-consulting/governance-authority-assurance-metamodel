@@ -1,5 +1,6 @@
 """Versioned profile closure must reject missing and mislabelled obligations."""
 import importlib.util
+import copy
 import json
 from pathlib import Path
 
@@ -73,3 +74,19 @@ def test_claimable_targets_match_manifests_and_spec_table():
     source = source.replace("| `decision-receipt` |", "| `missing-receipt` |")
     errors = module.check_profiles(source, inputs()[1], pages, targets=targets)
     assert "§15.1 target table/vocabulary mismatch" in errors
+
+
+def test_versioned_schema_family_ids_and_extension_boundary_cannot_drift():
+    candidate = {p.name.removesuffix(".schema.json"): json.loads(p.read_text())
+                 for p in module.SCHEMA_BASE.glob("*.schema.json")}
+    frozen = {p.name.removesuffix(".schema.json") for p in (ROOT / "schemas").glob("*.schema.json")}
+    assert module.check_schema_set(candidate, frozen) == []
+    changed = copy.deepcopy(candidate)
+    changed.pop("authority")
+    assert any("schema family mismatch" in e for e in module.check_schema_set(changed, frozen))
+    changed = copy.deepcopy(candidate)
+    changed["delegation"]["$id"] = "https://example.org/old/delegation.schema.json"
+    assert any("$id mismatch" in e for e in module.check_schema_set(changed, frozen))
+    changed = copy.deepcopy(candidate)
+    changed["authority"]["properties"]["extensions"]["propertyNames"]["pattern"] = "^https?://[^ ]+$"
+    assert any("extension key contract mismatch" in e for e in module.check_schema_set(changed, frozen))

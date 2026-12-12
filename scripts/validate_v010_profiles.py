@@ -6,12 +6,15 @@ import subprocess
 import sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE_DIR = ROOT / "candidate" / "v0.10.0" / "profiles"
 SOURCE = ROOT / "candidate" / "v0.10.0" / "specification.md"
 FROZEN = ROOT / "specification" / "governance-authority-assurance-metamodel.md"
 TARGETS = ROOT / "candidate" / "v0.10.0" / "vocabularies" / "conformance-targets.json"
+SCHEMA_BASE = ROOT / "candidate" / "v0.10.0" / "schemas"
+EXTENSION_KEY_PATTERN = r"^https?://[^\s/?#]+(?:/[^\s#]*)?$"
 HOMES = {
     "trust-graph": {"GRAPH", "REL"},
     "machine-actionable-governance": {"MAG"},
@@ -21,6 +24,30 @@ HOMES = {
 }
 FOUNDATION = {"GF", "EVID", "DEC", "EFF", "CTX", "EVT", "HARM",
               "CORE", "RISK", "CDOC", "INV", "DIV", "RED", "SEC", "PRIV", "RES", "PROF", "PCOMP", "TIME"}
+
+
+def check_schema_set(candidate, frozen_names):
+    """Check the versioned artifact family and extension boundary, not semantic parity."""
+    errors = []
+    expected = frozen_names | {"declared-parameters", "evidence-manifest", "implementation-report"}
+    if set(candidate) != expected:
+        errors.append(f"candidate schema family mismatch: {sorted(set(candidate) ^ expected)}")
+    for name, schema in candidate.items():
+        try:
+            Draft202012Validator.check_schema(schema)
+        except SchemaError as exc:
+            errors.append(f"{name}: invalid JSON Schema: {exc}")
+            continue
+        expected_id = f"https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/{name}.schema.json"
+        if schema.get("$id") != expected_id:
+            errors.append(f"{name}: candidate $id mismatch")
+        if schema.get("additionalProperties") is not False:
+            errors.append(f"{name}: open core properties")
+        extension = schema.get("properties", {}).get("extensions")
+        if extension is not None and (extension.get("type") != "object"
+                                      or extension.get("propertyNames", {}).get("pattern") != EXTENSION_KEY_PATTERN):
+            errors.append(f"{name}: extension key contract mismatch")
+    return errors
 
 
 def check_structure(specification):
@@ -135,6 +162,10 @@ def main():
     ids = re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", SOURCE.read_text())
     errors = check_profiles(SOURCE.read_text(), manifests, pages, FROZEN.read_text(), json.loads(TARGETS.read_text()))
     errors.extend(check_structure(SOURCE.read_text()))
+    schemas = {p.name.removesuffix(".schema.json"): json.loads(p.read_text())
+               for p in SCHEMA_BASE.glob("*.schema.json")}
+    frozen_names = {p.name.removesuffix(".schema.json") for p in (ROOT / "schemas").glob("*.schema.json")}
+    errors.extend(check_schema_set(schemas, frozen_names))
     overlaps = json.loads((ROOT / "candidate" / "v0.10.0" / "requirement-aliases.json").read_text())
     errors.extend(check_overlaps(overlaps, SOURCE.read_text()))
     schema = json.loads((ROOT / "candidate" / "v0.10.0" / "schemas" / "profile-manifest.schema.json").read_text())
