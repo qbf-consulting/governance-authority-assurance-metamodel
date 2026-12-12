@@ -160,7 +160,11 @@
     "GAAM-SAFE-004",
     "GAAM-CONF-010",
     "GAAM-SEC-003",
-    "GAAM-GF-030"
+    "GAAM-GF-030",
+    "GAAM-RED-009",
+    "GAAM-PRIV-003",
+    "GAAM-PRIV-004",
+    "GAAM-PRIV-005"
   ],
   "requiredArtifacts": [
     "conformance-claim",

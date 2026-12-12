@@ -25,7 +25,7 @@ This profile defines the GAAM requirements for **high impact systems** conforman
 
 The versioned v0.10.0 machine-readable manifest is authoritative for the profile mapping: [`manifests/high-impact-systems.json`](manifests/high-impact-systems.json).
 
-This profile maps **22 normative requirements**. Implementations SHALL satisfy every mapped requirement unless a future profile version declares a specific permitted exclusion.
+This profile maps **23 normative requirements**. Implementations SHALL satisfy every mapped requirement unless a future profile version declares a specific permitted exclusion.
 
 ## Required artifacts
 

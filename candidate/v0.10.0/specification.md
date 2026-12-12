@@ -924,6 +924,8 @@ An **affected party** is a person or organisation whose rights, interests, oppor
 
 **GAAM-RED-003:** A framework **MUST** define the explanation information available for consequential decisions, including reason codes, applicable policy and review route.
 
+**GAAM-RED-009:** An affected party **MUST** be able to obtain an explanation view of the receipt for a decision about them, subject to GAAM-RUN-006. The view need not disclose another person's identifiers or confidential evidence, but it must retain the reason, applicable policy and review route needed to challenge the decision.
+
 **GAAM-RED-010:** Notices and explanations under GAAM-RED-002 and GAAM-RED-003 **MUST** be available in at least one official language of the framework and **SHOULD** be available in a language and accessible format reasonably usable by the affected party. Web-based challenge channels **SHOULD** meet WCAG 2.2 Level AA.
 
 ### 11.3 Challenge and review
@@ -1274,6 +1276,12 @@ These levels describe the evidence behind a scoped conformance claim. They are n
 **GAAM-PRIV-001:** Evidence, receipts and observability data **MUST** be minimised to what is necessary for governance, assurance, accountability and lawful obligations.
 
 **GAAM-PRIV-002:** Access to sensitive governance records **MUST** be controlled, auditable and purpose-bound.
+
+**GAAM-PRIV-003:** Identifiers of persons in receipts and evidence disclosed outside the deciding party **MUST** be pairwise or pseudonymous per relying context unless cross-context correlation is necessary for the declared purpose. The exception and its access scope **MUST** be recorded; pseudonymisation alone does not remove linkability through other fields.
+
+**GAAM-PRIV-004:** Aggregation under GAAM-SYS-001 **MUST** be purpose-bound to harm detection, **SHOULD** use de-identified or cohort-level data where feasible, and **MUST** declare retention and access controls for aggregated datasets. The framework **MUST** record when individual-level linkage is necessary for detection or remedy.
+
+**GAAM-PRIV-005:** Redacted receipt elements **SHOULD** be represented by salted commitments when an authorised reviewer needs later verification of the hidden value. The framework **MUST** define the committed bytes, salt handling and integrity binding before claiming such verification; a digest-shaped value or free-text redaction marker alone does not prove the hidden value or issuer authenticity.
 
 **GAAM-RES-001:** A framework **MUST** identify critical dependencies and define safe behaviour when they are unavailable or untrustworthy.
 
