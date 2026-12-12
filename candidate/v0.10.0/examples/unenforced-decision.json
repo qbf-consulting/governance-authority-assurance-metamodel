@@ -42,7 +42,8 @@
       "alg": "sha-256",
       "canonicalization": "RFC8785",
       "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-    }
+    },
+    "conditions": []
   },
   "currentAuthority": {
     "id": "a1",

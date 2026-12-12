@@ -19,6 +19,7 @@
     "evidence",
     "assurance",
     "reasonCodes",
+    "conditions",
     "integrity"
   ],
   "properties": {
