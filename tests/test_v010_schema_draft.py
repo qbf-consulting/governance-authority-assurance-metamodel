@@ -36,6 +36,7 @@ def receipt():
         "decisionTime": NOW, "enforcementPoint": "ep1", "accountableParty": "p1",
         "effect": "pay-vendor", "effectDigest": "a" * 64, "validUntil": LATER,
         "maxUses": 1, "nonce": "n1", "actor": "agent1", "principal": "p1",
+        "conditions": [],
         "reasonCodes": ["AUTHORIZED"], "statusChecks": [{"source": "a1", "checkedAt": NOW}],
         "integrity": {"alg": "sha-256", "canonicalization": "RFC8785", "digest": "b" * 64},
     }
@@ -76,7 +77,7 @@ def test_permit_binding_and_conditions_cannot_be_omitted():
     v = validator("decision-receipt")
     valid = receipt()
     assert list(v.iter_errors(valid)) == []
-    for key in ("effectDigest", "validUntil", "maxUses", "nonce", "statusChecks", "policyVersions", "integrity"):
+    for key in ("effectDigest", "validUntil", "maxUses", "nonce", "statusChecks", "policyVersions", "integrity", "conditions"):
         x = copy.deepcopy(valid)
         del x[key]
         assert list(v.iter_errors(x))
