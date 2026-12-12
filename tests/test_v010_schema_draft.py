@@ -19,7 +19,8 @@ def validator(name):
 def delegation():
     return {
         "id": "d1", "type": "delegation", "parentAuthority": "a1",
-        "delegator": "p1", "delegate": "agent1", "originatingPrincipal": "p1",
+        "delegator": "p1", "delegate": "agent1", "delegateKind": "agent",
+        "delegateStateDigest": "c" * 64, "originatingPrincipal": "p1",
         "delegatedScope": {}, "structuredScope": {"effects": ["pay"]},
         "redelegation": "prohibited", "status": "active", "effectiveFrom": NOW,
         "effectiveUntil": LATER, "propagation": "immediate",

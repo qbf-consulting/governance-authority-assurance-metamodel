@@ -36,6 +36,8 @@
     "parentAuthority": "a1",
     "delegator": "p1",
     "delegate": "agent1",
+    "delegateKind": "agent",
+    "delegateStateDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
     "originatingPrincipal": "p1",
     "delegatedScope": {},
     "structuredScope": {

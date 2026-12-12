@@ -28,7 +28,10 @@
     "GAAM-MKT-001",
     "GAAM-MKT-002",
     "GAAM-MKT-003",
-    "GAAM-PRIV-004"
+    "GAAM-PRIV-004",
+    "GAAM-AGT-006",
+    "GAAM-AGT-007",
+    "GAAM-AGT-027"
   ],
   "requiredArtifacts": [
     "conformance-claim",

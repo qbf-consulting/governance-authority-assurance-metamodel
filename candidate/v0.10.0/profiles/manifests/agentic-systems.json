@@ -60,7 +60,8 @@
     "GAAM-SAFE-003",
     "GAAM-AGT-023",
     "GAAM-AGT-024",
-    "GAAM-AGT-025"
+    "GAAM-AGT-025",
+    "GAAM-AGT-027"
   ],
   "requiredArtifacts": [
     "conformance-claim",
