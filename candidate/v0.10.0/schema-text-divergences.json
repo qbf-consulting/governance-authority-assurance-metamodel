@@ -23,5 +23,5 @@
       "disposition": "Draft correction only; remaining receipt semantics and executable evidence are pending."
     }
   ],
-  "remaining": "R13 identifies additional artifacts and field mismatches; the full canonical v0.10.0 schema set and machine-readable implementation report contract are not yet available."
+  "remaining": "All thirteen historical canonical artifact families have distinct candidate schema files, and draft parameter, evidence-manifest and implementation-report schemas exist. This inventory is not a field-by-field schema/text parity audit: additional R13 mismatches, semantic validation, consumer integration and authenticated evidence remain open."
 }
