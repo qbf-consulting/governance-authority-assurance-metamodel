@@ -922,6 +922,8 @@ An **affected party** is a person or organisation whose rights, interests, oppor
 
 **GAAM-RED-003:** A framework **MUST** define the explanation information available for consequential decisions, including reason codes, applicable policy and review route.
 
+**GAAM-RED-010:** Notices and explanations under GAAM-RED-002 and GAAM-RED-003 **MUST** be available in at least one official language of the framework and **SHOULD** be available in a language and accessible format reasonably usable by the affected party. Web-based challenge channels **SHOULD** meet WCAG 2.2 Level AA.
+
 ### 11.3 Challenge and review
 
 **GAAM-RED-004:** A challenge mechanism **MUST** permit submission of corrections, contrary evidence and claims of unauthorised action.
@@ -1383,6 +1385,7 @@ The following candidate invariants apply across profiles where the relevant capa
 
 - RFC 2119 and RFC 8174 (BCP 14), requirement keywords.
 - RFC 5646 (BCP 47), language tags.
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/), Level AA success criteria for web content.
 - RFC 3339, date and time on the Internet.
 - JSON Schema Draft 2020-12, machine-readable artifact syntax and validation.
 

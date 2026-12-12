@@ -2922,6 +2922,20 @@
       "gapIssue": null
     },
     {
+      "id": "GAAM-RED-010",
+      "section": "11.2 Notice and explanation",
+      "wording": "Notices and explanations under GAAM-RED-002 and GAAM-RED-003 **MUST** be available in at least one official language of the framework and **SHOULD** be available in a language and accessible format reasonably usable by the affected party. Web-based challenge channels **SHOULD** meet WCAG 2.2 Level AA.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
       "id": "GAAM-RED-004",
       "section": "11.3 Challenge and review",
       "wording": "A challenge mechanism **MUST** permit submission of corrections, contrary evidence and claims of unauthorised action.",
@@ -4391,10 +4405,10 @@
     }
   ],
   "counts": {
-    "not-established": 169,
+    "not-established": 170,
     "reference-only": 104
   },
-  "testableWithoutExecutableReference": 121,
+  "testableWithoutExecutableReference": 122,
   "limitations": [
     "Fixture links are associations, not requirement-specific executable assertions.",
     "Candidate schema and scope tests do not establish independent implementation or runtime authorization.",
