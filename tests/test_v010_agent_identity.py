@@ -50,7 +50,7 @@ def test_schema_valid_digests_do_not_prove_agent_state_or_delegation_binding():
     assert list(new.iter_errors(x)) == []
     # A delegation can carry a different digest: schema validation does not compare subjects.
     d={'id':'d1','type':'delegation','parentAuthority':'a1','delegator':'p1',
-       'delegate':'agent1','originatingPrincipal':'p1','delegatedScope':{},
+       'delegate':'agent1','delegateKind':'agent','originatingPrincipal':'p1','delegatedScope':{},
        'structuredScope':{'effects':['pay']},'redelegation':'prohibited',
        'status':'active','effectiveFrom':'2026-12-11T12:00:00Z',
        'effectiveUntil':'2026-12-11T13:00:00Z','propagation':'immediate',

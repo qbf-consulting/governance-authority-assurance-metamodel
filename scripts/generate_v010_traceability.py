@@ -18,6 +18,7 @@ NEW_TESTABILITY = {
     "GAAM-GF-030": "mixed",
     "GAAM-RED-010": "mixed",
     "GAAM-RED-009": "mixed",
+    "GAAM-AGT-027": "behavioural-testable",
     "GAAM-PRIV-003": "mixed", "GAAM-PRIV-004": "mixed", "GAAM-PRIV-005": "mixed",
     "GAAM-DEL-015": "behavioural-testable", "GAAM-LIFE-006": "behavioural-testable",
     **{f"GAAM-CDOC-{n:03}": "structural-testable" for n in range(1, 21)},

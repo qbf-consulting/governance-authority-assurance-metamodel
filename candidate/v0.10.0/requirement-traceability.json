@@ -2028,9 +2028,10 @@
     {
       "id": "GAAM-AGT-006",
       "section": "7.3 Task-bound authority",
-      "wording": "Agent authority **SHOULD** be bound to a task, purpose or effect class wherever practical.",
+      "wording": "Agent authority **MUST** be bound to a task, purpose or effect class for high-impact effects. For other agent effects, a framework **MUST** bind authority to a task, purpose or effect class or record a GAAM-CONF-005 exception with an equivalent or stronger compensating control under GAAM-CONF-010. An exception does not waive the high-impact rule.",
       "profiles": [
-        "agentic-systems"
+        "agentic-systems",
+        "high-impact-systems"
       ],
       "testability": "procedural",
       "associatedTestReferences": [],
@@ -2042,9 +2043,10 @@
     {
       "id": "GAAM-AGT-007",
       "section": "7.3 Task-bound authority",
-      "wording": "Tool access **SHOULD** be limited to what is necessary for the authorised task.",
+      "wording": "Agent tool access **MUST** be limited to what is necessary for the authorised task for high-impact effects. For other agent effects, a framework **MUST** apply this limit or record a GAAM-CONF-005 exception with an equivalent or stronger compensating control under GAAM-CONF-010. An exception does not waive the high-impact rule.",
       "profiles": [
-        "agentic-systems"
+        "agentic-systems",
+        "high-impact-systems"
       ],
       "testability": "procedural",
       "associatedTestReferences": [],
@@ -2052,6 +2054,21 @@
       "requirementSpecificallyVerified": false,
       "evidenceState": "not-established",
       "gapIssue": null
+    },
+    {
+      "id": "GAAM-AGT-027",
+      "section": "7.3 Task-bound authority",
+      "wording": "A delegation to an agent **MUST** bind the delegate to the governance identity and state assessed when the delegation was issued. A material change of the agent state **MUST** suspend the delegation for consequential effects until the changed state is assessed and the delegation is reauthorised. An unchanged agent identifier or digest-shaped assertion alone does not establish continuity or reauthorisation.",
+      "profiles": [
+        "agentic-systems",
+        "high-impact-systems"
+      ],
+      "testability": "behavioural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
     },
     {
       "id": "GAAM-AGT-008",
@@ -4492,10 +4509,10 @@
     }
   ],
   "counts": {
-    "not-established": 176,
+    "not-established": 177,
     "reference-only": 104
   },
-  "testableWithoutExecutableReference": 128,
+  "testableWithoutExecutableReference": 129,
   "limitations": [
     "Fixture links are associations, not requirement-specific executable assertions.",
     "Candidate schema and scope tests do not establish independent implementation or runtime authorization.",

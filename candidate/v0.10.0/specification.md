@@ -677,9 +677,11 @@ Agent identity alone does not establish authority, capability quality or account
 
 ### 7.3 Task-bound authority
 
-**GAAM-AGT-006:** Agent authority **SHOULD** be bound to a task, purpose or effect class wherever practical.
+**GAAM-AGT-006:** Agent authority **MUST** be bound to a task, purpose or effect class for high-impact effects. For other agent effects, a framework **MUST** bind authority to a task, purpose or effect class or record a GAAM-CONF-005 exception with an equivalent or stronger compensating control under GAAM-CONF-010. An exception does not waive the high-impact rule.
 
-**GAAM-AGT-007:** Tool access **SHOULD** be limited to what is necessary for the authorised task.
+**GAAM-AGT-007:** Agent tool access **MUST** be limited to what is necessary for the authorised task for high-impact effects. For other agent effects, a framework **MUST** apply this limit or record a GAAM-CONF-005 exception with an equivalent or stronger compensating control under GAAM-CONF-010. An exception does not waive the high-impact rule.
+
+**GAAM-AGT-027:** A delegation to an agent **MUST** bind the delegate to the governance identity and state assessed when the delegation was issued. A material change of the agent state **MUST** suspend the delegation for consequential effects until the changed state is assessed and the delegation is reauthorised. An unchanged agent identifier or digest-shaped assertion alone does not establish continuity or reauthorisation.
 
 **GAAM-AGT-008:** An agent **MUST NOT** infer authority from mere access to accounts, credentials, data, APIs or tools.
 

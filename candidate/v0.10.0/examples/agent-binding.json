@@ -1,0 +1,59 @@
+{
+  "delegation": {
+    "id": "d1",
+    "type": "delegation",
+    "parentAuthority": "a1",
+    "delegator": "p1",
+    "delegate": "agent1",
+    "delegateKind": "agent",
+    "delegateStateDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "originatingPrincipal": "p1",
+    "delegatedScope": {},
+    "structuredScope": {
+      "effects": [
+        "pay"
+      ],
+      "resources": [
+        "vendor-a"
+      ],
+      "valueCeiling": {
+        "amount": "50",
+        "currency": "USD"
+      }
+    },
+    "redelegation": "prohibited",
+    "status": "active",
+    "effectiveFrom": "2026-12-10T12:05:00Z",
+    "effectiveUntil": "2026-12-10T12:30:00Z",
+    "propagation": "immediate",
+    "accountableParties": [
+      "p1"
+    ],
+    "acceptance": {
+      "by": "agent1",
+      "at": "2026-12-10T12:05:00Z"
+    }
+  },
+  "agentIdentity": {
+    "id": "agent1",
+    "type": "agent-governance-identity",
+    "principal": "p1",
+    "operator": "op1",
+    "provider": "provider1",
+    "model": "model-a",
+    "modelVersion": "2026-12",
+    "tools": [
+      "pay"
+    ],
+    "instructionsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "toolsetDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "stateDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "memoryConfiguration": "bounded-memory-v1",
+    "accountableParties": [
+      "op1"
+    ],
+    "policyVersion": "policy2",
+    "executionEnvironment": "sandbox1",
+    "status": "active"
+  }
+}
