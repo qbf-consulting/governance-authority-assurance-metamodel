@@ -1,0 +1,548 @@
+{
+  "version": "0.10.0",
+  "status": "candidate-gap-inventory",
+  "historicalRegister": "../../threat-model/threat-register.json",
+  "limitations": "List membership and requirement association do not demonstrate control effectiveness.",
+  "threats": [
+    {
+      "id": "GAAM-THR-008",
+      "sourceSection": "graph-security",
+      "sourceLabel": "sybil attacks",
+      "requirements": [
+        "GAAM-GRAPH-012"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-009",
+      "sourceSection": "graph-security",
+      "sourceLabel": "graph poisoning",
+      "requirements": [
+        "GAAM-GRAPH-012"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-010",
+      "sourceSection": "graph-security",
+      "sourceLabel": "reputation manipulation",
+      "requirements": [
+        "GAAM-GRAPH-012"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-011",
+      "sourceSection": "graph-security",
+      "sourceLabel": "false recognition",
+      "requirements": [
+        "GAAM-GRAPH-012"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-012",
+      "sourceSection": "graph-security",
+      "sourceLabel": "authority laundering",
+      "requirements": [
+        "GAAM-GRAPH-012"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-013",
+      "sourceSection": "graph-security",
+      "sourceLabel": "selective revocation suppression",
+      "requirements": [
+        "GAAM-GRAPH-012"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-014",
+      "sourceSection": "graph-security",
+      "sourceLabel": "stale caches",
+      "requirements": [
+        "GAAM-GRAPH-012"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-015",
+      "sourceSection": "graph-security",
+      "sourceLabel": "inference attacks",
+      "requirements": [
+        "GAAM-GRAPH-012"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-016",
+      "sourceSection": "graph-security",
+      "sourceLabel": "concentration and registry capture",
+      "requirements": [
+        "GAAM-GRAPH-012"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-017",
+      "sourceSection": "graph-security",
+      "sourceLabel": "denial of correction",
+      "requirements": [
+        "GAAM-GRAPH-012"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-018",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "affected actors and non-participants",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-019",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "severity, likelihood and reversibility",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-020",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "concentration and systemic dependencies",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-021",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "delegation amplification",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-022",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "authority laundering",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-023",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "confused-deputy behaviour",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-024",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "multi-agent collusion",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-025",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "tool misuse",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-026",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "memory or instruction contamination",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-027",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "stale trust evidence",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-028",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "cascading revocation failure",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-029",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "accountability fragmentation",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-030",
+      "sourceSection": "risk-analysis",
+      "sourceLabel": "denial of redress",
+      "requirements": [
+        "GAAM-RISK-005"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-031",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "key and credential compromise",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-032",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "unauthorised policy changes",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-033",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "registry poisoning",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-034",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "status suppression",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-035",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "decision-service manipulation",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-036",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "provenance forgery",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-037",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "assurance fraud",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-038",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "insider threats",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-039",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "denial of review",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-040",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "dependency compromise",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-041",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "model or agent substitution",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-042",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "concentration risk",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    },
+    {
+      "id": "GAAM-THR-043",
+      "sourceSection": "security-considerations",
+      "sourceLabel": "cross-framework policy conflict",
+      "requirements": [
+        "GAAM-SEC-003"
+      ],
+      "tests": [],
+      "unresolvedGap": {
+        "rationale": "No requirement-specific executable threat exercise is established by this inventory.",
+        "owner": "GAAM maintainers",
+        "reviewBy": "v0.10.0 release decision",
+        "trackingIssue": 135
+      }
+    }
+  ]
+}
