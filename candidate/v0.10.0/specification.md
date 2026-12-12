@@ -23,6 +23,10 @@ The maintainer approved a new Candidate baseline and breaking corrections on 10 
 
 The specification is protocol-neutral, vendor-neutral and ecosystem-neutral. It does not require any particular identifier, credential, registry, agent communication, policy, transport or cryptographic technology.
 
+### Intellectual property and implementation rights
+
+The [repository licence allocation](../../LICENSE) places specification prose and governed content under CC BY 4.0, and repository-authored code, JSON Schemas and executable conformance assets under Apache-2.0. The maintainer reports that neither he nor QBF Consulting LLP holds a known potentially relevant patent claim for GAAM. This is a statement of present knowledge, not a patent search or an assurance about third-party rights. No separate specification-specific patent commitment has been executed. Apache-2.0's patent terms apply only to covered contributions under that licence; DCO sign-off does not create a specification patent grant. The final v0.10.0 promotion decision will confirm the IPR disposition against the final text and contributors before publication.
+
 ---
 
 ## 1. Introduction
