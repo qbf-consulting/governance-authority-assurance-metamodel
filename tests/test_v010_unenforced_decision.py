@@ -1,0 +1,68 @@
+"""Issued receipts lose structural eligibility when authority changes before enforcement."""
+import copy
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "candidate/v0.10.0"
+sys.path.insert(0, str(BASE))
+spec = importlib.util.spec_from_file_location("unenforced", BASE / "check_unenforced_decision.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+def sample():
+    return json.loads((BASE / "examples/unenforced-decision.json").read_text())
+
+
+def test_real_cli_result_is_never_authorization():
+    run = subprocess.run([sys.executable, str(BASE / "check_unenforced_decision.py")],
+                         input=json.dumps(sample()), text=True, capture_output=True, check=True)
+    assert json.loads(run.stdout) == {
+        "unenforcedDecisionConsistent": True,
+        "reason": "CURRENT_STATE_STRUCTURALLY_CONSISTENT",
+        "assessmentState": "unverified-current-status-and-receipt-only"}
+
+
+def test_revoked_or_suspended_authority_does_not_use_old_receipt():
+    for status in ("revoked", "suspended", "expired"):
+        bad = sample()
+        bad["currentAuthority"]["status"] = status
+        assert module.check(bad)["reason"] == "AUTHORITY_NO_LONGER_ACTIVE"
+    bad = sample()
+    bad["currentAuthority"]["status"] = "revoked"
+    bad["receipt"]["extensions"] = {"https://example.org/overrideRevocation": True}
+    assert module.check(bad)["unenforcedDecisionConsistent"] is False
+
+
+def test_missing_stale_future_and_exact_expiry_fail():
+    base = sample()
+    for change in (
+        lambda p: p.pop("statusObservedAt"),
+        lambda p: p.update(statusObservedAt="2026-12-10T12:10:00Z"),
+        lambda p: p.update(statusObservedAt="2026-12-10T12:12:00Z"),
+        lambda p: p.update(at="2026-12-10T12:20:00Z"),
+        lambda p: p.update(maxStatusAgeSeconds=True),
+        lambda p: p["receipt"].update(authority=["other"]),
+    ):
+        bad = copy.deepcopy(base)
+        change(bad)
+        assert module.check(bad)["unenforcedDecisionConsistent"] is False
+
+
+def test_valid_observation_at_boundary_and_nonadmitting_outcome():
+    good = sample()
+    good["statusObservedAt"] = "2026-12-10T12:10:30Z"
+    assert module.check(good)["unenforcedDecisionConsistent"] is True
+    good["receipt"]["outcome"] = "route-for-review"
+    assert module.check(good)["reason"] == "NON_ADMITTING_OUTCOME"
+
+
+def test_unverified_status_source_is_a_deliberate_false_success():
+    forged = sample()
+    forged["currentAuthority"]["issuer"] = "untrusted-forger"
+    assert module.check(forged)["unenforcedDecisionConsistent"] is True
+    assert module.check(forged)["assessmentState"] == "unverified-current-status-and-receipt-only"

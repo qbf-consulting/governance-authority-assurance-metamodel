@@ -26,7 +26,7 @@ This profile defines the GAAM requirements for **machine actionable governance**
 
 The versioned v0.10.0 machine-readable manifest is authoritative for the profile mapping: [`manifests/machine-actionable-governance.json`](manifests/machine-actionable-governance.json).
 
-This profile maps **32 normative requirements**. Implementations SHALL satisfy every mapped requirement unless a future profile version declares a specific permitted exclusion.
+This profile maps **33 normative requirements**. Implementations SHALL satisfy every mapped requirement unless a future profile version declares a specific permitted exclusion.
 
 ## Required artifacts
 

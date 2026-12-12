@@ -39,7 +39,9 @@
     "GAAM-LIFE-003",
     "GAAM-LIFE-004",
     "GAAM-LIFE-005",
-    "GAAM-DEL-014"
+    "GAAM-DEL-014",
+    "GAAM-DEL-015",
+    "GAAM-LIFE-006"
   ],
   "requiredArtifacts": [
     "conformance-claim",

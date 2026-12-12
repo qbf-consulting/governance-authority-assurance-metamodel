@@ -76,3 +76,10 @@ def test_structurally_consistent_forged_source_is_not_authorization():
     forged["authority"]["issuer"] = "untrusted-forger"
     assert module.evaluate(forged)["partialPathConsistent"] is True
     assert module.evaluate(forged)["assessmentState"] == "unauthenticated-artifact-comparison-only"
+
+
+def test_explicit_review_does_not_keep_revoked_parent_active():
+    case = sample()
+    case["delegation"]["propagation"] = "explicit-review"
+    case["authority"]["status"] = "revoked"
+    assert module.evaluate(case)["partialPathConsistent"] is False

@@ -54,3 +54,7 @@ The v0.10.0 example comparator requires both parent authority and child delegati
 ## Affected-party language and accessibility
 
 The candidate adds GAAM-RED-010 for notices and explanations, and selected human-readable schema fields accept a language-tagged object while retaining plain strings. A plain string passing the schema does not establish availability in an official or usable language, nor WCAG conformance. Claimants must provide separate delivery and accessibility evidence.
+
+## Revocation between decision and enforcement
+
+GAAM-DEL-015 treats descendants under `explicit-review` as suspended for consequential effects while review is pending, unless a recorded GAAM-CONF-005 exception authorises continued operation. GAAM-LIFE-006 invalidates an unenforced decision after authority suspension or revocation and requires current-state reevaluation. The candidate comparator rejects a revoked supplied authority even when a prior receipt says `permit`; it cannot authenticate the status source or prove that a downstream enforcement point did so. Migration requires explicit status observations at enforcement and a new decision after a relevant state change.
