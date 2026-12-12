@@ -23,7 +23,7 @@ def inputs():
 
 def test_candidate_catalogue_matches_draft_and_does_not_claim_verification():
     data = module.build(*inputs())
-    assert len(data["requirements"]) == 274
+    assert len(data["requirements"]) == 276
     assert data["testableWithoutExecutableReference"] >= 13
     assert all(not row["requirementSpecificallyVerified"] for row in data["requirements"])
     time = next(row for row in data["requirements"] if row["id"] == "GAAM-TIME-003")

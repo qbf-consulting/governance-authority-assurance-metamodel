@@ -550,6 +550,8 @@ A framework may use one or more patterns:
 
 **GAAM-DEL-014:** A delegation lifecycle SHOULD include proposal, issuance, acceptance, activation, invocation, monitoring, suspension, revocation, expiry, renewal and archival.
 
+**GAAM-DEL-015:** Under `explicit-review` propagation, descendant authority **MUST** be treated as suspended for consequential effects pending review unless a framework exception under GAAM-CONF-005 explicitly authorises and justifies continued operation. A review request alone does not preserve authority.
+
 **GAAM-DEL-007:** A delegation **MUST NOT** become active before required acceptance, registration, verification or other activation conditions are met.
 
 **GAAM-DEL-008:** The framework **MUST** define whether delegation is transferable and whether an agent or actor may substitute another delegate.
@@ -1306,6 +1308,8 @@ These levels describe the evidence behind a scoped conformance claim. They are n
 **GAAM-LIFE-004:** Suspension, revocation, expiry, supersession and termination **MUST** have explicit effects on dependent artifacts and active decisions.
 
 **GAAM-LIFE-005:** Archived governance artifacts **MUST** remain reconstructable but **MUST NOT** be treated as operative unless explicitly restored through an authorised transition.
+
+**GAAM-LIFE-006:** Suspension or revocation of authority **MUST** invalidate an unenforced decision that relied on that authority; the enforcement point **MUST** re-evaluate current authority state before admitting the effect. A previously issued receipt does not override the new state.
 
 ### 17.4 Assurance expressions
 

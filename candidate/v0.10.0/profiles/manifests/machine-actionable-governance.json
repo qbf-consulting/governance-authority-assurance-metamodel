@@ -38,7 +38,8 @@
     "GAAM-MAG-003",
     "GAAM-MAG-004",
     "GAAM-MAG-005",
-    "GAAM-MAG-006"
+    "GAAM-MAG-006",
+    "GAAM-LIFE-006"
   ],
   "requiredArtifacts": [
     "conformance-claim",

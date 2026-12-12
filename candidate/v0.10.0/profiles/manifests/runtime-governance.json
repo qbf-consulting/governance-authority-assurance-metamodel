@@ -35,7 +35,8 @@
     "GAAM-RUN-011",
     "GAAM-RUN-012",
     "GAAM-RUN-013",
-    "GAAM-RUN-014"
+    "GAAM-RUN-014",
+    "GAAM-LIFE-006"
   ],
   "requiredArtifacts": [
     "conformance-claim",

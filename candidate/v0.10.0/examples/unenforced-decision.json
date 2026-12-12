@@ -1,0 +1,81 @@
+{
+  "receipt": {
+    "id": "r1",
+    "type": "decision-receipt",
+    "decision": "d1",
+    "authority": [
+      "a1"
+    ],
+    "policy": [
+      "p1"
+    ],
+    "policyVersions": [
+      "p1@1"
+    ],
+    "evidence": [
+      "e1"
+    ],
+    "assurance": [
+      "as1"
+    ],
+    "outcome": "permit",
+    "decisionTime": "2026-12-10T12:10:00Z",
+    "enforcementPoint": "ep1",
+    "accountableParty": "org1",
+    "effect": "pay-vendor",
+    "effectDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "validUntil": "2026-12-10T12:20:00Z",
+    "maxUses": 1,
+    "nonce": "n1",
+    "actor": "agent1",
+    "principal": "p1",
+    "reasonCodes": [
+      "AUTHORIZED"
+    ],
+    "statusChecks": [
+      {
+        "source": "a1",
+        "checkedAt": "2026-12-10T12:10:00Z"
+      }
+    ],
+    "integrity": {
+      "alg": "sha-256",
+      "canonicalization": "RFC8785",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "currentAuthority": {
+    "id": "a1",
+    "type": "authority",
+    "gaamVersion": "0.10.0",
+    "authoritySource": "org1",
+    "issuer": "org1",
+    "subject": "p1",
+    "permittedEffects": [
+      "pay"
+    ],
+    "scope": {},
+    "structuredScope": {
+      "effects": [
+        "pay"
+      ],
+      "resources": [
+        "vendor-a"
+      ],
+      "valueCeiling": {
+        "amount": "100",
+        "currency": "USD"
+      }
+    },
+    "status": "active",
+    "effectiveFrom": "2026-12-10T12:00:00Z",
+    "effectiveUntil": "2026-12-10T13:00:00Z",
+    "revocationAuthority": "org1",
+    "accountableParties": [
+      "org1"
+    ]
+  },
+  "at": "2026-12-10T12:11:00Z",
+  "statusObservedAt": "2026-12-10T12:11:00Z",
+  "maxStatusAgeSeconds": 30
+}
