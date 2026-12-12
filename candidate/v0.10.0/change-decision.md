@@ -10,6 +10,8 @@ normative_status: "Maintainer direction accepted; release decision pending"
 
 The maintainer approved a new Candidate normative baseline and breaking semantic corrections to address [review #135](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135). The approved licensing allocation is CC BY 4.0 for prose and governed content, Apache-2.0 for repository-authored code, schemas and executable conformance assets. PR #140 implemented that allocation. This decision does not claim a separate patent commitment for the specification or rights over third-party contributions.
 
+For R29, the maintainer subsequently reported that neither he nor QBF Consulting LLP holds a known potentially relevant GAAM patent claim. The [candidate specification IPR statement](specification.md#intellectual-property-and-implementation-rights) records that limited assertion, the absence of a separate specification patent commitment, and the scope of the existing licences. This author-side statement is not an independent search or a grant of third-party rights. The final promotion decision must confirm it against the immutable v0.10.0 text and actual contributors; no OWFa form is represented as signed.
+
 ## Compatibility decision
 
 The v0.9.0 normative edition, its schema `$id`s, profile identifiers and claims retain their historical meaning. A corrected v0.10.0 edition uses distinct profile and schema identifiers. A distribution version is not a normative edition. No existing claim is upgraded by changing a release number, changing a URL or passing a draft validator.
