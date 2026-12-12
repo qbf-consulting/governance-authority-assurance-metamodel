@@ -50,3 +50,7 @@ The v0.10.0 schemas for these four artifact families use distinct identifiers. A
 ## Raw authority-path comparison
 
 The v0.10.0 example comparator requires both parent authority and child delegation artifacts and explicit bounded periods. It refuses nonempty opaque scope fields, unknown scope dimensions and a child that outlives or widens the parent. It does not establish that the parent source is legitimate, the external status is current or the requested effect is admissible under policy and context. Consumers must retain these separate checks and must not turn `partialPathConsistent` into `permit`.
+
+## Affected-party language and accessibility
+
+The candidate adds GAAM-RED-010 for notices and explanations, and selected human-readable schema fields accept a language-tagged object while retaining plain strings. A plain string passing the schema does not establish availability in an official or usable language, nor WCAG conformance. Claimants must provide separate delivery and accessibility evidence.
