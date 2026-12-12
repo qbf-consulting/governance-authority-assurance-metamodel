@@ -1,0 +1,47 @@
+"""Exercise the candidate effect comparator through its CLI and counterexamples."""
+import copy
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "candidate/v0.10.0"
+spec = importlib.util.spec_from_file_location("binding", BASE / "check_effect_binding.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+def sample():
+    return json.loads((BASE / "examples/effect-binding.json").read_text())
+
+
+def test_cli_binds_exact_effect_projection_without_authorization_claim():
+    run = subprocess.run([sys.executable, str(BASE / "check_effect_binding.py")],
+                         input=json.dumps(sample()), text=True, capture_output=True, check=True)
+    assert json.loads(run.stdout) == {
+        "effectBindingConsistent": True,
+        "reason": "EFFECT_BYTES_STRUCTURALLY_CONSISTENT",
+        "assessmentState": "unverified-receipt-and-replay-only"}
+
+
+def test_changed_effect_target_and_missing_inputs_fail():
+    for mutation, expected in (
+        (lambda p: p["requestedEffect"]["parameters"].update(amount="501"), "EFFECT_DIGEST_MISMATCH"),
+        (lambda p: p["requestedEffect"]["parameters"].update(recipient="vendor-b"), "EFFECT_DIGEST_MISMATCH"),
+        (lambda p: p.update(enforcementPoint="ep2"), "TARGET_MISMATCH"),
+        (lambda p: p["requestedEffect"].update(id="other"), "TARGET_MISMATCH"),
+        (lambda p: p.pop("requestedEffect"), "MISSING_OR_UNKNOWN_INPUT"),
+        (lambda p: p["receipt"].update(outcome="route-for-review"), "NON_ADMITTING_OUTCOME"),
+    ):
+        bad = copy.deepcopy(sample())
+        mutation(bad)
+        assert module.check(bad)["reason"] == expected
+
+
+def test_forged_consistent_receipt_is_deliberate_false_success():
+    forged = sample()
+    forged["receipt"]["integrity"]["digest"] = "f" * 64
+    assert module.check(forged)["effectBindingConsistent"] is True
+    assert module.check(forged)["assessmentState"] == "unverified-receipt-and-replay-only"
