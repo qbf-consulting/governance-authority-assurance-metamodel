@@ -2,6 +2,8 @@
 """Check proposed v0.10 profile closure and retention of frozen source IDs."""
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
 
@@ -165,6 +167,10 @@ def main():
             errors.append(f"parameter {entry.get('name')}: unknown requirement")
     example = json.loads((parameter_base / "examples/declared-parameters.json").read_text())
     errors.extend(f"parameter example: {error.message}" for error in Draft202012Validator(parameter_schema).iter_errors(example))
+    inventory_check = subprocess.run([sys.executable, str(ROOT / "scripts/generate_v010_threat_inventory.py"), "--check"],
+                                     cwd=ROOT, capture_output=True, text=True)
+    if inventory_check.returncode:
+        errors.append(inventory_check.stderr.strip() or inventory_check.stdout.strip() or "stale threat inventory")
     if errors:
         for error in errors:
             print(error)
