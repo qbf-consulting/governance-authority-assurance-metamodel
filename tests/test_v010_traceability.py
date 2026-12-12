@@ -23,13 +23,27 @@ def inputs():
 
 def test_candidate_catalogue_matches_draft_and_does_not_claim_verification():
     data = module.build(*inputs())
-    assert len(data["requirements"]) == 276
+    assert len(data["requirements"]) == 280
     assert data["testableWithoutExecutableReference"] >= 13
     assert all(not row["requirementSpecificallyVerified"] for row in data["requirements"])
     time = next(row for row in data["requirements"] if row["id"] == "GAAM-TIME-003")
     assert time["evidenceState"] == "not-established"
     assert time["gapIssue"] == 135
     assert json.loads(module.OUTPUT.read_text()) == data
+
+
+def test_privacy_obligations_are_mapped_but_not_mistaken_for_verified_disclosure():
+    text, prior, manifests = inputs()
+    rows = {row["id"]: row for row in module.build(text, prior, manifests)["requirements"]}
+    for rid in ("GAAM-PRIV-003", "GAAM-PRIV-004", "GAAM-PRIV-005", "GAAM-RED-009"):
+        assert "foundation" in rows[rid]["profiles"]
+        assert rows[rid]["evidenceState"] == "not-established"
+        assert rows[rid]["gapIssue"] == 135
+    assert "high-impact-systems" in rows["GAAM-PRIV-004"]["profiles"]
+    altered = copy.deepcopy(manifests)
+    altered["foundation"]["requirements"].remove("GAAM-PRIV-003")
+    with pytest.raises(ValueError, match="profile mapping differs"):
+        module.build(text, prior, altered)
 
 
 def test_missing_or_unclassified_candidate_requirement_fails():

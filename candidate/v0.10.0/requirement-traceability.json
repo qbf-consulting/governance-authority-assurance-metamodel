@@ -2936,6 +2936,20 @@
       "gapIssue": null
     },
     {
+      "id": "GAAM-RED-009",
+      "section": "11.2 Notice and explanation",
+      "wording": "An affected party **MUST** be able to obtain an explanation view of the receipt for a decision about them, subject to GAAM-RUN-006. The view need not disclose another person's identifiers or confidential evidence, but it must retain the reason, applicable policy and review route needed to challenge the decision.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
       "id": "GAAM-RED-010",
       "section": "11.2 Notice and explanation",
       "wording": "Notices and explanations under GAAM-RED-002 and GAAM-RED-003 **MUST** be available in at least one official language of the framework and **SHOULD** be available in a language and accessible format reasonably usable by the affected party. Web-based challenge channels **SHOULD** meet WCAG 2.2 Level AA.",
@@ -3680,6 +3694,49 @@
         "foundation"
       ],
       "testability": "structural-testable",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-PRIV-003",
+      "section": "16. Security, privacy and resilience considerations",
+      "wording": "Identifiers of persons in receipts and evidence disclosed outside the deciding party **MUST** be pairwise or pseudonymous per relying context unless cross-context correlation is necessary for the declared purpose. The exception and its access scope **MUST** be recorded; pseudonymisation alone does not remove linkability through other fields.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-PRIV-004",
+      "section": "16. Security, privacy and resilience considerations",
+      "wording": "Aggregation under GAAM-SYS-001 **MUST** be purpose-bound to harm detection, **SHOULD** use de-identified or cohort-level data where feasible, and **MUST** declare retention and access controls for aggregated datasets. The framework **MUST** record when individual-level linkage is necessary for detection or remedy.",
+      "profiles": [
+        "foundation",
+        "high-impact-systems"
+      ],
+      "testability": "mixed",
+      "associatedTestReferences": [],
+      "nonTestPlaceholders": [],
+      "requirementSpecificallyVerified": false,
+      "evidenceState": "not-established",
+      "gapIssue": 135
+    },
+    {
+      "id": "GAAM-PRIV-005",
+      "section": "16. Security, privacy and resilience considerations",
+      "wording": "Redacted receipt elements **SHOULD** be represented by salted commitments when an authorised reviewer needs later verification of the hidden value. The framework **MUST** define the committed bytes, salt handling and integrity binding before claiming such verification; a digest-shaped value or free-text redaction marker alone does not prove the hidden value or issuer authenticity.",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
       "associatedTestReferences": [],
       "nonTestPlaceholders": [],
       "requirementSpecificallyVerified": false,
@@ -4435,10 +4492,10 @@
     }
   ],
   "counts": {
-    "not-established": 172,
+    "not-established": 176,
     "reference-only": 104
   },
-  "testableWithoutExecutableReference": 124,
+  "testableWithoutExecutableReference": 128,
   "limitations": [
     "Fixture links are associations, not requirement-specific executable assertions.",
     "Candidate schema and scope tests do not establish independent implementation or runtime authorization.",
