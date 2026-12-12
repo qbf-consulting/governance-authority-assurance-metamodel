@@ -1,0 +1,56 @@
+{
+  "receipt": {
+    "id": "r1",
+    "type": "decision-receipt",
+    "decision": "d1",
+    "authority": [
+      "a1"
+    ],
+    "policy": [
+      "p1"
+    ],
+    "policyVersions": [
+      "p1@1"
+    ],
+    "evidence": [
+      "e1"
+    ],
+    "assurance": [
+      "as1"
+    ],
+    "outcome": "permit",
+    "decisionTime": "2026-12-10T12:10:00Z",
+    "enforcementPoint": "ep1",
+    "accountableParty": "org1",
+    "effect": "pay-vendor",
+    "effectDigest": "f616444bce6250398305bd352d0ec58038efdee3bfaf29e27c0d1bd658ad7815",
+    "validUntil": "2026-12-10T12:20:00Z",
+    "maxUses": 1,
+    "nonce": "n1",
+    "actor": "agent1",
+    "principal": "p1",
+    "reasonCodes": [
+      "AUTHORIZED"
+    ],
+    "statusChecks": [
+      {
+        "source": "a1",
+        "checkedAt": "2026-12-10T12:10:00Z"
+      }
+    ],
+    "integrity": {
+      "alg": "sha-256",
+      "canonicalization": "RFC8785",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "requestedEffect": {
+    "id": "pay-vendor",
+    "parameters": {
+      "amount": "500",
+      "currency": "USD",
+      "recipient": "vendor-a"
+    }
+  },
+  "enforcementPoint": "ep1"
+}
