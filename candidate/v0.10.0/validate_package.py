@@ -3,9 +3,10 @@
 import argparse
 import hashlib
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 from validate_parameters import assess
@@ -18,9 +19,24 @@ def check(package, package_dir=None):
     parameter_schema = json.loads((BASE / "schemas/declared-parameters.schema.json").read_text())
     Draft202012Validator.check_schema(schema)
     registry = Registry().with_resource(parameter_schema["$id"], Resource.from_contents(parameter_schema))
-    errors = [error.message for error in Draft202012Validator(schema, registry=registry).iter_errors(package)]
+    checker = FormatChecker()
+    errors = [error.message for error in Draft202012Validator(
+        schema, registry=registry, format_checker=checker).iter_errors(package)]
+    if checker.conforms("invalid", "date-time"):
+        errors.append("date-time format validation unavailable")
     if not isinstance(package, dict):
         return errors
+    start, end = package.get("effectiveFrom"), package.get("effectiveUntil")
+    if (isinstance(start, str) and isinstance(end, str)
+            and checker.conforms(start, "date-time") and checker.conforms(end, "date-time")):
+        try:
+            start_at = datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(timezone.utc)
+            end_at = datetime.fromisoformat(end.replace("Z", "+00:00")).astimezone(timezone.utc)
+        except ValueError:
+            errors.append("package effective period cannot be compared")
+        else:
+            if start_at >= end_at:
+                errors.append("package effective period is empty or reversed")
     declarations = package.get("parameterDeclarations")
     if isinstance(declarations, dict):
         errors.extend(assess(declarations))

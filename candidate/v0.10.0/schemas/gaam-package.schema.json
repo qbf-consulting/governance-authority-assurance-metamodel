@@ -14,7 +14,9 @@
     "vocabularies",
     "integrity",
     "frameworkId",
-    "parameterDeclarations"
+    "parameterDeclarations",
+    "effectiveFrom",
+    "effectiveUntil"
   ],
   "properties": {
     "id": {
@@ -34,6 +36,14 @@
         "superseded",
         "archived"
       ]
+    },
+    "effectiveFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effectiveUntil": {
+      "type": "string",
+      "format": "date-time"
     },
     "profiles": {
       "type": "array",
