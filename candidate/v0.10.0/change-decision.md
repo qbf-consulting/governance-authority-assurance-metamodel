@@ -6,11 +6,24 @@ normative_status: "Maintainer direction accepted; release decision pending"
 ---
 # GAAM v0.10.0 Candidate change decision and evidence gates
 
-**Status:** Maintainer direction accepted on 10 December 2026; detailed v0.10.0 contract and release acceptance pending.
+**Status:** Maintainer direction accepted on 10 December 2026; detailed v0.10.0 contract and release acceptance pending. [Issue #135](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135) is the live finding and execution checklist; the checkpoint below records the source revision inspected on 16 December 2026.
 
 The maintainer approved a new Candidate normative baseline and breaking semantic corrections to address [review #135](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135). The approved licensing allocation is CC BY 4.0 for prose and governed content, Apache-2.0 for repository-authored code, schemas and executable conformance assets. PR #140 implemented that allocation. This decision does not claim a separate patent commitment for the specification or rights over third-party contributions.
 
 For R29, the maintainer subsequently reported that neither he nor QBF Consulting LLP holds a known potentially relevant GAAM patent claim. The [candidate specification IPR statement](specification.md#intellectual-property-and-implementation-rights) records that limited assertion, the absence of a separate specification patent commitment, and the scope of the existing licences. This author-side statement is not an independent search or a grant of third-party rights. The final promotion decision must confirm it against the immutable v0.10.0 text and actual contributors; no OWFa form is represented as signed.
+
+## Item 1 contract checkpoint
+
+On main `d5c78de`, PRs #173–#178 have merged. Their candidate author-side changes cover agent task/tool strength and asserted state binding; the 13 historical schema families plus three candidate-only families; receipt conditions; extension non-override semantics; package effective-period intake; and exact claim requirement sets against directly claimed manifests. The last PR passed 222 Python tests, 328 repository checks, candidate mapping of 281/281 draft IDs with 190 frozen IDs retained, DCO and PR Validate. The [traceability catalogue](requirement-traceability.json) still identifies 129 testable IDs without executable references. Post-merge main Validate, Pages and release-workflow checks passed; the release workflow did not publish v0.10.0.
+
+| Item 1 gate | State at this checkpoint | Remaining proof or decision |
+|---|---|---|
+| Agent delegation and candidate consumers | Candidate rules and structural negative paths implemented | Canonical state projection, authenticated current state and operational reauthorisation are unverified. |
+| Canonical schema/text parity | Family inventory and specific receipt/package discrepancies corrected | Field-by-field audit of all families, examples and semantic obligations remains open. |
+| Extensions and identifiers | Override attempts rejected in five tested candidate consumer paths; distinct QBF-host candidate schema IDs exist | Authenticate extension ownership/activation, extend consumer coverage, publish and resolve final IDs, disposition the unregistered `urn:gaam:` usage and historical resolver risk. |
+| Profiles, parameters and precedence | Claim list/target/dependency checks and declared parameter intake exist | Verify conditional applicability, threshold legitimacy, actual runtime use, final ID migration and cross-artifact precedence. |
+
+These are draft mechanisms and author-side tests, not a claim of normative promotion, independent implementation or authorization. The current publication remains edition 0.9.0 / distribution 0.9.5. The final specification, schemas, vocabulary, migration and release evidence must be reviewed on one immutable source head.
 
 ## Compatibility decision
 
