@@ -24,6 +24,7 @@ At the transition, the first release of a v0.10.0 normative edition will also be
 | Runtime decisions | Proposed classification, time, authority-source and enforcement rules can reject previously admitted effects. | Inventory effect classes, including the minimum consequential floor; declare time/freshness bounds; locate admission enforcement and status sources; test positive, negative and boundary cases before switching policy. |
 | Evidence levels | Draft §15.6 distinguishes conformance evidence levels from contextual assurance. | Re-evaluate each claim against its lowest supported level and dependency evidence; an `independent` label is not an independent assessment. |
 | Identifiers and publication | Frozen v0.9 schema IDs remain historical; draft schema IDs use a QBF host. | Do not rewrite archived artifacts. Verify candidate ID resolution, provenance and publication integrity before migration; the final mapping and trust anchor remain pending. |
+| Extensions | Candidate GAAM-GF-027 requires declared ownership, version, semantics, applicability and activation for an extension used in a decision or claim. | Treat unknown or inactive extension values as non-authoritative data; do not map an old extension key to a core override. Reassess prior claims or decisions that relied on extension semantics against governed v0.10 registration and core obligations. A valid HTTP(S) key is not evidence of control of its host. |
 
 ## Rollout boundary
 
