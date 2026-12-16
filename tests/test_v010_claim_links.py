@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from test_v010_claim_target import claim
+from test_v010_schema_draft import validator
 
 CLI = Path(__file__).resolve().parents[1] / "candidate" / "v0.10.0" / "validate_claim.py"
 AT = "2026-12-11T12:00:00Z"
@@ -13,15 +14,22 @@ AT = "2026-12-11T12:00:00Z"
 def bundle():
     framework = claim()
     framework["id"] = "framework-claim1"
+    framework["applicableRequirements"] = requirements("foundation")
     agent = claim()
     agent.update({
         "id": "agent-claim1", "subjectId": "agent1", "target": "agent",
         "profiles": ["gaam:profile:agentic-systems:0.10.0"],
         "governingFramework": "framework1",
+        "applicableRequirements": requirements("agentic-systems"),
         "dependencyClaims": [{"profile": "gaam:profile:foundation:0.10.0",
                               "target": "framework", "claimRef": framework["id"]}],
     })
     return {"claim": agent, "dependencies": {framework["id"]: framework}, "at": AT}
+
+
+def requirements(slug):
+    root = CLI.parent / "profiles/manifests"
+    return json.loads((root / f"{slug}.json").read_text())["requirements"]
 
 
 def evaluate(data):
@@ -67,9 +75,24 @@ def test_unknown_time_and_missing_dependency_declaration_fail():
     assert evaluate(data)["structurallyConsistent"] is False
 
 
-def test_positive_result_is_not_substantive_assurance():
+def test_manifest_requirement_omission_extra_and_unpermitted_exclusion_fail():
     data = bundle()
     data["claim"]["applicableRequirements"] = ["GAAM-GF-001"]
+    assert validator("conformance-claim").is_valid(data["claim"])
+    assert "CLAIM_REQUIREMENT_SET_MISMATCH" in evaluate(data)["errors"]
+    data = bundle()
+    data["claim"]["applicableRequirements"].append("GAAM-GF-001")
+    assert "CLAIM_REQUIREMENT_SET_MISMATCH" in evaluate(data)["errors"]
+    data = bundle()
+    data["claim"]["exclusions"] = [data["claim"]["applicableRequirements"][0]]
+    assert "UNPERMITTED_EXCLUSION" in evaluate(data)["errors"]
+    data = bundle()
+    data["dependencies"]["framework-claim1"]["applicableRequirements"] = ["GAAM-GF-001"]
+    assert "CLAIM_REQUIREMENT_SET_MISMATCH" in evaluate(data)["errors"]
+
+
+def test_complete_mapping_still_does_not_prove_requirement_evidence():
+    data = bundle()
     data["claim"]["evidence"] = ["unverified-pointer"]
-    # The comparator cannot establish issuer authenticity or requirement proof.
+    # The comparator checks declared coverage and links, not the truth of evidence.
     assert evaluate(data)["structurallyConsistent"] is True

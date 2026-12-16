@@ -1159,7 +1159,7 @@ Adds:
 
 Adds runtime envelope evaluation, decision and enforcement separation, outcome semantics, freshness and revocation checks, replay bounds, decision receipts, and ongoing reassessment. The target is a runtime enforcement point or policy engine within a governed framework. The relevant controlled-document categories are Authority and Delegation (§12.4) where delegation is evaluated, Runtime Governance (§12.9), and Machine-Actionable Package Governance (§12.16). The versioned manifest governs the exact requirement mapping and dependencies; merely using a policy engine does not establish profile conformance.
 
-**GAAM-PROF-001:** A profile claim **MUST** identify the specification version, profile version, applicable conformance targets, exclusions and evidence location.
+**GAAM-PROF-001:** A profile claim **MUST** identify the specification version, profile version, applicable conformance target, exclusions and evidence location. Its `applicableRequirements` **MUST** enumerate exactly the requirement IDs mapped by the directly claimed profile manifests, less only exclusions expressly permitted by those manifests. A conditionally scoped requirement remains in the list; its applicability and satisfaction are assessed for the claimed subject and context, not inferred from list membership. Dependency claims retain their own requirement lists and subjects. An exception under GAAM-CONF-005 does not remove the affected requirement from the list.
 
 **GAAM-PROF-002:** A framework **MUST NOT** claim a profile when a mandatory category or requirement is omitted without an explicitly permitted exception.
 

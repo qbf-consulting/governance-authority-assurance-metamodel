@@ -3448,7 +3448,7 @@
     {
       "id": "GAAM-PROF-001",
       "section": "14.8 Runtime Governance Profile",
-      "wording": "A profile claim **MUST** identify the specification version, profile version, applicable conformance targets, exclusions and evidence location.",
+      "wording": "A profile claim **MUST** identify the specification version, profile version, applicable conformance target, exclusions and evidence location. Its `applicableRequirements` **MUST** enumerate exactly the requirement IDs mapped by the directly claimed profile manifests, less only exclusions expressly permitted by those manifests. A conditionally scoped requirement remains in the list; its applicability and satisfaction are assessed for the claimed subject and context, not inferred from list membership. Dependency claims retain their own requirement lists and subjects. An exception under GAAM-CONF-005 does not remove the affected requirement from the list.",
       "profiles": [
         "foundation"
       ],
