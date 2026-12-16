@@ -40,11 +40,20 @@ def inspect_claim(claim, dependencies, at, visiting=None):
     except ValueError:
         errors.append("INVALID_TIME")
     expected = set()
+    mapped = set()
+    mandatory = set()
     for profile in claim["profiles"]:
         manifest = MANIFESTS[profile]
         if claim["target"] not in manifest["conformanceTargets"]:
             errors.append(f"PROFILE_TARGET_MISMATCH: {profile}")
         expected.update(manifest["dependencies"])
+        mapped.update(manifest["requirements"])
+        mandatory.update(set(manifest["requirements"]) - set(manifest["permittedExclusions"]))
+    exclusions = set(claim["exclusions"])
+    if exclusions & mandatory or exclusions - mapped:
+        errors.append("UNPERMITTED_EXCLUSION")
+    if set(claim["applicableRequirements"]) != mapped - exclusions:
+        errors.append("CLAIM_REQUIREMENT_SET_MISMATCH")
     declared = {entry["profile"]: entry for entry in claim["dependencyClaims"]}
     if len(declared) != len(claim["dependencyClaims"]) or set(declared) != expected:
         errors.append("DEPENDENCY_SET_MISMATCH")
