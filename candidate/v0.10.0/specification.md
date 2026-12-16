@@ -522,7 +522,7 @@ A **governance framework** is a versioned set of human-readable and machine-acti
 
 #### 4.2.16 Extensions and recognition
 
-**GAAM-GF-027:** The framework MUST state whether extensions are permitted and how they are registered, activated, suspended, deactivated and communicated.
+**GAAM-GF-027:** The framework MUST state whether extensions are permitted and how they are registered, activated, suspended, deactivated and communicated. For each extension that affects a governance decision or conformance claim, the authoritative framework MUST identify its namespace owner, version, semantics, affected artifact and effect classes, and activation state. A consumer MUST treat an unknown, unregistered or inactive extension as non-authoritative data and MUST NOT use it to broaden core authority or scope, change status or receipt outcome, weaken a declared parameter or obligation, or establish a profile claim. A registered extension cannot override the core specification or its applicable schema; a conflicting extension requires a governed versioned change to the core contract.
 
 **GAAM-GF-028:** The framework SHOULD also define recognition of independent peer frameworks without requiring hierarchical extension.
 
