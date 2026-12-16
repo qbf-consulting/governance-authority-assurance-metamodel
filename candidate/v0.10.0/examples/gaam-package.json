@@ -4,6 +4,8 @@
   "gaamVersion": "0.10.0",
   "frameworkId": "urn:example:framework:parameter-demo",
   "status": "draft",
+  "effectiveFrom": "2026-12-01T00:00:00Z",
+  "effectiveUntil": "2027-01-01T00:00:00Z",
   "profiles": [
     "gaam:profile:foundation:0.10.0"
   ],

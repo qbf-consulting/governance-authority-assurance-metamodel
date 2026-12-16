@@ -64,3 +64,47 @@ def test_structural_success_does_not_prove_integrity_or_threshold_legitimacy():
     bad = example()
     bad["integrity"]["manifest"] = "unverified-value"
     assert module.check(bad, BASE / "examples") == []
+
+
+def test_package_effective_period_is_required_and_nonempty_at_the_cli(tmp_path):
+    base = example()
+    (tmp_path / "declared-parameters.json").write_bytes(
+        (BASE / "examples/declared-parameters.json").read_bytes())
+    for change in (
+        lambda p: p.pop("effectiveFrom"),
+        lambda p: p.pop("effectiveUntil"),
+        lambda p: p.update(effectiveFrom="yesterday-ish"),
+        lambda p: p.update(effectiveUntil="2027-01-01T00:00:00"),
+        lambda p: p.update(effectiveUntil="2026-12-01T00:00:00Z"),
+        lambda p: p.update(effectiveUntil="2026-11-30T23:59:59Z"),
+        lambda p: p.update(effectiveUntil="2026-12-01T05:30:00+05:30"),
+    ):
+        bad = copy.deepcopy(base)
+        change(bad)
+        path = tmp_path / "package.json"
+        path.write_text(json.dumps(bad))
+        run = subprocess.run([sys.executable, str(BASE / "validate_package.py"), str(path)],
+                             capture_output=True, text=True)
+        assert run.returncode == 1
+        assert json.loads(run.stdout)["structurallyConsistent"] is False
+    valid = copy.deepcopy(base)
+    valid["effectiveFrom"] = "2026-12-01T05:30:00+05:30"
+    assert module.check(valid, tmp_path) == []
+
+
+def test_historical_package_without_period_retains_its_original_schema():
+    schema = json.loads((ROOT / "schemas/gaam-package.schema.json").read_text())
+    historical = {key: example()[key] for key in schema["required"]}
+    historical["gaamVersion"] = "0.9.0"
+    historical["profiles"] = ["gaam:profile:foundation:0.9.0"]
+    historical["artifacts"][0].pop("sha256")
+    assert Draft202012Validator(schema).is_valid(historical)
+    assert module.check(historical)
+
+
+def test_structural_period_check_does_not_claim_current_applicability():
+    expired = example()
+    expired["effectiveUntil"] = "2026-12-02T00:00:00Z"
+    assert module.check(expired, BASE / "examples") == []
+    # The CLI has no trusted evaluation time or authenticated current package state.
+    # A passing interval comparison cannot establish an operative package.

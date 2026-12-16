@@ -21,6 +21,26 @@
       "requirement": "GAAM-OUT-003",
       "observation": "The closed historical schema has no field; the draft schema requires it.",
       "disposition": "Draft correction only; remaining receipt semantics and executable evidence are pending."
+    },
+    {
+      "id": "R11-package-effective-start",
+      "historicalEdition": "0.9.0",
+      "historicalSchema": "schemas/gaam-package.schema.json",
+      "candidateSchema": "candidate/v0.10.0/schemas/gaam-package.schema.json",
+      "field": "effectiveFrom",
+      "requirement": "GAAM-MAG-002",
+      "observation": "The historical and earlier candidate package schemas omitted the effective start required by the normative effective-period rule; the candidate schema now requires it and its intake compares bounded instants.",
+      "disposition": "Candidate-only correction; historical v0.9 packages retain their original schema and require reassessment for a new-edition claim. The candidate intake does not establish current applicability or authentic publication."
+    },
+    {
+      "id": "R11-package-effective-end",
+      "historicalEdition": "0.9.0",
+      "historicalSchema": "schemas/gaam-package.schema.json",
+      "candidateSchema": "candidate/v0.10.0/schemas/gaam-package.schema.json",
+      "field": "effectiveUntil",
+      "requirement": "GAAM-MAG-002",
+      "observation": "The historical and earlier candidate package schemas omitted the effective end required by the candidate bounded-period encoding; the candidate schema now requires it and its intake rejects empty or reversed intervals.",
+      "disposition": "Candidate-only correction; historical v0.9 packages retain their original schema and require reassessment for a new-edition claim. The candidate intake does not establish current applicability or authentic publication."
     }
   ],
   "remaining": "All thirteen historical canonical artifact families have distinct candidate schema files, and draft parameter, evidence-manifest and implementation-report schemas exist. This inventory is not a field-by-field schema/text parity audit: additional R13 mismatches, semantic validation, consumer integration and authenticated evidence remain open."
