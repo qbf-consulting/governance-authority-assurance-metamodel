@@ -200,7 +200,7 @@ A delegation includes, where applicable:
 - termination and revocation rules;
 - accountability consequences.
 
-**GAAM-DEL-001:** A delegation **MUST** identify the delegator, delegate, delegated authority, effective period and termination conditions.
+**GAAM-DEL-001:** A delegation **MUST** identify the delegator, delegate, delegated authority and effective start, together with an explicit effective end or one or more termination conditions. If both an end and conditions are present, the first to occur ends operative authority. Where termination depends on a condition rather than an end instant, an implementation **MUST** determine whether that condition has occurred before treating the delegation as operative; an unevaluated condition is not evidence of continuing authority.
 
 **GAAM-DEL-002:** Redelegation **MUST** be expressly authorised.
 

@@ -231,7 +231,7 @@
     {
       "id": "GAAM-DEL-001",
       "section": "2.8 Delegation",
-      "wording": "A delegation **MUST** identify the delegator, delegate, delegated authority, effective period and termination conditions.",
+      "wording": "A delegation **MUST** identify the delegator, delegate, delegated authority and effective start, together with an explicit effective end or one or more termination conditions. If both an end and conditions are present, the first to occur ends operative authority. Where termination depends on a condition rather than an end instant, an implementation **MUST** determine whether that condition has occurred before treating the delegation as operative; an unevaluated condition is not evidence of continuing authority.",
       "profiles": [
         "agentic-systems",
         "delegated-authority"
