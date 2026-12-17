@@ -14,6 +14,7 @@ SOURCE = ROOT / "candidate" / "v0.10.0" / "specification.md"
 FROZEN = ROOT / "specification" / "governance-authority-assurance-metamodel.md"
 TARGETS = ROOT / "candidate" / "v0.10.0" / "vocabularies" / "conformance-targets.json"
 SCHEMA_BASE = ROOT / "candidate" / "v0.10.0" / "schemas"
+OUTCOMES = ROOT / "candidate" / "v0.10.0" / "vocabularies" / "decision-outcomes.json"
 EXTENSION_KEY_PATTERN = r"^https?://[^\s/?#]+(?:/[^\s#]*)?$"
 HOMES = {
     "trust-graph": {"GRAPH", "REL"},
@@ -64,6 +65,31 @@ def check_structure(specification):
         errors.append("missing first annex")
     elif re.search(r"\*\*GAAM-[A-Z]+-\d+:\*\*", specification.split("## Annex A.", 1)[1]):
         errors.append("normative requirement appears after informative annexes")
+    return errors
+
+
+def check_outcomes(specification, receipt_schema, vocabulary):
+    """Guard the candidate outcome terms across text, schema and vocabulary."""
+    errors = []
+    declaration = re.search(
+        r"\*\*GAAM-OUT-002:\*\* The base outcome vocabulary \*\*MUST\*\* support ([^.]+)\.",
+        specification)
+    section = re.search(r"The base outcome tokens are (.+?) \(GAAM-OUT-002\)\.", specification)
+    if not declaration or not section:
+        return ["candidate outcome vocabulary text missing"]
+    normative = [token for token in re.findall(r"[a-z]+(?:-[a-z]+)*", declaration.group(1))
+                 if token != "and"]
+    described = re.findall(r"`([^`]+)`", section.group(1))
+    values = vocabulary.get("values", [])
+    if (vocabulary.get("id") != "gaam:decision-outcomes:0.10.0"
+            or vocabulary.get("version") != "0.10.0"
+            or vocabulary.get("extensionPolicy") != "closed-until-governed-registration"
+            or len(values) != len(set(values))):
+        errors.append("candidate decision outcome vocabulary identity or uniqueness mismatch")
+    if normative != values or described != values:
+        errors.append("candidate decision outcome text/vocabulary mismatch")
+    if receipt_schema.get("properties", {}).get("outcome", {}).get("enum") != values:
+        errors.append("candidate receipt outcome/vocabulary mismatch")
     return errors
 
 
@@ -166,6 +192,8 @@ def main():
                for p in SCHEMA_BASE.glob("*.schema.json")}
     frozen_names = {p.name.removesuffix(".schema.json") for p in (ROOT / "schemas").glob("*.schema.json")}
     errors.extend(check_schema_set(schemas, frozen_names))
+    errors.extend(check_outcomes(SOURCE.read_text(), schemas["decision-receipt"],
+                                 json.loads(OUTCOMES.read_text())))
     overlaps = json.loads((ROOT / "candidate" / "v0.10.0" / "requirement-aliases.json").read_text())
     errors.extend(check_overlaps(overlaps, SOURCE.read_text()))
     schema = json.loads((ROOT / "candidate" / "v0.10.0" / "schemas" / "profile-manifest.schema.json").read_text())

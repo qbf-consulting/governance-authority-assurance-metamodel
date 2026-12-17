@@ -613,6 +613,8 @@ A **runtime governance envelope** is the set of governance information evaluated
 
 The base outcome tokens are `permit`, `deny`, `permit-with-conditions`, `restrict`, `suspend`, `require-additional-evidence`, `require-additional-approval`, `route-for-review` and `terminate` (GAAM-OUT-002). `restrict` includes degrading capability. `permit-with-conditions` admits an effect only after its stated conditions are enforced; `restrict` admits only the constrained effect. All other tokens withhold admission until a new valid decision authorises an effect. `terminate` additionally stops ongoing activity.
 
+The [candidate v0.10.0 outcome vocabulary](vocabularies/decision-outcomes.json) lists these tokens separately from the frozen v0.9.0 vocabulary. The candidate validator checks its identity and ordered token parity with this text and the receipt schema; it does not establish enforcement or a registered identifier namespace.
+
 **GAAM-RUN-014:** An enforcement point **MUST NOT** interpret a pending review or evidence request as permission.
 
 **GAAM-RUN-004:** Outcome semantics **MUST** be unambiguous to the enforcement point.
