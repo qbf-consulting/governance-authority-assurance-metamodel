@@ -101,6 +101,16 @@ def test_versioned_outcome_tokens_keep_admission_boundary():
     assert module.check(case)["reason"] == "INVALID_DECISION-RECEIPT"
 
 
+def test_nonadmitting_empty_references_are_explicit_at_cli():
+    case = sample()
+    case["receipt"].update(outcome="deny", evidence=[], assurance=[])
+    assert module.check(case)["reason"] == "INVALID_DECISION-RECEIPT"
+    case["receipt"]["reasonCodes"] += ["NO-EVIDENCE-REFERENCED", "NO-ASSURANCE-REFERENCED"]
+    run = subprocess.run([sys.executable, str(BASE / "check_unenforced_decision.py")],
+                         input=json.dumps(case), text=True, capture_output=True, check=True)
+    assert json.loads(run.stdout)["reason"] == "NON_ADMITTING_OUTCOME"
+
+
 def test_unverified_status_source_is_a_deliberate_false_success():
     forged = sample()
     forged["currentAuthority"]["issuer"] = "untrusted-forger"

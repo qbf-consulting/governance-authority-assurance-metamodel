@@ -278,6 +278,24 @@
   "allOf": [
     {
       "if": {
+        "properties": {"evidence": {"maxItems": 0}},
+        "required": ["evidence"]
+      },
+      "then": {
+        "properties": {"reasonCodes": {"contains": {"const": "NO-EVIDENCE-REFERENCED"}}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"assurance": {"maxItems": 0}},
+        "required": ["assurance"]
+      },
+      "then": {
+        "properties": {"reasonCodes": {"contains": {"const": "NO-ASSURANCE-REFERENCED"}}}
+      }
+    },
+    {
+      "if": {
         "properties": {
           "outcome": {
             "enum": [
