@@ -141,6 +141,26 @@ def check_event_domains(schemas, vocabularies):
     return errors
 
 
+def check_delegation_end(specification, schema):
+    """Guard the candidate DEL-001 end alternative across text and schema."""
+    errors = []
+    line = next((line for line in specification.splitlines()
+                 if line.startswith("**GAAM-DEL-001:**")), "")
+    if ("effective start, together with an explicit effective end or one or more termination conditions" not in line
+            or "the first to occur ends operative authority" not in line
+            or "unevaluated condition is not evidence of continuing authority" not in line):
+        errors.append("GAAM-DEL-001: candidate end rule text mismatch")
+    alternatives = schema.get("anyOf", [])
+    required = schema.get("required", [])
+    properties = schema.get("properties", {})
+    if ("effectiveFrom" not in required
+            or {frozenset(branch.get("required", [])) for branch in alternatives}
+            != {frozenset({"effectiveUntil"}), frozenset({"terminationConditions"})}
+            or properties.get("terminationConditions", {}).get("minItems") != 1):
+        errors.append("delegation: candidate end schema mismatch")
+    return errors
+
+
 def check_profiles(specification, manifests, pages, frozen=None, targets=None):
     ids = re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", specification)
     errors = []
@@ -246,6 +266,7 @@ def main():
                                   json.loads((ROOT / "vocabularies/lifecycle-states.json").read_text())))
     errors.extend(check_event_domains(schemas, {name: json.loads((VOCABULARIES / f"{name}.json").read_text())
                                                for name in ("governance-event-types", "appeal-states", "remedy-states")}))
+    errors.extend(check_delegation_end(SOURCE.read_text(), schemas["delegation"]))
     overlaps = json.loads((ROOT / "candidate" / "v0.10.0" / "requirement-aliases.json").read_text())
     errors.extend(check_overlaps(overlaps, SOURCE.read_text()))
     schema = json.loads((ROOT / "candidate" / "v0.10.0" / "schemas" / "profile-manifest.schema.json").read_text())

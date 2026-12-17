@@ -163,3 +163,18 @@ def test_candidate_validator_entrypoint_rejects_event_vocabulary_drift(tmp_path,
         module.main()
     assert exc.value.code == 1
     assert "event type/vocabulary mismatch" in capsys.readouterr().out
+
+
+def test_delegation_end_text_and_schema_cannot_diverge():
+    source = inputs()[0]
+    schema = json.loads((module.SCHEMA_BASE / "delegation.schema.json").read_text())
+    assert module.check_delegation_end(source, schema) == []
+    changed = source.replace("an explicit effective end or one or more termination conditions",
+                             "an explicit effective end and termination conditions")
+    assert module.check_delegation_end(changed, schema)
+    changed_schema = copy.deepcopy(schema)
+    changed_schema["anyOf"].pop()
+    assert module.check_delegation_end(source, changed_schema)
+    changed_schema = copy.deepcopy(schema)
+    changed_schema["properties"]["terminationConditions"]["minItems"] = 0
+    assert module.check_delegation_end(source, changed_schema)

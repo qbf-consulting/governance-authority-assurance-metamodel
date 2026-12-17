@@ -13,6 +13,7 @@ VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
 MANIFESTS = {x["id"]: x for p in (BASE / "profiles" / "manifests").glob("*.json")
              for x in [json.loads(p.read_text())]}
 FOUNDATION = "gaam:profile:foundation:0.10.0"
+LEVELS = {f"L{n}": n for n in range(5)}
 
 
 def instant(value):
@@ -68,6 +69,9 @@ def inspect_claim(claim, dependencies, at, visiting=None):
             continue
         if profile == FOUNDATION and resolved.get("subjectId") != claim.get("governingFramework"):
             errors.append("UNRELATED_FRAMEWORK")
+        if (claim.get("level") in LEVELS and resolved.get("level") in LEVELS
+                and LEVELS[claim["level"]] > LEVELS[resolved["level"]]):
+            errors.append(f"DEPENDENCY_LEVEL_FLOOR: {profile}")
         errors.extend(inspect_claim(resolved, dependencies, at, visiting))
     return errors
 

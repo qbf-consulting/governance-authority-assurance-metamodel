@@ -27,6 +27,30 @@ def test_real_cli_result_is_never_authorization():
         "assessmentState": "unverified-current-status-and-receipt-only"}
 
 
+def test_receipt_can_carry_run013_context_without_making_it_authoritative():
+    base = sample()
+    context = {"decisionMaker": "decision-point-1", "delegation": ["d1"],
+               "verification": ["verification-1"], "ruleVersions": ["rule-1@2"],
+               "obligations": ["notify-reviewer"]}
+    base["receipt"].update(context)
+    run = subprocess.run([sys.executable, str(BASE / "check_unenforced_decision.py")],
+                         input=json.dumps(base), text=True, capture_output=True, check=True)
+    result = json.loads(run.stdout)
+    assert result["unenforcedDecisionConsistent"] is True
+    assert result["assessmentState"] == "unverified-current-status-and-receipt-only"
+    for field, bad_value in (("decisionMaker", ""), ("delegation", []),
+                             ("verification", [""]), ("ruleVersions", ["v1", "v1"]),
+                             ("obligations", [7])):
+        bad = copy.deepcopy(base)
+        bad["receipt"][field] = bad_value
+        run = subprocess.run([sys.executable, str(BASE / "check_unenforced_decision.py")],
+                             input=json.dumps(bad), text=True, capture_output=True, check=True)
+        assert json.loads(run.stdout)["reason"] == "INVALID_DECISION-RECEIPT"
+    forged = copy.deepcopy(base)
+    forged["receipt"]["verification"] = ["unverified-claim"]
+    assert module.check(forged)["assessmentState"] == "unverified-current-status-and-receipt-only"
+
+
 def test_revoked_or_suspended_authority_does_not_use_old_receipt():
     for status in ("revoked", "suspended", "expired"):
         bad = sample()
@@ -75,6 +99,16 @@ def test_versioned_outcome_tokens_keep_admission_boundary():
     case = sample()
     case["receipt"]["outcome"] = "allow"
     assert module.check(case)["reason"] == "INVALID_DECISION-RECEIPT"
+
+
+def test_nonadmitting_empty_references_are_explicit_at_cli():
+    case = sample()
+    case["receipt"].update(outcome="deny", evidence=[], assurance=[])
+    assert module.check(case)["reason"] == "INVALID_DECISION-RECEIPT"
+    case["receipt"]["reasonCodes"] += ["NO-EVIDENCE-REFERENCED", "NO-ASSURANCE-REFERENCED"]
+    run = subprocess.run([sys.executable, str(BASE / "check_unenforced_decision.py")],
+                         input=json.dumps(case), text=True, capture_output=True, check=True)
+    assert json.loads(run.stdout)["reason"] == "NON_ADMITTING_OUTCOME"
 
 
 def test_unverified_status_source_is_a_deliberate_false_success():

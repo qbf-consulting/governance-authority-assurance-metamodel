@@ -200,7 +200,7 @@ A delegation includes, where applicable:
 - termination and revocation rules;
 - accountability consequences.
 
-**GAAM-DEL-001:** A delegation **MUST** identify the delegator, delegate, delegated authority, effective period and termination conditions.
+**GAAM-DEL-001:** A delegation **MUST** identify the delegator, delegate, delegated authority and effective start, together with an explicit effective end or one or more termination conditions. If both an end and conditions are present, the first to occur ends operative authority. Where termination depends on a condition rather than an end instant, an implementation **MUST** determine whether that condition has occurred before treating the delegation as operative; an unevaluated condition is not evidence of continuing authority.
 
 **GAAM-DEL-002:** Redelegation **MUST** be expressly authorised.
 
@@ -1060,7 +1060,7 @@ A **machine-actionable governance package** is a versioned and integrity-protect
 
 **GAAM-MAG-001:** A machine-actionable package **MUST** be traceable to the authoritative human-readable framework.
 
-**GAAM-MAG-002:** The package **MUST** identify its version, effective period, status and integrity mechanism.
+**GAAM-MAG-002:** The package **MUST** identify its own version, the exact governing framework version, the applicable GAAM edition, effective period, status and integrity mechanism. The package version, framework version and GAAM edition are distinct identifiers; equality of their strings does not establish a shared authority or publication state.
 
 **GAAM-MAG-003:** A material package change **MUST** follow the framework’s revision and transition requirements.
 
@@ -1351,7 +1351,7 @@ These levels describe the evidence behind a scoped conformance claim. They are n
 
 **GAAM-OUT-002:** The base outcome vocabulary **MUST** support permit, deny, permit-with-conditions, restrict, suspend, require-additional-evidence, require-additional-approval, route-for-review and terminate.
 
-**GAAM-OUT-003:** A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party.
+**GAAM-OUT-003:** A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party. For a non-admitting outcome, an empty evidence or assurance reference list records that none was referenced, not that none was needed. The receipt **MUST** carry `NO-EVIDENCE-REFERENCED` or `NO-ASSURANCE-REFERENCED`, respectively, in `reasonCodes` when such a list is empty. These codes are disclosures for review; they do not establish that the absence was justified. Admitting outcomes retain the requirement for nonempty evidence and assurance references.
 
 **GAAM-DEC-004:** A receipt **MUST** minimise disclosed information while preserving sufficient provenance for review and reconstruction.
 

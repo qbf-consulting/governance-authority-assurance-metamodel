@@ -231,7 +231,7 @@
     {
       "id": "GAAM-DEL-001",
       "section": "2.8 Delegation",
-      "wording": "A delegation **MUST** identify the delegator, delegate, delegated authority, effective period and termination conditions.",
+      "wording": "A delegation **MUST** identify the delegator, delegate, delegated authority and effective start, together with an explicit effective end or one or more termination conditions. If both an end and conditions are present, the first to occur ends operative authority. Where termination depends on a condition rather than an end instant, an implementation **MUST** determine whether that condition has occurred before treating the delegation as operative; an unevaluated condition is not evidence of continuing authority.",
       "profiles": [
         "agentic-systems",
         "delegated-authority"
@@ -3392,7 +3392,7 @@
     {
       "id": "GAAM-MAG-002",
       "section": "13. Machine-actionable governance package",
-      "wording": "The package **MUST** identify its version, effective period, status and integrity mechanism.",
+      "wording": "The package **MUST** identify its own version, the exact governing framework version, the applicable GAAM edition, effective period, status and integrity mechanism. The package version, framework version and GAAM edition are distinct identifiers; equality of their strings does not establish a shared authority or publication state.",
       "profiles": [
         "machine-actionable-governance"
       ],
@@ -4174,7 +4174,7 @@
     {
       "id": "GAAM-OUT-003",
       "section": "17.6 Decision outcomes and receipts",
-      "wording": "A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party.",
+      "wording": "A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party. For a non-admitting outcome, an empty evidence or assurance reference list records that none was referenced, not that none was needed. The receipt **MUST** carry `NO-EVIDENCE-REFERENCED` or `NO-ASSURANCE-REFERENCED`, respectively, in `reasonCodes` when such a list is empty. These codes are disclosures for review; they do not establish that the absence was justified. Admitting outcomes retain the requirement for nonempty evidence and assurance references.",
       "profiles": [
         "agentic-systems",
         "foundation",
