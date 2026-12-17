@@ -15,6 +15,7 @@ FROZEN = ROOT / "specification" / "governance-authority-assurance-metamodel.md"
 TARGETS = ROOT / "candidate" / "v0.10.0" / "vocabularies" / "conformance-targets.json"
 SCHEMA_BASE = ROOT / "candidate" / "v0.10.0" / "schemas"
 OUTCOMES = ROOT / "candidate" / "v0.10.0" / "vocabularies" / "decision-outcomes.json"
+LIFECYCLE = ROOT / "candidate" / "v0.10.0" / "vocabularies" / "lifecycle-states.json"
 EXTENSION_KEY_PATTERN = r"^https?://[^\s/?#]+(?:/[^\s#]*)?$"
 HOMES = {
     "trust-graph": {"GRAPH", "REL"},
@@ -90,6 +91,28 @@ def check_outcomes(specification, receipt_schema, vocabulary):
         errors.append("candidate decision outcome text/vocabulary mismatch")
     if receipt_schema.get("properties", {}).get("outcome", {}).get("enum") != values:
         errors.append("candidate receipt outcome/vocabulary mismatch")
+    return errors
+
+
+def check_lifecycle(schemas, candidate, frozen):
+    """Guard generic state parity without inferring authorized transitions."""
+    errors = []
+    values = candidate.get("values", [])
+    if (candidate.get("id") != "gaam:lifecycle-states:0.10.0"
+            or candidate.get("version") != "0.10.0"
+            or candidate.get("extensionPolicy") != "closed-until-governed-registration"
+            or not values or len(values) != len(set(values))):
+        errors.append("candidate lifecycle vocabulary identity or uniqueness mismatch")
+    if values != frozen.get("values", []):
+        errors.append("candidate generic lifecycle states differ from frozen baseline")
+    for name in ("agent-governance-identity", "evidence", "delegation", "authority", "assurance"):
+        if schemas[name]["properties"]["status"].get("enum") != values:
+            errors.append(f"{name}: generic lifecycle status/vocabulary mismatch")
+    generic = [branch["then"]["properties"] for branch in schemas["governance-event"]["allOf"]
+               if branch.get("if", {}).get("properties", {}).get("artifactKind", {}).get("const") == "generic"]
+    if (len(generic) != 1 or generic[0].get("priorState", {}).get("enum") != [None, *values]
+            or generic[0].get("newState", {}).get("enum") != values):
+        errors.append("governance-event: generic state/vocabulary mismatch")
     return errors
 
 
@@ -194,6 +217,8 @@ def main():
     errors.extend(check_schema_set(schemas, frozen_names))
     errors.extend(check_outcomes(SOURCE.read_text(), schemas["decision-receipt"],
                                  json.loads(OUTCOMES.read_text())))
+    errors.extend(check_lifecycle(schemas, json.loads(LIFECYCLE.read_text()),
+                                  json.loads((ROOT / "vocabularies/lifecycle-states.json").read_text())))
     overlaps = json.loads((ROOT / "candidate" / "v0.10.0" / "requirement-aliases.json").read_text())
     errors.extend(check_overlaps(overlaps, SOURCE.read_text()))
     schema = json.loads((ROOT / "candidate" / "v0.10.0" / "schemas" / "profile-manifest.schema.json").read_text())

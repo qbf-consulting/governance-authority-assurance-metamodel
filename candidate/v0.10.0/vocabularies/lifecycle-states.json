@@ -1,0 +1,7 @@
+{
+  "id": "gaam:lifecycle-states:0.10.0",
+  "version": "0.10.0",
+  "values": ["draft", "proposed", "issued", "accepted", "active", "restricted", "suspended", "revoked", "expired", "superseded", "terminated", "archived", "contested", "remediated"],
+  "status": "incomplete-candidate",
+  "extensionPolicy": "closed-until-governed-registration"
+}
