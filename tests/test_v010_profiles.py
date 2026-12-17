@@ -2,6 +2,7 @@
 import importlib.util
 import copy
 import json
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,3 +128,38 @@ def test_generic_lifecycle_parity_rejects_schema_and_vocabulary_drift():
     changed = copy.deepcopy(candidate)
     changed["values"].append("active")
     assert any("uniqueness" in e for e in module.check_lifecycle(schemas, changed, frozen))
+
+
+def test_event_and_redress_domains_reject_candidate_drift():
+    schemas = {p.name.removesuffix(".schema.json"): json.loads(p.read_text())
+               for p in module.SCHEMA_BASE.glob("*.schema.json")}
+    vocabularies = {name: json.loads((module.VOCABULARIES / f"{name}.json").read_text())
+                    for name in ("governance-event-types", "appeal-states", "remedy-states")}
+    assert module.check_event_domains(schemas, vocabularies) == []
+    changed = copy.deepcopy(schemas)
+    changed["governance-event"]["properties"]["eventType"]["enum"].remove("revoked")
+    assert any("event type" in e for e in module.check_event_domains(changed, vocabularies))
+    changed = copy.deepcopy(schemas)
+    changed["remedy"]["properties"]["status"]["enum"].append("active")
+    assert any("remedy: status" in e for e in module.check_event_domains(changed, vocabularies))
+    changed = copy.deepcopy(schemas)
+    branch = next(b for b in changed["governance-event"]["allOf"]
+                  if b.get("if", {}).get("properties", {}).get("artifactKind", {}).get("const") == "appeal")
+    branch["then"]["properties"]["newState"]["enum"].append("active")
+    assert any("appeal state" in e for e in module.check_event_domains(changed, vocabularies))
+    changed_vocab = copy.deepcopy(vocabularies)
+    changed_vocab["governance-event-types"]["version"] = "0.9.0"
+    assert any("identity" in e for e in module.check_event_domains(schemas, changed_vocab))
+
+
+def test_candidate_validator_entrypoint_rejects_event_vocabulary_drift(tmp_path, monkeypatch, capsys):
+    for name in ("governance-event-types", "appeal-states", "remedy-states"):
+        data = json.loads((module.VOCABULARIES / f"{name}.json").read_text())
+        if name == "governance-event-types":
+            data["values"].remove("revoked")
+        (tmp_path / f"{name}.json").write_text(json.dumps(data))
+    monkeypatch.setattr(module, "VOCABULARIES", tmp_path)
+    with pytest.raises(SystemExit) as exc:
+        module.main()
+    assert exc.value.code == 1
+    assert "event type/vocabulary mismatch" in capsys.readouterr().out

@@ -16,6 +16,7 @@ TARGETS = ROOT / "candidate" / "v0.10.0" / "vocabularies" / "conformance-targets
 SCHEMA_BASE = ROOT / "candidate" / "v0.10.0" / "schemas"
 OUTCOMES = ROOT / "candidate" / "v0.10.0" / "vocabularies" / "decision-outcomes.json"
 LIFECYCLE = ROOT / "candidate" / "v0.10.0" / "vocabularies" / "lifecycle-states.json"
+VOCABULARIES = ROOT / "candidate" / "v0.10.0" / "vocabularies"
 EXTENSION_KEY_PATTERN = r"^https?://[^\s/?#]+(?:/[^\s#]*)?$"
 HOMES = {
     "trust-graph": {"GRAPH", "REL"},
@@ -113,6 +114,30 @@ def check_lifecycle(schemas, candidate, frozen):
     if (len(generic) != 1 or generic[0].get("priorState", {}).get("enum") != [None, *values]
             or generic[0].get("newState", {}).get("enum") != values):
         errors.append("governance-event: generic state/vocabulary mismatch")
+    return errors
+
+
+def check_event_domains(schemas, vocabularies):
+    """Check candidate redress and event token copies, not transition authority."""
+    errors = []
+    for name in ("governance-event-types", "appeal-states", "remedy-states"):
+        vocabulary = vocabularies[name]
+        values = vocabulary.get("values", [])
+        if (vocabulary.get("id") != f"gaam:{name}:0.10.0"
+                or vocabulary.get("version") != "0.10.0" or not values
+                or len(values) != len(set(values))):
+            errors.append(f"{name}: candidate vocabulary identity or uniqueness mismatch")
+    if schemas["governance-event"]["properties"]["eventType"].get("enum") != vocabularies["governance-event-types"].get("values"):
+        errors.append("governance-event: event type/vocabulary mismatch")
+    for kind in ("appeal", "remedy"):
+        values = vocabularies[f"{kind}-states"].get("values", [])
+        if schemas[kind]["properties"]["status"].get("enum") != values:
+            errors.append(f"{kind}: status/vocabulary mismatch")
+        branches = [b["then"]["properties"] for b in schemas["governance-event"]["allOf"]
+                    if b.get("if", {}).get("properties", {}).get("artifactKind", {}).get("const") == kind]
+        if (len(branches) != 1 or branches[0].get("priorState", {}).get("enum") != [None, *values]
+                or branches[0].get("newState", {}).get("enum") != values):
+            errors.append(f"governance-event: {kind} state/vocabulary mismatch")
     return errors
 
 
@@ -219,6 +244,8 @@ def main():
                                  json.loads(OUTCOMES.read_text())))
     errors.extend(check_lifecycle(schemas, json.loads(LIFECYCLE.read_text()),
                                   json.loads((ROOT / "vocabularies/lifecycle-states.json").read_text())))
+    errors.extend(check_event_domains(schemas, {name: json.loads((VOCABULARIES / f"{name}.json").read_text())
+                                               for name in ("governance-event-types", "appeal-states", "remedy-states")}))
     overlaps = json.loads((ROOT / "candidate" / "v0.10.0" / "requirement-aliases.json").read_text())
     errors.extend(check_overlaps(overlaps, SOURCE.read_text()))
     schema = json.loads((ROOT / "candidate" / "v0.10.0" / "schemas" / "profile-manifest.schema.json").read_text())
