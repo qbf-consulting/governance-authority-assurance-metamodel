@@ -1,0 +1,17 @@
+{
+  "id": "gaam:decision-outcomes:0.10.0",
+  "version": "0.10.0",
+  "values": [
+    "permit",
+    "deny",
+    "permit-with-conditions",
+    "restrict",
+    "suspend",
+    "require-additional-evidence",
+    "require-additional-approval",
+    "route-for-review",
+    "terminate"
+  ],
+  "extensionPolicy": "closed-until-governed-registration",
+  "status": "incomplete-candidate"
+}

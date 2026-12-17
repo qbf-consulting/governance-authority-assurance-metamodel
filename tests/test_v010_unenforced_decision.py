@@ -61,6 +61,22 @@ def test_valid_observation_at_boundary_and_nonadmitting_outcome():
     assert module.check(good)["reason"] == "NON_ADMITTING_OUTCOME"
 
 
+def test_versioned_outcome_tokens_keep_admission_boundary():
+    vocabulary = json.loads((BASE / "vocabularies/decision-outcomes.json").read_text())
+    admitting = {"permit", "permit-with-conditions", "restrict"}
+    for outcome in vocabulary["values"]:
+        case = sample()
+        case["receipt"]["outcome"] = outcome
+        if outcome == "permit-with-conditions":
+            case["receipt"]["conditions"] = ["approval-required"]
+        result = module.check(case)
+        assert result["unenforcedDecisionConsistent"] is (outcome in admitting)
+        assert result["assessmentState"] == "unverified-current-status-and-receipt-only"
+    case = sample()
+    case["receipt"]["outcome"] = "allow"
+    assert module.check(case)["reason"] == "INVALID_DECISION-RECEIPT"
+
+
 def test_unverified_status_source_is_a_deliberate_false_success():
     forged = sample()
     forged["currentAuthority"]["issuer"] = "untrusted-forger"

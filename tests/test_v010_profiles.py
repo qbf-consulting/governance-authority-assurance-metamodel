@@ -90,3 +90,21 @@ def test_versioned_schema_family_ids_and_extension_boundary_cannot_drift():
     changed = copy.deepcopy(candidate)
     changed["authority"]["properties"]["extensions"]["propertyNames"]["pattern"] = "^https?://[^ ]+$"
     assert any("extension key contract mismatch" in e for e in module.check_schema_set(changed, frozen))
+
+
+def test_decision_outcomes_match_candidate_text_schema_and_vocabulary():
+    source = inputs()[0]
+    receipt = json.loads((module.SCHEMA_BASE / "decision-receipt.schema.json").read_text())
+    vocabulary = json.loads(module.OUTCOMES.read_text())
+    assert module.check_outcomes(source, receipt, vocabulary) == []
+    changed = copy.deepcopy(vocabulary)
+    changed["values"].remove("terminate")
+    assert "candidate decision outcome text/vocabulary mismatch" in module.check_outcomes(source, receipt, changed)
+    changed = copy.deepcopy(receipt)
+    changed["properties"]["outcome"]["enum"].remove("route-for-review")
+    assert "candidate receipt outcome/vocabulary mismatch" in module.check_outcomes(source, changed, vocabulary)
+    changed = source.replace("and terminate.", "and allow.")
+    assert "candidate decision outcome text/vocabulary mismatch" in module.check_outcomes(changed, receipt, vocabulary)
+    changed = copy.deepcopy(vocabulary)
+    changed["version"] = "0.9.0"
+    assert any("identity" in e for e in module.check_outcomes(source, receipt, changed))
