@@ -108,3 +108,22 @@ def test_decision_outcomes_match_candidate_text_schema_and_vocabulary():
     changed = copy.deepcopy(vocabulary)
     changed["version"] = "0.9.0"
     assert any("identity" in e for e in module.check_outcomes(source, receipt, changed))
+
+
+def test_generic_lifecycle_parity_rejects_schema_and_vocabulary_drift():
+    schemas = {p.name.removesuffix(".schema.json"): json.loads(p.read_text())
+               for p in module.SCHEMA_BASE.glob("*.schema.json")}
+    candidate = json.loads(module.LIFECYCLE.read_text())
+    frozen = json.loads((ROOT / "vocabularies/lifecycle-states.json").read_text())
+    assert module.check_lifecycle(schemas, candidate, frozen) == []
+    altered = copy.deepcopy(schemas)
+    altered["delegation"]["properties"]["status"]["enum"].remove("revoked")
+    assert any("delegation" in e for e in module.check_lifecycle(altered, candidate, frozen))
+    altered = copy.deepcopy(schemas)
+    branch = next(b for b in altered["governance-event"]["allOf"]
+                  if b.get("if", {}).get("properties", {}).get("artifactKind", {}).get("const") == "generic")
+    branch["then"]["properties"]["newState"]["enum"].append("self-authorized")
+    assert any("governance-event" in e for e in module.check_lifecycle(altered, candidate, frozen))
+    changed = copy.deepcopy(candidate)
+    changed["values"].append("active")
+    assert any("uniqueness" in e for e in module.check_lifecycle(schemas, changed, frozen))
