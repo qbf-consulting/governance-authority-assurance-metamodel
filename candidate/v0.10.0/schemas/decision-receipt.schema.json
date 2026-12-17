@@ -34,6 +34,10 @@
       "type": "string",
       "minLength": 1
     },
+    "decisionMaker": {
+      "type": "string",
+      "minLength": 1
+    },
     "authority": {
       "type": "array",
       "items": {
@@ -41,6 +45,12 @@
         "minLength": 1
       },
       "minItems": 1
+    },
+    "delegation": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "uniqueItems": true
     },
     "policy": {
       "type": "array",
@@ -56,6 +66,12 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "verification": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "uniqueItems": true
     },
     "assurance": {
       "type": "array",
@@ -106,6 +122,12 @@
     "reviewRoute": {
       "type": "string",
       "minLength": 1
+    },
+    "obligations": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "uniqueItems": true
     },
     "redactions": {
       "type": "array",
@@ -235,6 +257,12 @@
         "minLength": 1
       },
       "minItems": 1
+    },
+    "ruleVersions": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "uniqueItems": true
     },
     "extensions": {
       "type": "object",

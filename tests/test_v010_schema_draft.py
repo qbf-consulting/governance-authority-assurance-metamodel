@@ -106,6 +106,18 @@ def test_schema_does_not_claim_to_verify_replay_or_digest():
     assert list(v.iter_errors(x)) == []
 
 
+def test_run013_optional_context_is_distinct_from_required_receipt_contents():
+    current = validator("decision-receipt")
+    old = json.loads((ROOT.parents[2] / "schemas/decision-receipt.schema.json").read_text())
+    basic = receipt()
+    assert current.is_valid(basic)
+    enriched = copy.deepcopy(basic)
+    enriched.update(decisionMaker="dp1", delegation=["d1"], verification=["check1"],
+                    ruleVersions=["rule1@2"], obligations=["notify1"])
+    assert current.is_valid(enriched)
+    assert not Draft202012Validator(old, format_checker=FormatChecker()).is_valid(enriched)
+
+
 def test_extensions_are_namespaced_data_without_core_override():
     for name, artifact in (("delegation", delegation()), ("decision-receipt", receipt())):
         v = validator(name)
