@@ -27,6 +27,30 @@ def test_real_cli_result_is_never_authorization():
         "assessmentState": "unverified-current-status-and-receipt-only"}
 
 
+def test_receipt_can_carry_run013_context_without_making_it_authoritative():
+    base = sample()
+    context = {"decisionMaker": "decision-point-1", "delegation": ["d1"],
+               "verification": ["verification-1"], "ruleVersions": ["rule-1@2"],
+               "obligations": ["notify-reviewer"]}
+    base["receipt"].update(context)
+    run = subprocess.run([sys.executable, str(BASE / "check_unenforced_decision.py")],
+                         input=json.dumps(base), text=True, capture_output=True, check=True)
+    result = json.loads(run.stdout)
+    assert result["unenforcedDecisionConsistent"] is True
+    assert result["assessmentState"] == "unverified-current-status-and-receipt-only"
+    for field, bad_value in (("decisionMaker", ""), ("delegation", []),
+                             ("verification", [""]), ("ruleVersions", ["v1", "v1"]),
+                             ("obligations", [7])):
+        bad = copy.deepcopy(base)
+        bad["receipt"][field] = bad_value
+        run = subprocess.run([sys.executable, str(BASE / "check_unenforced_decision.py")],
+                             input=json.dumps(bad), text=True, capture_output=True, check=True)
+        assert json.loads(run.stdout)["reason"] == "INVALID_DECISION-RECEIPT"
+    forged = copy.deepcopy(base)
+    forged["receipt"]["verification"] = ["unverified-claim"]
+    assert module.check(forged)["assessmentState"] == "unverified-current-status-and-receipt-only"
+
+
 def test_revoked_or_suspended_authority_does_not_use_old_receipt():
     for status in ("revoked", "suspended", "expired"):
         bad = sample()
