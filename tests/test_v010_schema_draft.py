@@ -98,6 +98,21 @@ def test_invalid_times_and_claimed_empty_evidence_fail():
         assert list(v.iter_errors(x))
 
 
+def test_nonadmitting_empty_references_require_distinct_disclosure_codes():
+    v = validator("decision-receipt")
+    denied = receipt()
+    denied["outcome"] = "deny"
+    denied["evidence"] = []
+    denied["assurance"] = []
+    assert list(v.iter_errors(denied))
+    denied["reasonCodes"] += ["NO-EVIDENCE-REFERENCED"]
+    assert list(v.iter_errors(denied))  # Assurance omission remains unexplained.
+    denied["reasonCodes"] += ["NO-ASSURANCE-REFERENCED"]
+    assert list(v.iter_errors(denied)) == []
+    denied["outcome"] = "permit"
+    assert list(v.iter_errors(denied))  # Disclosure codes cannot waive admission references.
+
+
 def test_schema_does_not_claim_to_verify_replay_or_digest():
     v = validator("decision-receipt")
     x = receipt()

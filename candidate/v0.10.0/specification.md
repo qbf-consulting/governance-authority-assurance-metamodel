@@ -1351,7 +1351,7 @@ These levels describe the evidence behind a scoped conformance claim. They are n
 
 **GAAM-OUT-002:** The base outcome vocabulary **MUST** support permit, deny, permit-with-conditions, restrict, suspend, require-additional-evidence, require-additional-approval, route-for-review and terminate.
 
-**GAAM-OUT-003:** A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party.
+**GAAM-OUT-003:** A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party. For a non-admitting outcome, an empty evidence or assurance reference list records that none was referenced, not that none was needed. The receipt **MUST** carry `NO-EVIDENCE-REFERENCED` or `NO-ASSURANCE-REFERENCED`, respectively, in `reasonCodes` when such a list is empty. These codes are disclosures for review; they do not establish that the absence was justified. Admitting outcomes retain the requirement for nonempty evidence and assurance references.
 
 **GAAM-DEC-004:** A receipt **MUST** minimise disclosed information while preserving sufficient provenance for review and reconstruction.
 
