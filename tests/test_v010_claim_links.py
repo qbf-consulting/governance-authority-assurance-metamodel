@@ -96,3 +96,20 @@ def test_complete_mapping_still_does_not_prove_requirement_evidence():
     data["claim"]["evidence"] = ["unverified-pointer"]
     # The comparator checks declared coverage and links, not the truth of evidence.
     assert evaluate(data)["structurallyConsistent"] is True
+
+
+def test_declared_dependency_level_bounds_claim_level_at_cli():
+    data = bundle()
+    data["claim"]["level"] = "L2"
+    assert validator("conformance-claim").is_valid(data["claim"])
+    assert "DEPENDENCY_LEVEL_FLOOR: gaam:profile:foundation:0.10.0" in evaluate(data)["errors"]
+    data["dependencies"]["framework-claim1"]["level"] = "L2"
+    assert evaluate(data) == {"structurallyConsistent": True, "errors": []}
+    data["dependencies"]["framework-claim1"]["level"] = "L3"
+    assert evaluate(data) == {"structurallyConsistent": True, "errors": []}
+    data["dependencies"]["framework-claim1"]["level"] = "L0"
+    assert "DEPENDENCY_LEVEL_FLOOR: gaam:profile:foundation:0.10.0" in evaluate(data)["errors"]
+    data["claim"]["level"] = "L1"
+    data["dependencies"]["framework-claim1"]["level"] = "L1"
+    data["dependencies"]["framework-claim1"]["evidence"] = ["unverified-pointer"]
+    assert evaluate(data)["structurallyConsistent"] is True  # Level labels and pointers are not assessed evidence.
