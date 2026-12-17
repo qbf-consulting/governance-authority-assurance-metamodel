@@ -1060,7 +1060,7 @@ A **machine-actionable governance package** is a versioned and integrity-protect
 
 **GAAM-MAG-001:** A machine-actionable package **MUST** be traceable to the authoritative human-readable framework.
 
-**GAAM-MAG-002:** The package **MUST** identify its version, effective period, status and integrity mechanism.
+**GAAM-MAG-002:** The package **MUST** identify its own version, the exact governing framework version, the applicable GAAM edition, effective period, status and integrity mechanism. The package version, framework version and GAAM edition are distinct identifiers; equality of their strings does not establish a shared authority or publication state.
 
 **GAAM-MAG-003:** A material package change **MUST** follow the framework’s revision and transition requirements.
 

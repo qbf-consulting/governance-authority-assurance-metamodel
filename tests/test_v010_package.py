@@ -43,6 +43,30 @@ def test_missing_or_mismatched_declaration_and_unsafe_floor_fail():
         assert module.check(bad, BASE / "examples")
 
 
+def test_package_framework_and_gaam_versions_are_separate_at_cli(tmp_path):
+    base = example()
+    (tmp_path / "declared-parameters.json").write_bytes(
+        (BASE / "examples/declared-parameters.json").read_bytes())
+    assert len({base["gaamVersion"], base["packageVersion"], base["frameworkVersion"]}) == 3
+    assert module.check(base, tmp_path) == []
+    for field in ("gaamVersion", "packageVersion", "frameworkVersion"):
+        for value in (None, ""):
+            bad = copy.deepcopy(base)
+            if value is None:
+                bad.pop(field)
+            else:
+                bad[field] = value
+            path = tmp_path / "package.json"
+            path.write_text(json.dumps(bad))
+            run = subprocess.run([sys.executable, str(BASE / "validate_package.py"), str(path)],
+                                 capture_output=True, text=True)
+            assert run.returncode == 1, (field, value)
+            assert json.loads(run.stdout)["structurallyConsistent"] is False
+    forged = copy.deepcopy(base)
+    forged["frameworkVersion"] = "unverified-claim"
+    assert module.check(forged, tmp_path) == []  # No authoritative framework was resolved.
+
+
 def test_artifact_escape_missing_file_and_symlink_are_rejected(tmp_path):
     base = example()
     (tmp_path / "declared-parameters.json").write_bytes((BASE / "examples/declared-parameters.json").read_bytes())
