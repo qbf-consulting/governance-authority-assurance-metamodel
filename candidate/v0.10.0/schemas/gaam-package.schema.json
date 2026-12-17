@@ -7,6 +7,8 @@
     "id",
     "type",
     "gaamVersion",
+    "packageVersion",
+    "frameworkVersion",
     "status",
     "profiles",
     "artifacts",
@@ -28,6 +30,14 @@
     },
     "gaamVersion": {
       "const": "0.10.0"
+    },
+    "packageVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frameworkVersion": {
+      "type": "string",
+      "minLength": 1
     },
     "status": {
       "enum": [

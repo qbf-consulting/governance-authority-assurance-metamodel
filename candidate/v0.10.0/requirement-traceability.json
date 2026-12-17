@@ -3392,7 +3392,7 @@
     {
       "id": "GAAM-MAG-002",
       "section": "13. Machine-actionable governance package",
-      "wording": "The package **MUST** identify its version, effective period, status and integrity mechanism.",
+      "wording": "The package **MUST** identify its own version, the exact governing framework version, the applicable GAAM edition, effective period, status and integrity mechanism. The package version, framework version and GAAM edition are distinct identifiers; equality of their strings does not establish a shared authority or publication state.",
       "profiles": [
         "machine-actionable-governance"
       ],
