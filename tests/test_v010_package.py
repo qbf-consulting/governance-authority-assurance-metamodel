@@ -60,6 +60,30 @@ def test_artifact_escape_missing_file_and_symlink_are_rejected(tmp_path):
     assert module.check(bad, tmp_path)
 
 
+def test_cli_rejects_duplicate_artifact_identity_and_path(tmp_path):
+    base = example()
+    (tmp_path / "declared-parameters.json").write_bytes(
+        (BASE / "examples/declared-parameters.json").read_bytes())
+    for duplicate_key in ("id", "path"):
+        bad = copy.deepcopy(base)
+        duplicate = copy.deepcopy(bad["artifacts"][0])
+        if duplicate_key == "id":
+            duplicate["path"] = "other.json"
+        else:
+            duplicate["id"] = "urn:example:artifact:other"
+        (tmp_path / "other.json").write_bytes((tmp_path / "declared-parameters.json").read_bytes())
+        bad["artifacts"].append(duplicate)
+        path = tmp_path / "package.json"
+        path.write_text(json.dumps(bad))
+        run = subprocess.run([sys.executable, str(BASE / "validate_package.py"), str(path)],
+                             capture_output=True, text=True)
+        assert run.returncode == 1
+        assert json.loads(run.stdout)["errors"] == [f"duplicate artifact {duplicate_key}"]
+    valid = copy.deepcopy(base)
+    valid["artifacts"].append({**valid["artifacts"][0], "id": "urn:example:artifact:other", "path": "other.json"})
+    assert module.check(valid, tmp_path) == []
+
+
 def test_structural_success_does_not_prove_integrity_or_threshold_legitimacy():
     bad = example()
     bad["integrity"]["manifest"] = "unverified-value"

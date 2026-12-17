@@ -42,6 +42,13 @@ def check(package, package_dir=None):
         errors.extend(assess(declarations))
         if declarations.get("frameworkId") != package.get("frameworkId"):
             errors.append("parameter declaration framework mismatch")
+    artifacts = package.get("artifacts")
+    if isinstance(artifacts, list):
+        for key in ("id", "path"):
+            values = [item.get(key) for item in artifacts
+                      if isinstance(item, dict) and isinstance(item.get(key), str)]
+            if len(values) != len(set(values)):
+                errors.append(f"duplicate artifact {key}")
     if package_dir is not None and isinstance(package.get("artifacts"), list):
         root = package_dir.resolve()
         for artifact in package["artifacts"]:
