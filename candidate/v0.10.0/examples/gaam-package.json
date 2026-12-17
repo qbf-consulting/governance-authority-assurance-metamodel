@@ -2,6 +2,8 @@
   "id": "urn:example:package:parameters",
   "type": "gaam-governance-package",
   "gaamVersion": "0.10.0",
+  "packageVersion": "0.1.0",
+  "frameworkVersion": "1.0.0",
   "frameworkId": "urn:example:framework:parameter-demo",
   "status": "draft",
   "effectiveFrom": "2026-12-01T00:00:00Z",
