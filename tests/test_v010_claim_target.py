@@ -8,7 +8,7 @@ def claim():
     return {
         "id": "claim1", "type": "gaam-conformance-claim", "gaamVersion": "0.10.0",
         "profiles": ["gaam:profile:foundation:0.10.0"], "target": "framework",
-        "level": "L1", "evidence": ["ev1"], "issuedBy": "issuer1",
+        "level": "L1", "evidence": ["ev1"], "claimant": "claimant1", "issuedBy": "issuer1",
         "issuedAt": "2026-12-11T00:00:00Z", "applicableRequirements": ["GAAM-GF-001"],
         "assessmentMethod": "document review", "evaluator": "reviewer1",
         "exclusions": [], "evidenceLocation": "bundle1", "withdrawalMechanism": "status1",
@@ -42,7 +42,7 @@ def test_candidate_claim_rejects_historical_profile_and_unsupported_independence
 
 def test_missing_assessment_or_invalid_date_is_not_valid():
     v = validator("conformance-claim")
-    for key in ("applicableRequirements", "assessmentMethod", "evaluator",
+    for key in ("claimant", "applicableRequirements", "assessmentMethod", "evaluator",
                 "exclusions", "evidenceLocation", "withdrawalMechanism"):
         x = claim()
         del x[key]
