@@ -2,6 +2,7 @@
 """Compare a candidate delegation to a supplied agent identity, without authenticating either."""
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -21,6 +22,12 @@ def check(payload):
         if list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(payload[key])):
             return result(False, f"INVALID_{key.upper()}")
     delegation, agent = payload["delegation"], payload["agentIdentity"]
+    for record in (delegation, agent):
+        if "effectiveFrom" in record and "effectiveUntil" in record:
+            start = datetime.fromisoformat(record["effectiveFrom"].replace("Z", "+00:00"))
+            end = datetime.fromisoformat(record["effectiveUntil"].replace("Z", "+00:00"))
+            if start >= end:
+                return result(False, "INVALID_EFFECTIVE_INTERVAL")
     if delegation["delegateKind"] != "agent" or delegation["delegate"] != agent["id"]:
         return result(False, "DELEGATE_IDENTITY_MISMATCH")
     if delegation["status"] != "active" or agent["status"] != "active":

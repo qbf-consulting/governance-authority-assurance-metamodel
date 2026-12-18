@@ -65,6 +65,24 @@ def test_mismatch_material_change_and_substitution_fail():
         assert module.check(bad)["reason"] == reason
 
 
+def test_cli_rejects_empty_or_reversed_asserted_intervals():
+    for record, end in (("delegation", "2026-12-10T12:05:00Z"),
+                        ("delegation", "2026-12-10T17:34:59+05:30"),
+                        ("agentIdentity", "2026-12-10T12:04:59Z")):
+        bad = sample()
+        if record == "agentIdentity":
+            bad[record]["effectiveFrom"] = "2026-12-10T12:05:00Z"
+        bad[record]["effectiveUntil"] = end
+        schema = json.loads((BASE / f"schemas/{'delegation' if record == 'delegation' else 'agent-governance-identity'}.schema.json").read_text())
+        assert Draft202012Validator(schema, format_checker=FormatChecker()).is_valid(bad[record])
+        run = subprocess.run([sys.executable, str(BASE / "check_agent_binding.py")],
+                             input=json.dumps(bad), text=True, capture_output=True, check=True)
+        assert json.loads(run.stdout)["reason"] == "INVALID_EFFECTIVE_INTERVAL"
+    valid = sample()
+    valid["delegation"]["effectiveUntil"] = "2026-12-10T17:35:01+05:30"
+    assert module.check(valid)["agentBindingConsistent"] is True
+
+
 def test_forged_matching_state_is_a_deliberate_false_success():
     forged = sample()
     forged["agentIdentity"]["modelVersion"] = "untrusted-change"
