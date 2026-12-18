@@ -43,6 +43,24 @@ def test_missing_or_mismatched_declaration_and_unsafe_floor_fail():
         assert module.check(bad, BASE / "examples")
 
 
+def test_cli_rejects_embedded_policy_override_of_digest_checked_artifact(tmp_path):
+    base = example()
+    (tmp_path / "declared-parameters.json").write_bytes(
+        (BASE / "examples/declared-parameters.json").read_bytes())
+    assert module.check(base, tmp_path) == []
+    bad = copy.deepcopy(base)
+    bad["parameterDeclarations"]["effectClasses"][0]["parameters"]["maxStatusAge"] = 31
+    path = tmp_path / "package.json"
+    path.write_text(json.dumps(bad))
+    run = subprocess.run([sys.executable, str(BASE / "validate_package.py"), str(path)],
+                         capture_output=True, text=True)
+    assert run.returncode == 1
+    result = json.loads(run.stdout)
+    assert result["structurallyConsistent"] is False
+    assert any("no matching digest-verified JSON artifact" in e for e in result["errors"])
+    assert module.check(bad) == []  # The schema and embedded declaration alone accept it.
+
+
 def test_package_framework_and_gaam_versions_are_separate_at_cli(tmp_path):
     base = example()
     (tmp_path / "declared-parameters.json").write_bytes(
