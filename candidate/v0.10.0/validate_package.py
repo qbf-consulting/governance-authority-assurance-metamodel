@@ -51,6 +51,7 @@ def check(package, package_dir=None):
                 errors.append(f"duplicate artifact {key}")
     if package_dir is not None and isinstance(package.get("artifacts"), list):
         root = package_dir.resolve()
+        matching_declaration = False
         for artifact in package["artifacts"]:
             if not isinstance(artifact, dict) or not isinstance(artifact.get("path"), str):
                 continue
@@ -58,8 +59,16 @@ def check(package, package_dir=None):
             if not path.resolve().is_relative_to(root) or not path.is_file():
                 errors.append(f"missing or escaping artifact: {artifact['path']}")
             elif isinstance(artifact.get("sha256"), str):
-                if hashlib.sha256(path.read_bytes()).hexdigest() != artifact["sha256"]:
+                content = path.read_bytes()
+                if hashlib.sha256(content).hexdigest() != artifact["sha256"]:
                     errors.append(f"artifact digest mismatch: {artifact['path']}")
+                elif artifact.get("mediaType") == "application/json":
+                    try:
+                        matching_declaration |= json.loads(content) == declarations
+                    except (UnicodeDecodeError, ValueError):
+                        pass
+        if not matching_declaration:
+            errors.append("embedded parameter declaration has no matching digest-verified JSON artifact")
     return errors
 
 
