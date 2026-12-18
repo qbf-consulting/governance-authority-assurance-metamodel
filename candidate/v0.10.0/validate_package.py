@@ -14,6 +14,27 @@ from validate_parameters import assess
 BASE = Path(__file__).resolve().parent
 
 
+def parse_json(content):
+    def reject_constant(value):
+        raise ValueError(f"non-finite JSON number: {value}")
+
+    def unique_keys(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate JSON key: {key}")
+            result[key] = value
+        return result
+
+    return json.loads(content, object_pairs_hook=unique_keys,
+                      parse_constant=reject_constant)
+
+
+def canonical_json(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False)
+
+
 def check(package, package_dir=None):
     schema = json.loads((BASE / "schemas/gaam-package.schema.json").read_text())
     parameter_schema = json.loads((BASE / "schemas/declared-parameters.schema.json").read_text())
@@ -64,7 +85,7 @@ def check(package, package_dir=None):
                     errors.append(f"artifact digest mismatch: {artifact['path']}")
                 elif artifact.get("mediaType") == "application/json":
                     try:
-                        matching_declaration |= json.loads(content) == declarations
+                        matching_declaration |= canonical_json(parse_json(content)) == canonical_json(declarations)
                     except (UnicodeDecodeError, ValueError):
                         pass
         if not matching_declaration:
@@ -77,7 +98,7 @@ def main():
     parser.add_argument("package", type=Path)
     args = parser.parse_args()
     try:
-        package = json.loads(args.package.read_text())
+        package = parse_json(args.package.read_text())
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     errors = check(package, args.package.parent)
