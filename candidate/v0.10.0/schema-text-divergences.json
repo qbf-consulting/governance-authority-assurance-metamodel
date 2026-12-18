@@ -23,6 +23,16 @@
       "disposition": "Draft correction only; remaining receipt semantics and executable evidence are pending."
     },
     {
+      "id": "R13-claim-claimant",
+      "historicalEdition": "0.9.0",
+      "historicalSchema": "schemas/conformance-claim.schema.json",
+      "candidateSchema": "candidate/v0.10.0/schemas/conformance-claim.schema.json",
+      "field": "claimant",
+      "requirement": "GAAM-CONF-007",
+      "observation": "The historical and earlier candidate closed schemas had only issuedBy; the candidate schema now requires a separate claimant identifier on direct and dependency claims.",
+      "disposition": "Candidate-only correction; historical claims retain their original schema. A populated identifier does not establish claimant or issuer authority."
+    },
+    {
       "id": "R11-package-effective-start",
       "historicalEdition": "0.9.0",
       "historicalSchema": "schemas/gaam-package.schema.json",

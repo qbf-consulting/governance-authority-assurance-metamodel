@@ -42,6 +42,18 @@ def test_distinct_agent_and_framework_claims_can_link_structurally():
     assert evaluate(bundle()) == {"structurallyConsistent": True, "errors": []}
 
 
+def test_claimant_is_required_separately_from_issuer_in_claim_bundle():
+    data = bundle()
+    data["claim"]["claimant"] = "agent-operator"
+    data["claim"]["issuedBy"] = "assessment-service"
+    assert evaluate(data)["structurallyConsistent"] is True
+    del data["claim"]["claimant"]
+    assert evaluate(data)["structurallyConsistent"] is False
+    data = bundle()
+    del data["dependencies"]["framework-claim1"]["claimant"]
+    assert evaluate(data)["structurallyConsistent"] is False
+
+
 def test_wrong_profile_target_and_unrelated_framework_rejected():
     data = bundle()
     data["claim"]["target"] = "framework"
