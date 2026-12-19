@@ -71,6 +71,16 @@
       "requirement": "GAAM-MAG-002",
       "observation": "The historical and earlier candidate package schemas omitted the effective end required by the candidate bounded-period encoding; the candidate schema now requires it and its intake rejects empty or reversed intervals.",
       "disposition": "Candidate-only correction; historical v0.9 packages retain their original schema and require reassessment for a new-edition claim. The candidate intake does not establish current applicability or authentic publication."
+    },
+    {
+      "id": "R13-authority-effective-end",
+      "historicalEdition": "0.9.0",
+      "historicalSchema": "schemas/authority.schema.json",
+      "candidateSchema": "candidate/v0.10.0/schemas/authority.schema.json",
+      "field": "effectiveUntil",
+      "requirement": "GAAM-ART-001, GAAM-TIME-001",
+      "observation": "The historical and earlier candidate authority schemas allowed an omitted end without an explicit governing permission for open-ended authority; the candidate now requires a bounded end.",
+      "disposition": "Candidate-only structural correction; historical authority records retain their original validation contract. Interval order and current authority remain separate evaluation duties."
     }
   ],
   "remaining": "All thirteen historical canonical artifact families have distinct candidate schema files, and draft parameter, evidence-manifest and implementation-report schemas exist. A separate author-side audit traces GAAM-CONF-007 fields for the conformance-claim family; this register and that bounded audit do not establish parity for the complete set. Other family audits, semantic validation, consumer integration and authenticated evidence remain open."

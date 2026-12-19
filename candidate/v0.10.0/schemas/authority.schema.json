@@ -13,6 +13,7 @@
     "scope",
     "status",
     "effectiveFrom",
+    "effectiveUntil",
     "revocationAuthority",
     "accountableParties",
     "gaamVersion",

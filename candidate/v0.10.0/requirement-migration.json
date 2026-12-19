@@ -1,0 +1,2709 @@
+{
+  "sourceEdition": "0.9.0",
+  "candidateEdition": "0.10.0",
+  "status": "candidate-identifier-and-profile-crosswalk",
+  "rule": "A retained ID is not an unchanged profile obligation or transferable claim. Reassess wording, context, evidence and dependencies; candidate IDs are not claimable until promotion.",
+  "counts": {
+    "retained": 190,
+    "added": 91,
+    "removed": 0
+  },
+  "requirements": [
+    {
+      "id": "GAAM-ACC-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-ACC-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-ACC-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-006",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-007",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-008",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-009",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-010",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-011",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-012",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-013",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-014",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-015",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-016",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-017",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-018",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-019",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-020",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-021",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-022",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems"
+      ],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-023",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-024",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-025",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "agentic-systems"
+      ]
+    },
+    {
+      "id": "GAAM-AGT-027",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "agentic-systems",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-APR-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-APR-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-APR-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-ART-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-ART-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-ART-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-ART-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-ART-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-ART-006",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-ASR-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASR-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASR-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-006",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-007",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-008",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-009",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-010",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-011",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-012",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-ASSUR-013",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-AUTH-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-AUTH-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-AUTH-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-AUTH-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-AUTH-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-AUTH-006",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-AUTH-007",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-AUTH-008",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "delegated-authority",
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "delegated-authority",
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-AUTH-009",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-001",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-002",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-003",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-004",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-005",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-006",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-007",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-008",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-009",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-010",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-011",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-012",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-013",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-014",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-015",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-016",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-017",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-018",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-019",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CDOC-020",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CONF-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-CONF-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-CONF-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-CONF-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-CONF-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-CONF-006",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-CONF-007",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CONF-008",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CONF-009",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CONF-010",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CORE-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CORE-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CORE-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CORE-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CORE-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation"
+      ],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CORE-006",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CORE-007",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CTX-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-CTX-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-DEC-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-DEC-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-DEC-003",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-DEC-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-DEC-005",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-006",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-007",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-008",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-009",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-010",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-011",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-012",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-013",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-014",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DEL-015",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "delegated-authority"
+      ]
+    },
+    {
+      "id": "GAAM-DIV-001",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-EFF-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-EFF-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-EFF-003",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-EVID-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-EVID-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-EVID-003",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-EVID-004",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-EVID-005",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-EVT-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-EVT-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-003",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-004",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-005",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-006",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-007",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-008",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-009",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-010",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-011",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-012",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-013",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-014",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-015",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-016",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-017",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-018",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-019",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-020",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-021",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-022",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-023",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-024",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-025",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-026",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-027",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-028",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-029",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GF-030",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-003",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-004",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-005",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-006",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-007",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-008",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-009",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-010",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-011",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-GRAPH-012",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-HARM-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-HARM-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-HARM-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-HARM-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-INV-001",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-INV-002",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-INV-003",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-INV-004",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-INV-005",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-INV-006",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-INV-007",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-INV-008",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-LIFE-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-LIFE-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-LIFE-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-LIFE-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-LIFE-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "continuous-assurance",
+        "delegated-authority",
+        "foundation",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-LIFE-006",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "delegated-authority",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-MAG-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-MAG-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-MAG-003",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-MAG-004",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-MAG-005",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-MAG-006",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-MKT-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems",
+        "trust-graph"
+      ],
+      "candidateProfiles": [
+        "high-impact-systems",
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-MKT-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems",
+        "trust-graph"
+      ],
+      "candidateProfiles": [
+        "high-impact-systems",
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-MKT-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems",
+        "trust-graph"
+      ],
+      "candidateProfiles": [
+        "high-impact-systems",
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-OBS-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-OBS-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "continuous-assurance"
+      ]
+    },
+    {
+      "id": "GAAM-OUT-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-OUT-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-OUT-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-PCOMP-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-PCOMP-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-POL-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-POL-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-POL-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-POL-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-POL-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "machine-actionable-governance"
+      ]
+    },
+    {
+      "id": "GAAM-PRIV-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-PRIV-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-PRIV-003",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-PRIV-004",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-PRIV-005",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-PROF-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-PROF-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-PROF-003",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-PROF-004",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RED-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RED-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RED-003",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RED-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-RED-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-RED-006",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-RED-007",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-RED-008",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "foundation",
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-RED-009",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RED-010",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-REG-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "trust-graph"
+      ],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REG-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "trust-graph"
+      ],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REG-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "trust-graph"
+      ],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REG-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "trust-graph"
+      ],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REG-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "trust-graph"
+      ],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REG-006",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "trust-graph"
+      ],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REL-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REL-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REL-003",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REL-004",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REL-005",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REL-006",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REL-007",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REL-008",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-REL-009",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "trust-graph"
+      ]
+    },
+    {
+      "id": "GAAM-RES-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RISK-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RISK-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RISK-003",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RISK-004",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RISK-005",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-004",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-005",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-006",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-007",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-008",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-009",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-010",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-011",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-012",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-013",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-RUN-014",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-SAFE-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "high-impact-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "high-impact-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-SAFE-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "high-impact-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "high-impact-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-SAFE-003",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "agentic-systems",
+        "high-impact-systems",
+        "runtime-governance"
+      ],
+      "candidateProfiles": [
+        "agentic-systems",
+        "high-impact-systems",
+        "runtime-governance"
+      ]
+    },
+    {
+      "id": "GAAM-SAFE-004",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-SEC-001",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-SEC-002",
+      "mapping": "retained",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-SEC-003",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-SYS-001",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-SYS-002",
+      "mapping": "retained",
+      "sourceProfiles": [
+        "high-impact-systems"
+      ],
+      "candidateProfiles": [
+        "high-impact-systems"
+      ]
+    },
+    {
+      "id": "GAAM-TIME-001",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-TIME-002",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-TIME-003",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "GAAM-TIME-004",
+      "mapping": "added",
+      "sourceProfiles": [],
+      "candidateProfiles": [
+        "foundation"
+      ]
+    }
+  ]
+}
