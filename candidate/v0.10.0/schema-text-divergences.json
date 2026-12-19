@@ -33,6 +33,26 @@
       "disposition": "Candidate-only correction; historical claims retain their original schema. A populated identifier does not establish claimant or issuer authority."
     },
     {
+      "id": "R13-assurance-assessment-time-and-end",
+      "historicalEdition": "0.9.0",
+      "historicalSchema": "schemas/assurance.schema.json",
+      "candidateSchema": "candidate/v0.10.0/schemas/assurance.schema.json",
+      "field": "assessedAt",
+      "requirement": "GAAM-ASSUR-002",
+      "observation": "The historical and earlier candidate assurance schemas omitted the assessment instant; the candidate schema now requires it.",
+      "disposition": "Candidate-only bounded machine-readable assertion; historical assertions retain their schema. Interval ordering, status authenticity and evaluator authority remain separate assessment duties."
+    },
+    {
+      "id": "R13-assurance-validity-end",
+      "historicalEdition": "0.9.0",
+      "historicalSchema": "schemas/assurance.schema.json",
+      "candidateSchema": "candidate/v0.10.0/schemas/assurance.schema.json",
+      "field": "validUntil",
+      "requirement": "GAAM-ASR-001",
+      "observation": "The historical and earlier candidate assurance schemas did not require an end to the validity period; the candidate schema now requires it.",
+      "disposition": "Candidate-only bounded machine-readable assertion; historical assertions retain their schema. Interval ordering, status authenticity and evaluator authority remain separate assessment duties."
+    },
+    {
       "id": "R11-package-effective-start",
       "historicalEdition": "0.9.0",
       "historicalSchema": "schemas/gaam-package.schema.json",

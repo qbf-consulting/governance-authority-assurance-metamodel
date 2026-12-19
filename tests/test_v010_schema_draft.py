@@ -42,6 +42,29 @@ def receipt():
     }
 
 
+def test_assurance_time_and_bounded_validity_are_explicit():
+    candidate = validator("assurance")
+    assertion = {
+        "id": "as1", "type": "assurance", "subject": "agent1", "property": "tool-scope",
+        "criteria": ["criterion1"], "evaluator": "reviewer1", "method": "review",
+        "evidence": ["ev1"], "scope": {}, "governanceContext": "framework1",
+        "status": "active", "assessedAt": NOW, "validFrom": NOW,
+        "validUntil": LATER, "limitations": [], "challengeRoute": "review1",
+        "gaamVersion": "0.10.0",
+    }
+    assert candidate.is_valid(assertion)
+    for field in ("assessedAt", "validUntil"):
+        bad = copy.deepcopy(assertion)
+        del bad[field]
+        assert not candidate.is_valid(bad)
+    bad = copy.deepcopy(assertion)
+    bad["assessedAt"] = "no-time"
+    assert not candidate.is_valid(bad)
+    historical = json.loads((ROOT.parents[2] / "schemas/assurance.schema.json").read_text())
+    old = {key: assertion[key] for key in historical["required"] if key in assertion}
+    assert Draft202012Validator(historical, format_checker=FormatChecker()).is_valid(old)
+
+
 def test_delegation_rejects_unbounded_or_unaccepted_active_authority():
     v = validator("delegation")
     valid = delegation()
