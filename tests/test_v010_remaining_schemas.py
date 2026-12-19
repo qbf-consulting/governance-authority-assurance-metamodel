@@ -20,7 +20,8 @@ def authority():
     return {"id":"a1","type":"authority","gaamVersion":"0.10.0","authoritySource":"issuer-1",
             "issuer":"issuer-1","subject":"agent-1","permittedEffects":["purchase"],"scope":{},
             "structuredScope":{"effects":["purchase"]},"status":"active",
-            "effectiveFrom":"2026-12-11T00:00:00Z","revocationAuthority":"issuer-1",
+            "effectiveFrom":"2026-12-11T00:00:00Z","effectiveUntil":"2026-12-12T00:00:00Z",
+            "revocationAuthority":"issuer-1",
             "accountableParties":["org-1"]}
 
 
@@ -60,6 +61,10 @@ def test_versioned_schema_rejects_missing_type_and_legacy(name, sample, missing)
 
 def test_authority_scope_unknown_dimension_and_malformed_time_fail():
     good = authority()
+    assert validator("authority").is_valid(good)
+    bad = copy.deepcopy(good)
+    del bad["effectiveUntil"]
+    assert not validator("authority").is_valid(bad)
     bad = copy.deepcopy(good)
     bad["structuredScope"]["unknown"] = "allow-all"
     assert not validator("authority").is_valid(bad)

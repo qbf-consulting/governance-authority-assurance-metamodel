@@ -1,0 +1,31 @@
+---
+title: "Candidate profile applicability and precedence"
+nav_exclude: true
+artifact_type: "Candidate contract guide"
+normative_status: "Derived from candidate specification and manifests"
+---
+# Candidate profile applicability and precedence
+
+The versioned manifests define profile composition. A profile claim concerns its actual target and subject; a dependency claim has a separate subject and requirement set. An artifact assessed within a target is not itself a profile-claimable target. The [target vocabulary](vocabularies/conformance-targets.json) and the candidate claim intake constrain these relationships. This table restates the current manifest values; the manifests remain authoritative for exact membership and permitted exclusions.
+
+| Profile | Directly claimable targets | Required dependency | Mapped IDs |
+|---|---|---|---:|
+| Foundation | `framework` | None | 159 |
+| Trust Graph | `registry`, `trust-graph-service` | Foundation claim for governing framework | 30 |
+| Machine-Actionable Governance | `governance-package`, `policy-engine` | Foundation claim for governing framework | 33 |
+| Continuous Assurance | `assurance-service`, `governed-system` | Foundation claim for governing framework | 21 |
+| Runtime Governance | `runtime-enforcement-point`, `policy-engine` | Foundation claim for governing framework | 30 |
+| Delegated Authority | `authority-service`, `delegation-service` | Foundation claim for governing framework | 35 |
+| Agentic Systems | `agent`, `agent-platform` | Foundation claim for governing framework | 55 |
+| High-Impact Systems | `high-impact-system` | Foundation claim for governing framework | 26 |
+
+A direct claim lists the union of all directly claimed manifests' requirement IDs, minus only expressly permitted exclusions. All eight candidate manifests currently permit no exclusions. Conditional requirements remain listed and are judged against the target and context; they do not silently disappear. A Foundation dependency is evaluated as a separate framework claim and does not confer its target, level or evidence on an agent, engine or other subject. A profile combination requires a target allowed by every directly claimed profile. The candidate claim CLI checks these structural relationships on supplied records; it cannot prove that the framework actually governs the subject or that the referenced claim is authentic and current.
+
+## Parameter and interpretation order
+
+1. The candidate specification defines substantive obligations and the profile manifests define their mapped IDs, targets and dependencies. The applicable schema and vocabulary define machine-readable shape and tokens. Tests are evidence, not an authority that changes those contracts.
+2. GAAM-GF-030 requires the governing framework's effect-class declaration and assessment rule. The embedded declaration and digest-checked package artifact agree field for field and identify the exact framework revision; a requirement-specific entry supplements an obligation but cannot override a named effect-class parameter or relax the high-impact full-receipt and fail-closed floors. The Foundation-only path uses the Primary Document instead of claiming a machine-actionable declaration.
+3. GAAM-GF-027 governs extension ownership, semantics, applicability and activation. A syntactically valid HTTP(S) key is not proof of owner control or activation. Unknown, inactive or conflicting extension data cannot change core authority, scope, status, outcome, obligations, parameters or profile claims. A changed core meaning needs a governed versioned amendment.
+4. A schema/text divergence takes the more restrictive reading under GAAM-DIV-001 and is recorded with source versions and impact. A schema-invalid artifact never passes structural validation because of a text interpretation. A matching package digest establishes local copy identity only; it does not make a parameter legitimate or a decision authorized.
+
+The [requirement crosswalk](requirement-migration.json) gives exact old/new profile membership for every ID. An unchanged ID or local `gaam:` token does not transfer a historical claim. Final published `$id` bytes, real extension registration and independently validated consumer behavior remain promotion evidence, not implications of this guide.

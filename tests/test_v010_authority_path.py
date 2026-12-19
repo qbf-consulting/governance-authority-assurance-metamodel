@@ -65,7 +65,7 @@ def test_time_boundaries_and_missing_end_fail_closed():
         assert module.evaluate(x)["partialPathConsistent"] is expected
     bad = copy.deepcopy(base)
     del bad["authority"]["effectiveUntil"]
-    assert module.evaluate(bad)["reason"] == "UNBOUNDED_TIME_UNPROVEN"
+    assert module.evaluate(bad)["reason"] == "INVALID_AUTHORITY"
     bad = copy.deepcopy(base)
     bad["delegation"]["effectiveUntil"] = "2026-12-10T13:01:00Z"
     assert module.evaluate(bad)["partialPathConsistent"] is False
