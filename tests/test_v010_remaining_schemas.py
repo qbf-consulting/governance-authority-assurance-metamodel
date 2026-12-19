@@ -28,7 +28,8 @@ def assurance():
     return {"id":"as1","type":"assurance","gaamVersion":"0.10.0","subject":"agent-1",
             "property":"security","criteria":["control-1"],"evaluator":"assessor-1",
             "method":"review","evidence":["e1"],"scope":{},"governanceContext":"f1",
-            "status":"active","validFrom":"2026-12-11T00:00:00Z","limitations":[],
+            "status":"active","assessedAt":"2026-12-11T00:00:00Z",
+            "validFrom":"2026-12-11T00:00:00Z","validUntil":"2026-12-12T00:00:00Z","limitations":[],
             "challengeRoute":"route-1"}
 
 

@@ -15,7 +15,9 @@
     "scope",
     "governanceContext",
     "status",
+    "assessedAt",
     "validFrom",
+    "validUntil",
     "limitations",
     "challengeRoute",
     "gaamVersion"
@@ -99,6 +101,10 @@
       "minLength": 1
     },
     "validFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assessedAt": {
       "type": "string",
       "format": "date-time"
     },
