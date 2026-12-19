@@ -53,5 +53,5 @@
       "disposition": "Candidate-only correction; historical v0.9 packages retain their original schema and require reassessment for a new-edition claim. The candidate intake does not establish current applicability or authentic publication."
     }
   ],
-  "remaining": "All thirteen historical canonical artifact families have distinct candidate schema files, and draft parameter, evidence-manifest and implementation-report schemas exist. This inventory is not a field-by-field schema/text parity audit: additional R13 mismatches, semantic validation, consumer integration and authenticated evidence remain open."
+  "remaining": "All thirteen historical canonical artifact families have distinct candidate schema files, and draft parameter, evidence-manifest and implementation-report schemas exist. A separate author-side audit traces GAAM-CONF-007 fields for the conformance-claim family; this register and that bounded audit do not establish parity for the complete set. Other family audits, semantic validation, consumer integration and authenticated evidence remain open."
 }
