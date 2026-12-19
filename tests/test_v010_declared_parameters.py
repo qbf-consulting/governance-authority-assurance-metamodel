@@ -59,3 +59,25 @@ def test_duplicate_class_unknown_requirement_and_unknown_parameter_fail():
     bad = copy.deepcopy(base)
     bad["effectClasses"][0]["parameters"]["unregistered"] = "anything"
     assert module.assess(bad)
+
+
+def test_declaration_identity_and_ambiguous_json_fail_at_standalone_cli(tmp_path):
+    base = example()
+    assert len({base["gaamVersion"], base["frameworkVersion"], base["declarationVersion"]}) == 3
+    for field in ("gaamVersion", "frameworkVersion", "declarationVersion"):
+        bad = copy.deepcopy(base)
+        del bad[field]
+        assert module.assess(bad)
+    for content in (
+        (BASE / "examples/declared-parameters.json").read_text().replace(
+            '"frameworkVersion": "1.0.0",',
+            '"frameworkVersion": "1.0.0", "frameworkVersion": "other",'),
+        (BASE / "examples/declared-parameters.json").read_text().replace(
+            '"maxStatusAge": 30', '"maxStatusAge": NaN'),
+    ):
+        path = tmp_path / "ambiguous.json"
+        path.write_text(content)
+        run = subprocess.run([sys.executable, str(BASE / "validate_parameters.py"), str(path)],
+                             capture_output=True, text=True)
+        assert run.returncode != 0
+        assert "JSON" in run.stderr

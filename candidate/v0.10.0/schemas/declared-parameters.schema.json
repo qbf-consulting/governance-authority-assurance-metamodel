@@ -4,10 +4,12 @@
   "title": "Candidate effect-class parameter declarations",
   "type": "object",
   "additionalProperties": false,
-  "required": ["frameworkId", "version", "effectClasses"],
+  "required": ["frameworkId", "frameworkVersion", "declarationVersion", "gaamVersion", "effectClasses"],
   "properties": {
     "frameworkId": {"type": "string", "minLength": 1},
-    "version": {"const": "0.10.0"},
+    "frameworkVersion": {"type": "string", "minLength": 1},
+    "declarationVersion": {"type": "string", "minLength": 1},
+    "gaamVersion": {"const": "0.10.0"},
     "effectClasses": {
       "type": "array", "minItems": 1,
       "items": {

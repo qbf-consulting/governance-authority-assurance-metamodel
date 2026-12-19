@@ -1,6 +1,8 @@
 {
   "frameworkId": "urn:example:framework:parameter-demo",
-  "version": "0.10.0",
+  "frameworkVersion": "1.0.0",
+  "declarationVersion": "2.1.0",
+  "gaamVersion": "0.10.0",
   "effectClasses": [
     {
       "id": "high-impact-payment",
