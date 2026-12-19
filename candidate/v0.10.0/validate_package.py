@@ -9,30 +9,9 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
-from validate_parameters import assess
+from validate_parameters import assess, canonical_json, parse_json
 
 BASE = Path(__file__).resolve().parent
-
-
-def parse_json(content):
-    def reject_constant(value):
-        raise ValueError(f"non-finite JSON number: {value}")
-
-    def unique_keys(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError(f"duplicate JSON key: {key}")
-            result[key] = value
-        return result
-
-    return json.loads(content, object_pairs_hook=unique_keys,
-                      parse_constant=reject_constant)
-
-
-def canonical_json(value):
-    return json.dumps(value, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False, allow_nan=False)
 
 
 def check(package, package_dir=None):
@@ -63,6 +42,8 @@ def check(package, package_dir=None):
         errors.extend(assess(declarations))
         if declarations.get("frameworkId") != package.get("frameworkId"):
             errors.append("parameter declaration framework mismatch")
+        if declarations.get("frameworkVersion") != package.get("frameworkVersion"):
+            errors.append("parameter declaration framework version mismatch")
     artifacts = package.get("artifacts")
     if isinstance(artifacts, list):
         for key in ("id", "path"):

@@ -36,6 +36,7 @@ def test_missing_or_mismatched_declaration_and_unsafe_floor_fail():
     for mutate in (
         lambda p: p.pop("parameterDeclarations"),
         lambda p: p["parameterDeclarations"].update(frameworkId="urn:other"),
+        lambda p: p["parameterDeclarations"].update(frameworkVersion="other"),
         lambda p: p["parameterDeclarations"]["effectClasses"][0]["parameters"].update(failureMode="continue"),
         lambda p: p.update(artifacts=[]),
     ):
@@ -115,7 +116,12 @@ def test_package_framework_and_gaam_versions_are_separate_at_cli(tmp_path):
             assert json.loads(run.stdout)["structurallyConsistent"] is False
     forged = copy.deepcopy(base)
     forged["frameworkVersion"] = "unverified-claim"
-    assert module.check(forged, tmp_path) == []  # No authoritative framework was resolved.
+    assert "parameter declaration framework version mismatch" in module.check(forged, tmp_path)
+    forged["parameterDeclarations"]["frameworkVersion"] = "unverified-claim"
+    content = json.dumps(forged["parameterDeclarations"]).encode()
+    (tmp_path / "declared-parameters.json").write_bytes(content)
+    forged["artifacts"][0]["sha256"] = hashlib.sha256(content).hexdigest()
+    assert module.check(forged, tmp_path) == []  # Matching strings do not authenticate the framework.
 
 
 def test_artifact_escape_missing_file_and_symlink_are_rejected(tmp_path):

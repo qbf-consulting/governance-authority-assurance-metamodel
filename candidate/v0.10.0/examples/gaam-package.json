@@ -16,7 +16,7 @@
       "id": "urn:example:artifact:parameter-declaration",
       "path": "declared-parameters.json",
       "mediaType": "application/json",
-      "sha256": "78da70d7af7e5c0789aca354a79b53b781f3c961eae60025d702fbdee351bcf1"
+      "sha256": "f8ec89296032a84cc5257e764e9039bdd86cc4d5e49c13abe1f2712d192956d5"
     }
   ],
   "schemas": [
@@ -31,7 +31,9 @@
   },
   "parameterDeclarations": {
     "frameworkId": "urn:example:framework:parameter-demo",
-    "version": "0.10.0",
+    "frameworkVersion": "1.0.0",
+    "declarationVersion": "2.1.0",
+    "gaamVersion": "0.10.0",
     "effectClasses": [
       {
         "id": "high-impact-payment",

@@ -10,6 +10,27 @@ from jsonschema import Draft202012Validator
 BASE = Path(__file__).resolve().parent
 
 
+def parse_json(content):
+    def reject_constant(value):
+        raise ValueError(f"non-finite JSON number: {value}")
+
+    def unique_keys(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate JSON key: {key}")
+            result[key] = value
+        return result
+
+    return json.loads(content, object_pairs_hook=unique_keys,
+                      parse_constant=reject_constant)
+
+
+def canonical_json(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False)
+
+
 def assess(data):
     schema = json.loads((BASE / "schemas/declared-parameters.schema.json").read_text())
     Draft202012Validator.check_schema(schema)
@@ -36,7 +57,7 @@ def main():
     parser.add_argument("declaration", type=Path)
     args = parser.parse_args()
     try:
-        data = json.loads(args.declaration.read_text())
+        data = parse_json(args.declaration.read_text())
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     errors = assess(data)
