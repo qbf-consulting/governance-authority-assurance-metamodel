@@ -52,6 +52,20 @@ def test_omitted_prohibition_categories_cannot_mean_no_prohibition():
         assert result["reason"] == "INVALID_AUTHORITY"
 
 
+def test_schema_valid_unevaluated_clauses_cannot_look_consistent_at_cli():
+    for record, field in (("authority", "obligations"),
+                          ("authority", "constraints"),
+                          ("delegation", "constraints")):
+        case = sample()
+        case[record][field] = ["approval-required"]
+        run = subprocess.run([sys.executable, str(BASE / "evaluate_authority_path.py")],
+                             input=json.dumps(case), text=True, capture_output=True, check=True)
+        assert json.loads(run.stdout) == {
+            "partialPathConsistent": False,
+            "reason": "UNEVALUATED_OBLIGATION_OR_CONSTRAINT",
+            "assessmentState": "unauthenticated-artifact-comparison-only"}
+
+
 def test_scope_and_effect_amplification_rejects_even_with_override_extension():
     base = sample()
     for change in (

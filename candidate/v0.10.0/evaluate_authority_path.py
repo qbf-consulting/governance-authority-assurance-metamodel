@@ -39,6 +39,8 @@ def evaluate(payload):
         return result(False, "AUTHORITY_LINK_MISMATCH")
     if authority["scope"] or delegation["delegatedScope"]:
         return result(False, "UNINTERPRETED_SCOPE")
+    if authority["obligations"] or authority["constraints"] or delegation.get("constraints", []):
+        return result(False, "UNEVALUATED_OBLIGATION_OR_CONSTRAINT")
     if "effectiveUntil" not in authority or "effectiveUntil" not in delegation:
         return result(False, "UNBOUNDED_TIME_UNPROVEN")
     try:
