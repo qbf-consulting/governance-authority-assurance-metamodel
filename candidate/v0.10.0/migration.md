@@ -63,7 +63,7 @@ The v0.10.0 schemas for these four artifact families use distinct identifiers. A
 
 ## Raw authority-path comparison
 
-The v0.10.0 example comparator requires both parent authority and child delegation artifacts and explicit bounded periods. It refuses nonempty opaque scope fields, unknown scope dimensions, unevaluated authority obligations or constraints, unevaluated delegation constraints, and a child that outlives or widens the parent. It does not establish that the parent source is legitimate, the external status is current or the requested effect is admissible under policy and context. Consumers must retain these separate checks and must not turn `partialPathConsistent` into `permit`.
+The v0.10.0 example comparator requires both parent authority and child delegation artifacts and explicit bounded periods. It refuses nonempty opaque scope fields, unknown scope dimensions, unevaluated authority obligations or constraints, unevaluated delegation constraints or termination conditions, and a child that outlives or widens the parent. The recorded acceptance must name the delegate and be no later than the comparison time; neither assertion is authenticated. It does not establish that the parent source is legitimate, the external status is current or the requested effect is admissible under policy and context. Consumers must retain these separate checks and must not turn `partialPathConsistent` into `permit`.
 
 ## Affected-party language and accessibility
 

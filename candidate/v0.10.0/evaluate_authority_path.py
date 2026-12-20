@@ -41,13 +41,20 @@ def evaluate(payload):
         return result(False, "UNINTERPRETED_SCOPE")
     if authority["obligations"] or authority["constraints"] or delegation.get("constraints", []):
         return result(False, "UNEVALUATED_OBLIGATION_OR_CONSTRAINT")
+    if delegation.get("terminationConditions"):
+        return result(False, "TERMINATION_CONDITION_NOT_EVALUATED")
+    if delegation["acceptance"]["by"] != delegation["delegate"]:
+        return result(False, "ACCEPTANCE_ACTOR_MISMATCH")
     if "effectiveUntil" not in authority or "effectiveUntil" not in delegation:
         return result(False, "UNBOUNDED_TIME_UNPROVEN")
     try:
         parent_start, parent_end = instant(authority["effectiveFrom"]), instant(authority["effectiveUntil"])
         child_start, child_end = instant(delegation["effectiveFrom"]), instant(delegation["effectiveUntil"])
+        accepted_at = instant(delegation["acceptance"]["at"])
     except (TypeError, ValueError, AttributeError):
         return result(False, "INVALID_TIME")
+    if accepted_at > at:
+        return result(False, "ACCEPTANCE_AFTER_ASSESSMENT")
     if (parent_start >= parent_end or child_start >= child_end
             or child_start < parent_start or child_end > parent_end
             or not (parent_start <= at < parent_end and child_start <= at < child_end)):
