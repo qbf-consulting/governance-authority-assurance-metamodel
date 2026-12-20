@@ -1,0 +1,108 @@
+{
+  "edition": "0.10.0",
+  "status": "candidate-publication-plan",
+  "releaseSchemaBase": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/",
+  "schemaMappings": [
+    {
+      "family": "agent-governance-identity",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/agent-governance-identity.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/agent-governance-identity.schema.json"
+    },
+    {
+      "family": "appeal",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/appeal.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/appeal.schema.json"
+    },
+    {
+      "family": "assurance",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/assurance.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/assurance.schema.json"
+    },
+    {
+      "family": "authority",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/authority.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/authority.schema.json"
+    },
+    {
+      "family": "conformance-claim",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/conformance-claim.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/conformance-claim.schema.json"
+    },
+    {
+      "family": "decision-receipt",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/decision-receipt.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/decision-receipt.schema.json"
+    },
+    {
+      "family": "declared-parameters",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/declared-parameters.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/declared-parameters.schema.json"
+    },
+    {
+      "family": "delegation",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/delegation.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/delegation.schema.json"
+    },
+    {
+      "family": "evidence-manifest",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/evidence-manifest.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/evidence-manifest.schema.json"
+    },
+    {
+      "family": "evidence",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/evidence.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/evidence.schema.json"
+    },
+    {
+      "family": "gaam-package",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/gaam-package.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/gaam-package.schema.json"
+    },
+    {
+      "family": "governance-event",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/governance-event.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/governance-event.schema.json"
+    },
+    {
+      "family": "implementation-report",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/implementation-report.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/implementation-report.schema.json"
+    },
+    {
+      "family": "profile-manifest",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/profile-manifest.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/profile-manifest.schema.json"
+    },
+    {
+      "family": "remedy",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/remedy.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/remedy.schema.json"
+    },
+    {
+      "family": "runtime-envelope",
+      "candidateId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/candidate/v0.10.0/schemas/runtime-envelope.schema.json",
+      "releaseId": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/runtime-envelope.schema.json"
+    }
+  ],
+  "localProfileTokens": [
+    "gaam:profile:agentic-systems:0.10.0",
+    "gaam:profile:continuous-assurance:0.10.0",
+    "gaam:profile:delegated-authority:0.10.0",
+    "gaam:profile:foundation:0.10.0",
+    "gaam:profile:high-impact-systems:0.10.0",
+    "gaam:profile:machine-actionable-governance:0.10.0",
+    "gaam:profile:runtime-governance:0.10.0",
+    "gaam:profile:trust-graph:0.10.0"
+  ],
+  "localVocabularyTokens": [
+    "gaam:appeal-states:0.10.0",
+    "gaam:conformance-targets:0.10.0",
+    "gaam:decision-outcomes:0.10.0",
+    "gaam:declared-parameters:0.10.0",
+    "gaam:governance-event-types:0.10.0",
+    "gaam:lifecycle-states:0.10.0",
+    "gaam:remedy-states:0.10.0"
+  ],
+  "historicalResolverMap": "docs/schema-resolver-map.json",
+  "rule": "Release schemas must contain their releaseId as $id and be served byte-for-byte at that URL. Candidate URLs are not normative aliases. Local gaam: tokens do not assert a registered URI or URN namespace. The frozen 0.9 IDs are unchanged."
+}
