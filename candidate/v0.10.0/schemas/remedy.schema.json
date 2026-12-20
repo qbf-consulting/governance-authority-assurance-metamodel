@@ -48,6 +48,10 @@
       "type": "string",
       "minLength": 1
     },
+    "originalEffect": {
+      "type": "string",
+      "minLength": 1
+    },
     "remedyType": {
       "enum": [
         "stop",
@@ -124,7 +128,9 @@
       },
       "then": {
         "required": [
-          "completedAt"
+          "completedAt",
+          "originalDecision",
+          "originalEffect"
         ]
       },
       "else": {
