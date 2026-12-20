@@ -49,7 +49,17 @@ def test_completed_remedy_needs_timestamp_and_pending_is_not_completed():
     x['status'] = 'completed'
     assert list(v.iter_errors(x))
     x['completedAt'] = NOW
+    assert list(v.iter_errors(x))  # A timestamp alone cannot establish a linked completion.
+    x['originalDecision'] = 'decision1'
+    assert list(v.iter_errors(x))
+    x['originalEffect'] = 'effect1'
     assert list(v.iter_errors(x)) == []
+    historical,_ = validator('remedy', historical=True)
+    assert list(historical.iter_errors(x))  # No retroactive field in frozen 0.9.
+    for field in ('originalDecision', 'originalEffect'):
+        incomplete = copy.deepcopy(x)
+        del incomplete[field]
+        assert list(v.iter_errors(incomplete))
     x['completedAt'] = 'yesterday-ish'
     assert list(v.iter_errors(x))
 
