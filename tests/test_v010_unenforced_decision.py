@@ -97,18 +97,38 @@ def test_valid_observation_at_boundary_and_nonadmitting_outcome():
 
 def test_versioned_outcome_tokens_keep_admission_boundary():
     vocabulary = json.loads((BASE / "vocabularies/decision-outcomes.json").read_text())
-    admitting = {"permit", "permit-with-conditions", "restrict"}
+    locally_consistent = {"permit"}
     for outcome in vocabulary["values"]:
         case = sample()
         case["receipt"]["outcome"] = outcome
         if outcome == "permit-with-conditions":
             case["receipt"]["conditions"] = ["approval-required"]
         result = module.check(case)
-        assert result["unenforcedDecisionConsistent"] is (outcome in admitting)
+        assert result["unenforcedDecisionConsistent"] is (outcome in locally_consistent)
+        if outcome == "permit-with-conditions":
+            assert result["reason"] == "CONDITIONS_NOT_EVALUATED"
+        if outcome == "restrict":
+            assert result["reason"] == "RESTRICTION_NOT_EVALUATED"
         assert result["assessmentState"] == "unverified-current-status-and-receipt-only"
     case = sample()
     case["receipt"]["outcome"] = "allow"
     assert module.check(case)["reason"] == "INVALID_DECISION-RECEIPT"
+
+
+def test_schema_valid_conditions_cannot_look_enforced_at_cli():
+    for outcome, conditions, reason in (
+        ("permit-with-conditions", ["approval-required"], "CONDITIONS_NOT_EVALUATED"),
+        ("restrict", [], "RESTRICTION_NOT_EVALUATED"),
+        ("permit", ["approval-required"], "CONDITIONS_NOT_EVALUATED"),
+    ):
+        case = sample()
+        case["receipt"]["outcome"] = outcome
+        case["receipt"]["conditions"] = conditions
+        run = subprocess.run([sys.executable, str(BASE / "check_unenforced_decision.py")],
+                             input=json.dumps(case), text=True, capture_output=True, check=True)
+        assert json.loads(run.stdout) == {
+            "unenforcedDecisionConsistent": False, "reason": reason,
+            "assessmentState": "unverified-current-status-and-receipt-only"}
 
 
 def test_nonadmitting_empty_references_are_explicit_at_cli():
