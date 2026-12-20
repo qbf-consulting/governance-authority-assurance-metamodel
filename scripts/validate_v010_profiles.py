@@ -201,6 +201,8 @@ def check_profiles(specification, manifests, pages, frozen=None, targets=None):
         if manifest.get("id") != prefix or manifest.get("version") != "0.10.0":
             errors.append(f"{slug}: identifier/version mismatch")
         requirements = manifest.get("requirements", [])
+        if manifest.get("permittedExclusions") != []:
+            errors.append(f"{slug}: v0.10.0 profile permits no exclusions; change requires a new profile version")
         if len(requirements) != len(set(requirements)):
             errors.append(f"{slug}: duplicate requirement")
         mapped.update(requirements)

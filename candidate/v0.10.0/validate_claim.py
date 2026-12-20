@@ -12,6 +12,8 @@ SCHEMA = json.loads((BASE / "schemas" / "conformance-claim.schema.json").read_te
 VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
 MANIFESTS = {x["id"]: x for p in (BASE / "profiles" / "manifests").glob("*.json")
              for x in [json.loads(p.read_text())]}
+MANIFEST_VALIDATOR = Draft202012Validator(json.loads(
+    (BASE / "schemas/profile-manifest.schema.json").read_text()))
 FOUNDATION = "gaam:profile:foundation:0.10.0"
 LEVELS = {f"L{n}": n for n in range(5)}
 
@@ -25,6 +27,8 @@ def instant(value):
 
 def inspect_claim(claim, dependencies, at, visiting=None):
     """Return observed structural/link defects, not an assurance or trust verdict."""
+    if any(not MANIFEST_VALIDATOR.is_valid(manifest) for manifest in MANIFESTS.values()):
+        return ["MANIFEST_CONTRACT_INVALID"]
     visiting = set() if visiting is None else visiting
     errors = [f"SCHEMA: {e.message}" for e in VALIDATOR.iter_errors(claim)]
     if errors:

@@ -23,6 +23,15 @@ def test_current_candidate_covers_all_frozen_requirements():
     assert module.check_profiles(*inputs()) == []
 
 
+def test_same_version_manifest_cannot_silently_permit_exclusions():
+    source, manifests, pages = inputs()
+    manifests["agentic-systems"]["permittedExclusions"] = ["GAAM-AGT-023"]
+    assert any("permits no exclusions" in e for e in module.check_profiles(source, manifests, pages))
+    schema = json.loads((module.SCHEMA_BASE / "profile-manifest.schema.json").read_text())
+    from jsonschema import Draft202012Validator
+    assert not Draft202012Validator(schema).is_valid(manifests["agentic-systems"])
+
+
 def test_missing_framework_requirement_is_detected():
     source, manifests, pages = inputs()
     manifests["foundation"]["requirements"].remove("GAAM-GF-001")

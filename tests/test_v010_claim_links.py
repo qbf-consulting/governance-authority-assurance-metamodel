@@ -1,5 +1,6 @@
 """Claim bundle checks reject unrelated, stale and substituted dependencies."""
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -92,6 +93,8 @@ def test_manifest_requirement_omission_extra_and_unpermitted_exclusion_fail():
     data["claim"]["applicableRequirements"] = ["GAAM-GF-001"]
     assert validator("conformance-claim").is_valid(data["claim"])
     assert "CLAIM_REQUIREMENT_SET_MISMATCH" in evaluate(data)["errors"]
+
+
     data = bundle()
     data["claim"]["applicableRequirements"].append("GAAM-GF-001")
     assert "CLAIM_REQUIREMENT_SET_MISMATCH" in evaluate(data)["errors"]
@@ -101,6 +104,24 @@ def test_manifest_requirement_omission_extra_and_unpermitted_exclusion_fail():
     data = bundle()
     data["dependencies"]["framework-claim1"]["applicableRequirements"] = ["GAAM-GF-001"]
     assert "CLAIM_REQUIREMENT_SET_MISMATCH" in evaluate(data)["errors"]
+
+
+def test_same_version_manifest_exclusion_override_fails_at_claim_cli(tmp_path):
+    source = CLI.parent
+    candidate = tmp_path / "candidate"
+    shutil.copytree(source, candidate)
+    manifest_path = candidate / "profiles/manifests/agentic-systems.json"
+    manifest = json.loads(manifest_path.read_text())
+    omitted = "GAAM-AGT-023"
+    manifest["permittedExclusions"] = [omitted]
+    manifest_path.write_text(json.dumps(manifest))
+    data = bundle()
+    data["claim"]["exclusions"] = [omitted]
+    data["claim"]["applicableRequirements"].remove(omitted)
+    run = subprocess.run([sys.executable, str(candidate / "validate_claim.py")],
+                         input=json.dumps(data), text=True, capture_output=True, check=True)
+    assert json.loads(run.stdout) == {
+        "structurallyConsistent": False, "errors": ["MANIFEST_CONTRACT_INVALID"]}
 
 
 def test_complete_mapping_still_does_not_prove_requirement_evidence():
