@@ -66,6 +66,27 @@ def test_schema_valid_unevaluated_clauses_cannot_look_consistent_at_cli():
             "assessmentState": "unauthenticated-artifact-comparison-only"}
 
 
+def test_cli_rejects_unevaluated_end_and_unestablished_acceptance():
+    for change, reason in (
+        (lambda p: p["delegation"].update(terminationConditions=["task-completed"]),
+         "TERMINATION_CONDITION_NOT_EVALUATED"),
+        (lambda p: p["delegation"]["acceptance"].update(by="another-agent"),
+         "ACCEPTANCE_ACTOR_MISMATCH"),
+        (lambda p: p["delegation"]["acceptance"].update(at="2026-12-10T12:20:00Z"),
+         "ACCEPTANCE_AFTER_ASSESSMENT"),
+    ):
+        case = sample()
+        change(case)
+        run = subprocess.run([sys.executable, str(BASE / "evaluate_authority_path.py")],
+                             input=json.dumps(case), text=True, capture_output=True, check=True)
+        assert json.loads(run.stdout) == {
+            "partialPathConsistent": False, "reason": reason,
+            "assessmentState": "unauthenticated-artifact-comparison-only"}
+    boundary = sample()
+    boundary["delegation"]["acceptance"]["at"] = boundary["at"]
+    assert module.evaluate(boundary)["partialPathConsistent"] is True
+
+
 def test_scope_and_effect_amplification_rejects_even_with_override_extension():
     base = sample()
     for change in (
