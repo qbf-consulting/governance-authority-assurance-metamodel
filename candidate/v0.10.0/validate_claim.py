@@ -10,12 +10,42 @@ from jsonschema import Draft202012Validator, FormatChecker
 BASE = Path(__file__).resolve().parent
 SCHEMA = json.loads((BASE / "schemas" / "conformance-claim.schema.json").read_text())
 VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
-MANIFESTS = {x["id"]: x for p in (BASE / "profiles" / "manifests").glob("*.json")
-             for x in [json.loads(p.read_text())]}
 MANIFEST_VALIDATOR = Draft202012Validator(json.loads(
     (BASE / "schemas/profile-manifest.schema.json").read_text()))
 FOUNDATION = "gaam:profile:foundation:0.10.0"
 LEVELS = {f"L{n}": n for n in range(5)}
+
+
+def load_manifests():
+    """Reject same-version manifest substitution before evaluating claim links."""
+    try:
+        crosswalk = json.loads((BASE / "requirement-migration.json").read_text())
+        files = list((BASE / "profiles/manifests").glob("*.json"))
+        expected = {}
+        for row in crosswalk["requirements"]:
+            for slug in row["candidateProfiles"]:
+                expected.setdefault(slug, set()).add(row["id"])
+        if crosswalk["candidateEdition"] != "0.10.0" or len(files) != 8 or len(expected) != 8:
+            return {}, False
+        manifests = {}
+        for path in files:
+            manifest = json.loads(path.read_text())
+            slug = path.stem
+            identifier = f"gaam:profile:{slug}:0.10.0"
+            requirements = manifest.get("requirements", [])
+            if (slug not in expected or manifest.get("id") != identifier
+                    or identifier in manifests or manifest.get("version") != "0.10.0"
+                    or len(requirements) != len(set(requirements))
+                    or set(requirements) != expected[slug]
+                    or not MANIFEST_VALIDATOR.is_valid(manifest)):
+                return {}, False
+            manifests[identifier] = manifest
+        return manifests, True
+    except (OSError, ValueError, TypeError, KeyError):
+        return {}, False
+
+
+MANIFESTS, MANIFESTS_VALID = load_manifests()
 
 
 def instant(value):
@@ -27,7 +57,7 @@ def instant(value):
 
 def inspect_claim(claim, dependencies, at, visiting=None):
     """Return observed structural/link defects, not an assurance or trust verdict."""
-    if any(not MANIFEST_VALIDATOR.is_valid(manifest) for manifest in MANIFESTS.values()):
+    if not MANIFESTS_VALID or any(not MANIFEST_VALIDATOR.is_valid(manifest) for manifest in MANIFESTS.values()):
         return ["MANIFEST_CONTRACT_INVALID"]
     visiting = set() if visiting is None else visiting
     errors = [f"SCHEMA: {e.message}" for e in VALIDATOR.iter_errors(claim)]
