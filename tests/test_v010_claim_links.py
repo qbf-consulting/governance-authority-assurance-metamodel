@@ -124,6 +124,26 @@ def test_same_version_manifest_exclusion_override_fails_at_claim_cli(tmp_path):
         "structurallyConsistent": False, "errors": ["MANIFEST_CONTRACT_INVALID"]}
 
 
+def test_same_version_manifest_requirement_substitution_fails_at_claim_cli(tmp_path):
+    candidate = tmp_path / "candidate"
+    shutil.copytree(CLI.parent, candidate)
+    manifest_path = candidate / "profiles/manifests/agentic-systems.json"
+    manifest = json.loads(manifest_path.read_text())
+    omitted = "GAAM-AGT-023"
+    manifest["requirements"].remove(omitted)
+    manifest_path.write_text(json.dumps(manifest))
+    data = bundle()
+    data["claim"]["applicableRequirements"].remove(omitted)
+    for duplicate in (False, True):
+        shadow = candidate / "profiles/manifests/zz-shadow.json"
+        if duplicate:
+            shadow.write_text(json.dumps(manifest))
+        run = subprocess.run([sys.executable, str(candidate / "validate_claim.py")],
+                             input=json.dumps(data), text=True, capture_output=True, check=True)
+        assert json.loads(run.stdout) == {
+            "structurallyConsistent": False, "errors": ["MANIFEST_CONTRACT_INVALID"]}
+
+
 def test_complete_mapping_still_does_not_prove_requirement_evidence():
     data = bundle()
     data["claim"]["evidence"] = ["unverified-pointer"]
