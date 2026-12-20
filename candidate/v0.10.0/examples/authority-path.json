@@ -28,7 +28,10 @@
     "revocationAuthority": "org1",
     "accountableParties": [
       "org1"
-    ]
+    ],
+    "prohibitedEffects": [],
+    "obligations": [],
+    "constraints": []
   },
   "delegation": {
     "id": "d1",

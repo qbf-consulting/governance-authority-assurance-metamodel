@@ -3795,7 +3795,7 @@
     {
       "id": "GAAM-ART-002",
       "section": "17.1 Canonical authority records",
-      "wording": "An authority record **MUST** distinguish permissions, prohibitions, obligations and constraints.",
+      "wording": "An authority record **MUST** distinguish permissions, prohibitions, obligations and constraints. In the machine-readable candidate record, each category **MUST** be explicitly represented; an empty prohibition, obligation or constraint list declares no entries for that category, while an omitted list does not.",
       "profiles": [
         "delegated-authority",
         "foundation",

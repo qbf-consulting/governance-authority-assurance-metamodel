@@ -27,6 +27,16 @@ def test_real_cli_result_is_never_authorization():
         "assessmentState": "unverified-current-status-and-receipt-only"}
 
 
+def test_current_authority_missing_prohibition_declaration_fails_at_cli():
+    bad = sample()
+    del bad["currentAuthority"]["prohibitedEffects"]
+    run = subprocess.run([sys.executable, str(BASE / "check_unenforced_decision.py")],
+                         input=json.dumps(bad), text=True, capture_output=True, check=True)
+    assert json.loads(run.stdout) == {
+        "unenforcedDecisionConsistent": False, "reason": "INVALID_AUTHORITY",
+        "assessmentState": "unverified-current-status-and-receipt-only"}
+
+
 def test_receipt_can_carry_run013_context_without_making_it_authoritative():
     base = sample()
     context = {"decisionMaker": "decision-point-1", "delegation": ["d1"],

@@ -74,7 +74,10 @@
     "revocationAuthority": "org1",
     "accountableParties": [
       "org1"
-    ]
+    ],
+    "prohibitedEffects": [],
+    "obligations": [],
+    "constraints": []
   },
   "at": "2026-12-10T12:11:00Z",
   "statusObservedAt": "2026-12-10T12:11:00Z",

@@ -1303,7 +1303,7 @@ These levels describe the evidence behind a scoped conformance claim. They are n
 
 **GAAM-ART-001:** A machine-actionable authority record **MUST** identify its authority source, issuer, subject, permitted effects, scope, effective period, status, revocation authority and accountable parties.
 
-**GAAM-ART-002:** An authority record **MUST** distinguish permissions, prohibitions, obligations and constraints.
+**GAAM-ART-002:** An authority record **MUST** distinguish permissions, prohibitions, obligations and constraints. In the machine-readable candidate record, each category **MUST** be explicitly represented; an empty prohibition, obligation or constraint list declares no entries for that category, while an omitted list does not.
 
 **GAAM-ART-003:** A system **MUST NOT** treat an authority record as operative when its status, effective period, governing context or integrity cannot be validated.
 

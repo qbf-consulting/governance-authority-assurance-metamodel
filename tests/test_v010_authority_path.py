@@ -41,6 +41,17 @@ def test_missing_or_mismatched_parent_and_status_fail():
         assert module.evaluate(bad)["partialPathConsistent"] is False
 
 
+def test_omitted_prohibition_categories_cannot_mean_no_prohibition():
+    base = sample()
+    assert module.evaluate(base)["partialPathConsistent"] is True
+    for field in ("prohibitedEffects", "obligations", "constraints"):
+        bad = copy.deepcopy(base)
+        del bad["authority"][field]
+        result = module.evaluate(bad)
+        assert result["partialPathConsistent"] is False
+        assert result["reason"] == "INVALID_AUTHORITY"
+
+
 def test_scope_and_effect_amplification_rejects_even_with_override_extension():
     base = sample()
     for change in (

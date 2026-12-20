@@ -18,7 +18,8 @@ def validator(name, base=BASE / "schemas"):
 
 def authority():
     return {"id":"a1","type":"authority","gaamVersion":"0.10.0","authoritySource":"issuer-1",
-            "issuer":"issuer-1","subject":"agent-1","permittedEffects":["purchase"],"scope":{},
+            "issuer":"issuer-1","subject":"agent-1","permittedEffects":["purchase"],
+            "prohibitedEffects":[],"obligations":[],"constraints":[],"scope":{},
             "structuredScope":{"effects":["purchase"]},"status":"active",
             "effectiveFrom":"2026-12-11T00:00:00Z","effectiveUntil":"2026-12-12T00:00:00Z",
             "revocationAuthority":"issuer-1",
@@ -62,6 +63,10 @@ def test_versioned_schema_rejects_missing_type_and_legacy(name, sample, missing)
 def test_authority_scope_unknown_dimension_and_malformed_time_fail():
     good = authority()
     assert validator("authority").is_valid(good)
+    for field in ("prohibitedEffects", "obligations", "constraints"):
+        absent = copy.deepcopy(good)
+        del absent[field]
+        assert not validator("authority").is_valid(absent)
     bad = copy.deepcopy(good)
     del bad["effectiveUntil"]
     assert not validator("authority").is_valid(bad)
