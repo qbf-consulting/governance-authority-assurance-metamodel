@@ -49,6 +49,10 @@ def check(payload):
         return result(False, "AUTHORITY_NO_LONGER_ACTIVE")
     if receipt["outcome"] not in {"permit", "permit-with-conditions", "restrict"}:
         return result(False, "NON_ADMITTING_OUTCOME")
+    if receipt["outcome"] == "restrict":
+        return result(False, "RESTRICTION_NOT_EVALUATED")
+    if receipt["conditions"]:
+        return result(False, "CONDITIONS_NOT_EVALUATED")
     return result(True, "CURRENT_STATE_STRUCTURALLY_CONSISTENT")
 
 

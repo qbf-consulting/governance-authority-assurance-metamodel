@@ -71,7 +71,7 @@ The candidate adds GAAM-RED-010 for notices and explanations, and selected human
 
 ## Revocation between decision and enforcement
 
-GAAM-DEL-015 treats descendants under `explicit-review` as suspended for consequential effects while review is pending, unless a recorded GAAM-CONF-005 exception authorises continued operation. GAAM-LIFE-006 invalidates an unenforced decision after authority suspension or revocation and requires current-state reevaluation. The candidate comparator rejects a revoked supplied authority even when a prior receipt says `permit`; it cannot authenticate the status source or prove that a downstream enforcement point did so. Migration requires explicit status observations at enforcement and a new decision after a relevant state change.
+GAAM-DEL-015 treats descendants under `explicit-review` as suspended for consequential effects while review is pending, unless a recorded GAAM-CONF-005 exception authorises continued operation. GAAM-LIFE-006 invalidates an unenforced decision after authority suspension or revocation and requires current-state reevaluation. The candidate comparator rejects a revoked supplied authority even when a prior receipt says `permit`; it also returns no positive result for `restrict` or a receipt with conditions because this input has no enforcement evidence for them. It cannot authenticate the status source or prove that a downstream enforcement point checked conditions or restrictions. Migration requires explicit status observations at enforcement and a new decision after a relevant state change.
 
 ## Privacy and affected-party receipt views
 
