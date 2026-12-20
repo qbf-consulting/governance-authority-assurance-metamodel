@@ -38,6 +38,10 @@ def check(payload):
         return result(False, "INVALID_EFFECT_PROJECTION")
     if hashlib.sha256(projection).hexdigest() != receipt["effectDigest"].lower():
         return result(False, "EFFECT_DIGEST_MISMATCH")
+    if receipt["outcome"] == "restrict":
+        return result(False, "RESTRICTION_NOT_EVALUATED")
+    if receipt["conditions"]:
+        return result(False, "CONDITIONS_NOT_EVALUATED")
     return result(True, "EFFECT_BYTES_STRUCTURALLY_CONSISTENT")
 
 

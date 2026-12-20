@@ -40,6 +40,22 @@ def test_changed_effect_target_and_missing_inputs_fail():
         assert module.check(bad)["reason"] == expected
 
 
+def test_cli_withholds_positive_for_unevaluated_conditions_and_restriction():
+    for outcome, conditions, reason in (
+        ("permit-with-conditions", ["approval-required"], "CONDITIONS_NOT_EVALUATED"),
+        ("restrict", [], "RESTRICTION_NOT_EVALUATED"),
+        ("permit", ["approval-required"], "CONDITIONS_NOT_EVALUATED"),
+    ):
+        case = sample()
+        case["receipt"]["outcome"] = outcome
+        case["receipt"]["conditions"] = conditions
+        run = subprocess.run([sys.executable, str(BASE / "check_effect_binding.py")],
+                             input=json.dumps(case), text=True, capture_output=True, check=True)
+        assert json.loads(run.stdout) == {
+            "effectBindingConsistent": False, "reason": reason,
+            "assessmentState": "unverified-receipt-and-replay-only"}
+
+
 def test_forged_consistent_receipt_is_deliberate_false_success():
     forged = sample()
     forged["receipt"]["integrity"]["digest"] = "f" * 64
