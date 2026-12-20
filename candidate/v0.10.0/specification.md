@@ -1165,6 +1165,8 @@ Adds runtime envelope evaluation, decision and enforcement separation, outcome s
 
 **GAAM-PROF-001:** A profile claim **MUST** identify the specification version, profile version, applicable conformance target, exclusions and evidence location. Its `applicableRequirements` **MUST** enumerate exactly the requirement IDs mapped by the directly claimed profile manifests, less only exclusions expressly permitted by those manifests. A conditionally scoped requirement remains in the list; its applicability and satisfaction are assessed for the claimed subject and context, not inferred from list membership. Dependency claims retain their own requirement lists and subjects. An exception under GAAM-CONF-005 does not remove the affected requirement from the list.
 
+The v0.10.0 profile manifests permit no exclusions. A future permission to omit a mapped requirement requires a governed new profile version; a same-version change to `permittedExclusions` is invalid at candidate intake. An exception under GAAM-CONF-005 remains separately assessed and does not remove a requirement from the list.
+
 **GAAM-PROF-002:** A framework **MUST NOT** claim a profile when a mandatory category or requirement is omitted without an explicitly permitted exception.
 
 ---
