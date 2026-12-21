@@ -2,9 +2,10 @@
 layout: default
 title: Documentation Architecture
 permalink: /docs/documentation-architecture/
-parent: Start Here
+parent: Orientation
 nav_order: 2
 has_toc: true
+grand_parent: Start Here
 ---
 # Documentation Architecture
 
