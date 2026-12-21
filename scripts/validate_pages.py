@@ -41,6 +41,19 @@ class PageStructureParser(HTMLParser):
 
 
 errors = []
+# A structurally valid site must not advertise an obsolete or conflated version.
+import yaml
+release = json.loads((ROOT / "release.json").read_text())
+config = yaml.safe_load((ROOT / "_config.yml").read_text())
+for key, expected in (("version", release["version"]),
+                      ("normative_version", release["specificationEdition"]),
+                      ("semantic_baseline", release["semanticBaseline"]),
+                      ("canonical_artifact_version", release["canonicalArtifactVersion"])):
+    if str(config.get(key)) != str(expected):
+        errors.append(f"publication metadata {key} differs from release contract")
+if str(config.get("defaults", [{}])[-1].get("values", {}).get("version")) != str(release["version"]):
+    errors.append("default page version differs from distribution release")
+
 for rel in REQUIRED:
     if not (SITE / rel).is_file():
         errors.append(f"missing rendered page: {rel}")

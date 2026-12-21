@@ -22,7 +22,9 @@ The repository root is the Pages source. GitHub Actions builds the complete site
 
 ## Navigation
 
-Section index pages (`profiles/index.md`, `schemas/index.md`, `docs/index.md`, `matrices/index.md`, and so on) declare `has_children: true` and a `nav_order`, and appear as top-level sidebar entries. Pages within a section declare `parent: "<Section Title>"`, matching that section's index-page title exactly, which nests them under it in the sidebar and in the theme's automatic breadcrumbs. Repository `README.md` files are excluded from the Jekyll build and remain GitHub-rendered source documents. Published landing pages use `index.md`, including each implementation pattern, so GitHub Pages exposes one canonical directory URL per landing page. A small number of pages (`VALIDATION_REPORT.md`, `implementation-reports/TEMPLATE.md`) declare `nav_exclude: true` -- reachable by direct link, but not cluttering primary navigation.
+The [landing page](../index.md) curates six reader journeys: [Start Here](start-here.md), [Understand GAAM](understand-gaam.md), [Specification & Profiles](specification-and-profiles.md), [Implement](implement.md), [Test & Assure](test-and-assure.md) and [Project & Evolution](project-and-evolution.md). See the [documentation architecture](documentation-architecture.md) for authority and evidence boundaries.
+
+The source directories for the specification, profiles, schemas, vocabularies, conformance and threat model are excluded from automatic sidebar navigation through `_config.yml` defaults. Their artifacts remain accessible through reader journeys, search and direct URLs. This presentation choice does not change normative status, source authority or historical permalinks.
 
 ## Page-title contract
 
@@ -48,16 +50,7 @@ Every file in `schemas/*.schema.json` declares a canonical `$id` under `release.
 
 ## Information architecture
 
-The landing page provides direct routes to:
-
-1. the Candidate Specification;
-2. architecture and implementation guidance;
-3. implementation and conformance profiles;
-4. machine-readable schemas and vocabularies;
-5. conformance, evidence and threat traceability;
-6. examples, releases and migration guidance.
-
-Section index pages remain the authoritative navigation surfaces for their respective artifact families; the theme's sidebar and search are the two supported ways to reach any page from any other page.
+The six curated journeys are informative entry points. Underlying normative references and evidence remain separate. A reader must not infer that search prominence, navigation placement or a passing build establishes conformance or assurance.
 
 ## Authority boundary
 
