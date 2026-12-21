@@ -47,3 +47,18 @@ def test_single_use_receipt_replay_and_revocation_across_real_clis():
     assert cli("check_unenforced_decision.py", current)["reason"] == "AUTHORITY_NO_LONGER_ACTIVE"
     assert cli("evaluate_authority_path.py", path)["partialPathConsistent"] is True
     assert cli("check_effect_binding.py", effect)["effectBindingConsistent"] is True
+
+
+def test_no_clock_skew_input_makes_near_expiry_structural_positive_only():
+    current = json.loads((BASE / "examples/unenforced-decision.json").read_text())
+    current["at"] = "2026-12-10T12:19:59Z"
+    current["statusObservedAt"] = current["at"]
+    near_end = cli("check_unenforced_decision.py", current)
+    assert near_end["unenforcedDecisionConsistent"] is True
+    assert near_end["assessmentState"] == "unverified-current-status-and-receipt-only"
+
+    current["at"] = current["receipt"]["validUntil"]
+    current["statusObservedAt"] = current["at"]
+    exact_end = cli("check_unenforced_decision.py", current)
+    assert exact_end["unenforcedDecisionConsistent"] is False
+    assert exact_end["reason"] == "EXPIRED_AT_ENFORCEMENT"
