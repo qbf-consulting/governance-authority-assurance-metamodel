@@ -44,4 +44,6 @@ For R20, the [agent binding check](check_agent_binding.py) compares a versioned 
 
 The [artifact schema/text audit](schema-parity-audit.md) maps all sixteen candidate schema families to their structural obligations and explicit semantic limits. It is author-side evidence; identifier publication and consumer migration remain release gates.
 
+The release-ID preflight `python scripts/stage_v010_schemas.py --output /tmp/gaam-v010-schemas` creates a new, separate directory containing all sixteen proposed final-ID schema bytes and prints their SHA-256 digests. It refuses to overwrite a directory, verifies the selected identifier plan and relative schema references, and leaves the 0.9 schemas and candidate sources untouched. The output is local staging evidence only: it is not a published URL, a normative edition, or proof of hosted-byte identity. At publication, compare the deployed bytes at each selected URL with the staged release artifact and verify historical 0.9 resolution separately.
+
 The [profile contract guide](profile-contract.md) states exact candidate targets and dependencies, parameter and extension precedence, and the boundary between structural checks and actual conformance. The generated [requirement migration crosswalk](requirement-migration.json) records old and candidate profile membership for all 281 candidate IDs.
