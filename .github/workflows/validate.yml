@@ -50,6 +50,9 @@ jobs:
       - name: Check proposed v0.10 requirement and evidence catalogue
         run: python scripts/generate_v010_traceability.py --check
 
+      - name: Check candidate evidence gap triage
+        run: python scripts/generate_v010_evidence_triage.py --check
+
       - name: Check v0.9 to v0.10 requirement and profile migration mapping
         run: python scripts/generate_v010_requirement_migration.py --check
 
