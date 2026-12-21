@@ -1,0 +1,1719 @@
+{
+  "edition": "0.10.0",
+  "source": "candidate/v0.10.0/requirement-traceability.json",
+  "trackingIssue": 135,
+  "status": "author-side-routing-not-closure",
+  "counts": {
+    "total": 129,
+    "byRoute": {
+      "final-artifact-schema-and-document-content": 54,
+      "raw-consumer-positive-negative-boundary": 32,
+      "structural-plus-contextual-consumer-and-review": 43
+    },
+    "firstReviewWave": 20,
+    "materialityUnassessed": 109
+  },
+  "limitations": [
+    "A first review wave is a sequencing judgment, not a severity or release-blocker decision.",
+    "Unassessed does not mean low impact or deferred.",
+    "A test reference, when added, is not proof that the whole requirement is satisfied.",
+    "The other catalogue rows with reference-only evidence also remain unverified."
+  ],
+  "gaps": [
+    {
+      "id": "GAAM-GF-030",
+      "section": "1.6 Declared parameters",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "first",
+      "firstWaveReason": "parameter-and-effect-floor",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CORE-006",
+      "section": "2.1 Governed entity",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CORE-007",
+      "section": "2.5 Role",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-EVID-005",
+      "section": "2.12 Evidence",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-DEC-005",
+      "section": "2.15 Trust decision",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-EFF-003",
+      "section": "2.16 Effect",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "first",
+      "firstWaveReason": "parameter-and-effect-floor",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-TIME-001",
+      "section": "2.21 Time and freshness",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "first",
+      "firstWaveReason": "time-and-replay",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-TIME-002",
+      "section": "2.21 Time and freshness",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "first",
+      "firstWaveReason": "time-and-replay",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-TIME-003",
+      "section": "2.21 Time and freshness",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "first",
+      "firstWaveReason": "time-and-replay",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-TIME-004",
+      "section": "2.21 Time and freshness",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "first",
+      "firstWaveReason": "time-and-replay",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-REL-007",
+      "section": "3. Relationship model",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-REL-008",
+      "section": "3.1 Required relationship properties",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-REL-001",
+      "section": "3.1 Required relationship properties",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-REL-009",
+      "section": "3.2 Canonical relationship classes",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-REL-003",
+      "section": "3.3 Relationship invariants",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-002",
+      "section": "4.1 Governance framework",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-013",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-014",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-015",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-025",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-016",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-017",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-006",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-018",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-007",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-019",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-020",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-021",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-008",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-022",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-023",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-009",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-024",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-026",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-012",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-027",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-028",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GF-029",
+      "section": "4.2 Primary Document",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-DEL-014",
+      "section": "5.2 Delegation lifecycle",
+      "profiles": [
+        "delegated-authority"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-DEL-015",
+      "section": "5.2 Delegation lifecycle",
+      "profiles": [
+        "delegated-authority"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "first",
+      "firstWaveReason": "revocation",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AUTH-009",
+      "section": "5.5 Emergency authority",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RUN-012",
+      "section": "6.1 Runtime governance envelope",
+      "profiles": [
+        "runtime-governance"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RUN-014",
+      "section": "6.2 Decision outcomes",
+      "profiles": [
+        "runtime-governance"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RUN-013",
+      "section": "6.3 Decision receipt",
+      "profiles": [
+        "runtime-governance"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RUN-010",
+      "section": "6.4 Ongoing evaluation",
+      "profiles": [
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "first",
+      "firstWaveReason": "time-and-replay",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RUN-011",
+      "section": "6.4 Ongoing evaluation",
+      "profiles": [
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "first",
+      "firstWaveReason": "time-and-replay",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-027",
+      "section": "7.3 Task-bound authority",
+      "profiles": [
+        "agentic-systems",
+        "high-impact-systems"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "first",
+      "firstWaveReason": "agent-data-and-state",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-010",
+      "section": "7.4 Planning and policy evaluation",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-011",
+      "section": "7.5 Redelegation and sub-agents",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-012",
+      "section": "7.5 Redelegation and sub-agents",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-016",
+      "section": "7.6 Multi-agent coordination",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-017",
+      "section": "7.7 Tool governance",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-018",
+      "section": "7.7 Tool governance",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-023",
+      "section": "7.7 Tool governance",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "first",
+      "firstWaveReason": "agent-data-and-state",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-024",
+      "section": "7.7 Tool governance",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "first",
+      "firstWaveReason": "agent-data-and-state",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-025",
+      "section": "7.7 Tool governance",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "first",
+      "firstWaveReason": "agent-data-and-state",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-021",
+      "section": "7.9 Agent suspension and termination",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-AGT-022",
+      "section": "7.9 Agent suspension and termination",
+      "profiles": [
+        "agentic-systems"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GRAPH-001",
+      "section": "8.1 Trust graph",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GRAPH-002",
+      "section": "8.1 Trust graph",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GRAPH-011",
+      "section": "8.2 Node classes",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GRAPH-010",
+      "section": "8.3 Edge classes",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GRAPH-006",
+      "section": "8.5 Graph traversal",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-REG-002",
+      "section": "8.7 Registry governance",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-REG-003",
+      "section": "8.7 Registry governance",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-REG-004",
+      "section": "8.7 Registry governance",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-REG-006",
+      "section": "8.8 Registry federation and recognition",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-GRAPH-012",
+      "section": "8.9 Graph security",
+      "profiles": [
+        "trust-graph"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-ASSUR-012",
+      "section": "9.1 Assurance forms",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-ASSUR-013",
+      "section": "9.2 Assurance providers",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RISK-004",
+      "section": "10.1 Risk model",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RISK-005",
+      "section": "10.1 Risk model",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RISK-001",
+      "section": "10.1 Risk model",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-SAFE-004",
+      "section": "10.4 Safety controls",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RISK-003",
+      "section": "10.4 Safety controls",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RED-009",
+      "section": "11.2 Notice and explanation",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "first",
+      "firstWaveReason": "privacy-and-redress",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-RED-010",
+      "section": "11.2 Notice and explanation",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-020",
+      "section": "12. Controlled documents",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-001",
+      "section": "12.1 Glossary",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-002",
+      "section": "12.2 Governance and institutional requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-003",
+      "section": "12.3 Risk, safety and impact requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-004",
+      "section": "12.4 Authority and delegation requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-005",
+      "section": "12.5 Agent lifecycle and operational control",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-006",
+      "section": "12.6 Business and market-integrity requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-007",
+      "section": "12.7 Technical interoperability requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-008",
+      "section": "12.8 Information trust requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-009",
+      "section": "12.9 Evidence, provenance and traceability requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-010",
+      "section": "12.10 Trust graph and recognition requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-011",
+      "section": "12.11 Registry and discovery requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-012",
+      "section": "12.12 Trust assurance and certification requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-013",
+      "section": "12.13 Continuous assurance and observability requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-014",
+      "section": "12.14 Human oversight and intervention requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-015",
+      "section": "12.15 Inclusion, equitability and accessibility requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-016",
+      "section": "12.16 Incident response, dispute and redress requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-017",
+      "section": "12.17 Legal agreements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-018",
+      "section": "12.18 Cross-framework interoperability and conflict requirements",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CDOC-019",
+      "section": "12.19 Machine-actionable governance artifacts",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-MAG-006",
+      "section": "13. Machine-actionable governance package",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-MAG-001",
+      "section": "13. Machine-actionable governance package",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-MAG-002",
+      "section": "13. Machine-actionable governance package",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-MAG-003",
+      "section": "13. Machine-actionable governance package",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-MAG-004",
+      "section": "13. Machine-actionable governance package",
+      "profiles": [
+        "machine-actionable-governance"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CONF-007",
+      "section": "15.2 Conformance claim",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "first",
+      "firstWaveReason": "outcome-and-claim",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CONF-010",
+      "section": "15.4 Exceptions and compensating controls",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CONF-008",
+      "section": "15.6 Conformance evidence levels",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-CONF-009",
+      "section": "15.6 Conformance evidence levels",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-SEC-003",
+      "section": "16. Security, privacy and resilience considerations",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-PRIV-001",
+      "section": "16. Security, privacy and resilience considerations",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-PRIV-002",
+      "section": "16. Security, privacy and resilience considerations",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-PRIV-003",
+      "section": "16. Security, privacy and resilience considerations",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "first",
+      "firstWaveReason": "privacy-and-redress",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-PRIV-004",
+      "section": "16. Security, privacy and resilience considerations",
+      "profiles": [
+        "foundation",
+        "high-impact-systems"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "first",
+      "firstWaveReason": "privacy-and-redress",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-PRIV-005",
+      "section": "16. Security, privacy and resilience considerations",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "first",
+      "firstWaveReason": "privacy-and-redress",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-LIFE-006",
+      "section": "17.3 Governance artifact lifecycles",
+      "profiles": [
+        "delegated-authority",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "first",
+      "firstWaveReason": "revocation",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-OUT-001",
+      "section": "17.6 Decision outcomes and receipts",
+      "profiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-OUT-002",
+      "section": "17.6 Decision outcomes and receipts",
+      "profiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "first",
+      "firstWaveReason": "outcome-and-claim",
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-OUT-003",
+      "section": "17.6 Decision outcomes and receipts",
+      "profiles": [
+        "agentic-systems",
+        "foundation",
+        "high-impact-systems",
+        "machine-actionable-governance",
+        "runtime-governance"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-SAFE-001",
+      "section": "17.7 Privacy, safety and affected-party protections",
+      "profiles": [
+        "agentic-systems",
+        "high-impact-systems",
+        "runtime-governance"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-APR-002",
+      "section": "17.7 Privacy, safety and affected-party protections",
+      "profiles": [
+        "high-impact-systems"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-APR-003",
+      "section": "17.7 Privacy, safety and affected-party protections",
+      "profiles": [
+        "high-impact-systems"
+      ],
+      "testability": "behavioural-testable",
+      "evidenceRoute": "raw-consumer-positive-negative-boundary",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-SYS-001",
+      "section": "17.7 Privacy, safety and affected-party protections",
+      "profiles": [
+        "high-impact-systems"
+      ],
+      "testability": "structural-testable",
+      "evidenceRoute": "final-artifact-schema-and-document-content",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-DIV-001",
+      "section": "18. Artifact precedence and candidate invariants",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-INV-001",
+      "section": "18. Artifact precedence and candidate invariants",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-INV-002",
+      "section": "18. Artifact precedence and candidate invariants",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-INV-003",
+      "section": "18. Artifact precedence and candidate invariants",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-INV-004",
+      "section": "18. Artifact precedence and candidate invariants",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-INV-005",
+      "section": "18. Artifact precedence and candidate invariants",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-INV-006",
+      "section": "18. Artifact precedence and candidate invariants",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-INV-007",
+      "section": "18. Artifact precedence and candidate invariants",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    },
+    {
+      "id": "GAAM-INV-008",
+      "section": "18. Artifact precedence and candidate invariants",
+      "profiles": [
+        "foundation"
+      ],
+      "testability": "mixed",
+      "evidenceRoute": "structural-plus-contextual-consumer-and-review",
+      "reviewWave": "unassessed",
+      "firstWaveReason": null,
+      "disposition": "unresolved",
+      "requirementSpecificallyVerified": false
+    }
+  ]
+}
