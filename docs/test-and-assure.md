@@ -19,4 +19,11 @@ Use this route to answer four questions: **what is required, what is tested, wha
 - [Assurance and Governance Tracking](assurance-and-governance-tracking.md)
 - [Validation Report](../VALIDATION_REPORT.md)
 
+## Requirement-to-evidence reading path
+
+1. Identify the applicable `GAAM-...` requirement in the [normative specification](../specification/) and the selected [profile](../profiles/).
+2. Find the requirement in the [traceability matrix](../matrices/requirement-assurance-traceability.csv). A test ID is a reference, not a verification verdict.
+3. Review [requirement evidence dispositions](requirement-evidence-dispositions.md), actual fixtures and [implementation reports](../implementation-reports/). Distinguish structural checks, runtime behavior, organizational process and independent observation.
+4. Record absent, stale, contradictory or out-of-scope evidence as **unestablished**, not PASS. Check negative cases, effective-time authority, revocation and external effects when applicable.
+
 Repository validation demonstrates repeatable checks; it is not certification or independent assessment.
