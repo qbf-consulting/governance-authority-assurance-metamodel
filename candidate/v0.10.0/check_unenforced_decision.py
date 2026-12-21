@@ -39,6 +39,8 @@ def check(payload):
         authority_end = instant(authority["effectiveUntil"])
     except (KeyError, TypeError, ValueError, AttributeError):
         return result(False, "UNBOUNDED_OR_INVALID_TIME")
+    if not (authority_start <= decision < authority_end):
+        return result(False, "AUTHORITY_NOT_VALID_AT_DECISION")
     if not (decision <= at < valid_until and authority_start <= at < authority_end):
         return result(False, "EXPIRED_AT_ENFORCEMENT")
     if observed > at or (at - observed).total_seconds() > maximum or observed < decision:

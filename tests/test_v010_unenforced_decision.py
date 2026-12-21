@@ -95,6 +95,22 @@ def test_valid_observation_at_boundary_and_nonadmitting_outcome():
     assert module.check(good)["reason"] == "NON_ADMITTING_OUTCOME"
 
 
+def test_authority_must_cover_decision_as_well_as_enforcement_at_cli():
+    for start, expected in (
+        ("2026-12-10T12:10:01Z", "AUTHORITY_NOT_VALID_AT_DECISION"),
+        ("2026-12-10T12:10:00Z", "CURRENT_STATE_STRUCTURALLY_CONSISTENT"),
+        ("2026-12-10T12:09:59Z", "CURRENT_STATE_STRUCTURALLY_CONSISTENT"),
+    ):
+        case = sample()
+        case["currentAuthority"]["effectiveFrom"] = start
+        run = subprocess.run([sys.executable, str(BASE / "check_unenforced_decision.py")],
+                             input=json.dumps(case), text=True, capture_output=True, check=True)
+        result = json.loads(run.stdout)
+        assert result["reason"] == expected
+        assert result["unenforcedDecisionConsistent"] is (expected == "CURRENT_STATE_STRUCTURALLY_CONSISTENT")
+        assert result["assessmentState"] == "unverified-current-status-and-receipt-only"
+
+
 def test_versioned_outcome_tokens_keep_admission_boundary():
     vocabulary = json.loads((BASE / "vocabularies/decision-outcomes.json").read_text())
     locally_consistent = {"permit"}
