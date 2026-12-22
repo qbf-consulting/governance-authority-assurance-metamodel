@@ -1,0 +1,18 @@
+---
+title: "GAAM v0.10.0 privacy and redress evidence review"
+nav_exclude: true
+artifact_type: "Author-side requirement evidence review"
+normative_status: "Candidate; no conformance disposition"
+---
+# GAAM v0.10.0 privacy and redress evidence review
+
+This first-wave review examines GAAM-PRIV-003–005 and GAAM-RED-009 against the [R25 disposition](privacy-disposition.md), the candidate receipt schema and the receipt-consuming example CLI. The subjects are repository fixtures and a partial structural comparator, not an actual disclosure, harm dataset or affected-party interaction. No operational or independent privacy conclusion follows from their schema validity.
+
+| Requirement | Observed result and judgment | Needed for satisfaction |
+|---|---|---|
+| GAAM-PRIV-003 | Two schema-valid receipt views with different person labels and relying contexts retain shared evidence and effect/time fields; the same stable person label is also schema-valid. **Unresolved.** This is a linkability counterexample, not proof of actual disclosure or of the necessity of cross-context correlation. | Governed disclosure transformations exercised in at least two contexts, inspected as *disclosed* views for indirect linkability; where correlation is necessary, recorded purpose, exception authority and bounded access, with negative cases for unauthorized reuse. |
+| GAAM-PRIV-004 | No aggregated harm dataset, aggregation consumer, declared retention/access control, or individual-linkage justification is exercised by the candidate receipt CLIs. **Unresolved.** A receipt is not a cohort report. | A purpose-bound harm-detection path using data no more identifying than necessary, tested access and retention, and a documented basis and access boundary for individual linkage when needed for detection or remedy. |
+| GAAM-PRIV-005 | A schema-valid receipt accepts a digest-shaped free-text `redactions` marker; the real unenforced-decision CLI returns structural consistency without any committed-byte convention, salt, integrity binding or reveal proof. **Unresolved.** This deliberately does not assert that a commitment is always required: the SHOULD applies when an authorised reviewer needs later verification; the MUST defines prerequisites before *claiming* verification. | For a case requiring later verification, a defined byte encoding and salt lifecycle, bound issuer-authenticated integrity, and an authorised reveal that verifies the hidden value; negative cases for substitution, reuse and incorrect salt. Where no verification is needed, record why the SHOULD is inapplicable. |
+| GAAM-RED-009 | The same structurally positive receipt has no `reviewRoute`; neither receipt-consuming CLI constructs or delivers an affected-party explanation view. Raw `policy` and `reasonCodes` fields cannot by themselves show the affected party obtained understandable policy, reason and route with other persons' confidentiality protected. **Unresolved.** | An affected-party request and delivered explanation view linked to the correct decision, containing usable reason, applicable policy and review route, with an access-denied other-party case and a confidentiality-preserving route under GAAM-RUN-006. |
+
+Run `python -m pytest -q tests/test_v010_privacy_disclosure_boundary.py tests/test_v010_redress.py` and `python scripts/validate.py`. The candidate's `not-started` independent privacy review remains accurate. These are author-side judgments about bounded fixtures; they review four priority IDs without changing their `not-established` catalogue states or the 129 unresolved triage entries. A passing CLI result cannot be composed into privacy, redress or receipt-commitment conformance.
