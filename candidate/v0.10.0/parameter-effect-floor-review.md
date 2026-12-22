@@ -1,0 +1,16 @@
+---
+title: "GAAM v0.10.0 parameter and effect floor evidence review"
+nav_exclude: true
+artifact_type: "Author-side requirement evidence review"
+normative_status: "Candidate; no conformance disposition"
+---
+# GAAM v0.10.0 parameter and effect floor evidence review
+
+This reviews GAAM-GF-030 and GAAM-EFF-003 in the [first evidence-triage wave](evidence-triage.md). The subject is the candidate `declared-parameters.schema.json` and the `validate_package.py` CLI on repository examples, not an authenticated framework package or a live effect inventory. The old v0.9.0 schemas, claims and behavioural vectors are unchanged.
+
+| ID | Executed observation and judgment | Still needed |
+|---|---|---|
+| GAAM-GF-030 | A digest-matching package previously returned `structurallyConsistent: true` with `maxStatusAge: 30` and a `GAAM-RUN-011` requirement-specific value of `999999` accompanied by a rule to use it. The candidate schema now rejects requirement-specific entries for every ID mapped to a named effect-class parameter in the versioned [parameter vocabulary](vocabularies/declared-parameters.json). The package CLI rejects the conflicting value **and** a same-value entry whose free-text assessment rule could change the meaning; a non-overlapping GAAM-EVID-002 supplement still passes. The test checks the schema's barred IDs against the vocabulary to catch drift. This closes one structural override route, not the full requirement. | A framework's legitimate effect-class thresholds, Primary Document path for Foundation-only claims, assessment-rule adequacy, authentic publisher and actual runtime use. Unknown prose semantics cannot be certified by a schema. |
+| GAAM-EFF-003 | With a matching digest, the package CLI still returns `structurallyConsistent: true` when the example class is renamed `payment-as-message` and marked `ordinary`. This is an intentional false-success demonstration **if** that structural result is misread as evidence that a framework has classified transfers of value as consequential. A package class label contains no authoritative inventory of all governed effects or proof of the real-world effect behind that label. | A framework effect inventory, a reasoned mapping from actual operations to the five mandatory consequential categories, renamed/split-operation counterexamples, and review of omissions and additional categories. The candidate intake must not be described as making that judgment. |
+
+Reproduce with `python -m pytest -q tests/test_v010_declared_parameters.py tests/test_v010_package.py`, `python scripts/validate.py` and `python scripts/stage_v010_schemas.py --output <new-empty-directory>`. The schema change affects **candidate** declarations only. Migrating a draft declaration that placed a named parameter's mapped requirement ID under `requirementParameters` requires removing that duplicate and expressing its value solely in the named `parameters` field; a different qualitative duty needs a governed, non-conflicting representation. The two IDs remain `not-established` in candidate traceability and `unresolved` in the 129-ID triage until their full framework obligations have evidence. This author-side correction is not independent implementation or promotion approval.
