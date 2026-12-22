@@ -32,6 +32,9 @@
     "reasonCodes": [
       "AUTHORIZED"
     ],
+    "materialDataInputs": [
+      {"ref": "purpose-scoped-input-1", "purpose": "payment-amount"}
+    ],
     "statusChecks": [
       {
         "source": "a1",
