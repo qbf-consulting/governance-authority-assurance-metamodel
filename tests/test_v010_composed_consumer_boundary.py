@@ -62,3 +62,28 @@ def test_no_clock_skew_input_makes_near_expiry_structural_positive_only():
     exact_end = cli("check_unenforced_decision.py", current)
     assert exact_end["unenforcedDecisionConsistent"] is False
     assert exact_end["reason"] == "EXPIRED_AT_ENFORCEMENT"
+
+
+def test_descendant_propagation_and_unenforced_receipt_after_parent_revocation():
+    path = json.loads((BASE / "examples/authority-path.json").read_text())
+    current = json.loads((BASE / "examples/unenforced-decision.json").read_text())
+    effect = json.loads((BASE / "examples/effect-binding.json").read_text())
+    path["at"] = current["at"]
+    for propagation in ("immediate", "explicit-review",
+                        {"mode": "bounded-delay", "maxDelaySeconds": 60}):
+        case = copy.deepcopy(path)
+        case["delegation"]["propagation"] = propagation
+        assert cli("evaluate_authority_path.py", case)["partialPathConsistent"] is True
+        case["authority"]["status"] = "revoked"
+        # A stale active child record does not restore the revoked parent.
+        assert case["delegation"]["status"] == "active"
+        assert cli("evaluate_authority_path.py", case)["reason"] == "INACTIVE_AUTHORITY"
+        current["currentAuthority"] = copy.deepcopy(case["authority"])
+        assert cli("check_unenforced_decision.py", current)["reason"] == "AUTHORITY_NO_LONGER_ACTIVE"
+        # Effect matching alone cannot observe the changed parent or pending review.
+        assert cli("check_effect_binding.py", effect)["effectBindingConsistent"] is True
+    # An asserted exception in an extension cannot override either consumer's state gate.
+    case["delegation"]["extensions"] = {"https://example.org/reviewException": True}
+    current["receipt"]["extensions"] = {"https://example.org/reviewException": True}
+    assert cli("evaluate_authority_path.py", case)["partialPathConsistent"] is False
+    assert cli("check_unenforced_decision.py", current)["unenforcedDecisionConsistent"] is False

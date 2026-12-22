@@ -24,6 +24,8 @@ The [evidence-gap triage](evidence-triage.md) routes all 129 unreferenced testab
 
 The [time and replay scenario pack](time-replay-scenarios.json) records exact partial CLI observations for six first-wave requirement IDs, including positive-looking results when skew, source authenticity or one-use consumption is not established. Run `python -m pytest -q tests/test_v010_time_replay_scenarios.py` to reproduce them. The [evidence review](time-replay-evidence-review.md) separates these observations from framework conformance and the remaining release decision.
 
+The [revocation evidence review](revocation-evidence-review.md) exercises the delegated-parent and unenforced-receipt paths together for `immediate`, `explicit-review` and `bounded-delay` propagation. Its negative cases reject a supplied revoked parent; effect matching remains a structural positive without current-state evidence. Neither reviewed requirement has conformance evidence or a promotion disposition.
+
 The [agent data and state review](agent-data-state-evidence-review.md) records four more first-wave ID judgments. The general candidate receipt schema can carry optional purpose-labelled references to material data-channel inputs without embedding source content; real consumers still cannot prove which inputs influenced an agent effect, whether the decision point was governed or whether an asserted agent-state digest is authentic.
 
 The [requirement overlap register](requirement-aliases.json) distinguishes exact restatements from complementary duties. A shared topic does not permit a profile claimant to omit an independently applicable obligation.
