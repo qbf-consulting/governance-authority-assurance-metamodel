@@ -61,6 +61,21 @@ def test_duplicate_class_unknown_requirement_and_unknown_parameter_fail():
     assert module.assess(bad)
 
 
+def test_named_parameter_requirement_ids_cannot_be_redeclared():
+    schema = json.loads((BASE / "schemas/declared-parameters.schema.json").read_text())
+    vocabulary = json.loads((BASE / "vocabularies/declared-parameters.json").read_text())
+    forbidden = schema["properties"]["effectClasses"]["items"]["properties"]["requirementParameters"]["propertyNames"]["allOf"][1]["not"]["enum"]
+    mapped = {rid for parameter in vocabulary["parameters"] for rid in parameter["usedBy"]}
+    assert len(forbidden) == len(set(forbidden))
+    assert set(forbidden) == mapped
+    for rid in mapped:
+        bad = example()
+        bad["effectClasses"][0]["requirementParameters"][rid] = {
+            "value": "override", "assessmentRule": "Use the override."}
+        assert module.assess(bad)
+    assert module.assess(example()) == []  # EVID-002 is not an alias.
+
+
 def test_declaration_identity_and_ambiguous_json_fail_at_standalone_cli(tmp_path):
     base = example()
     assert len({base["gaamVersion"], base["frameworkVersion"], base["declarationVersion"]}) == 3

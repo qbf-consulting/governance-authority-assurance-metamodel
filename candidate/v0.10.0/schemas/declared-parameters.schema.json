@@ -32,7 +32,16 @@
             }
           },
           "requirementParameters": {
-            "type": "object", "propertyNames": {"pattern": "^GAAM-[A-Z]+-[0-9]{3}$"},
+            "type": "object", "propertyNames": {
+              "allOf": [
+                {"pattern": "^GAAM-[A-Z]+-[0-9]{3}$"},
+                {"not": {"enum": [
+                  "GAAM-AGT-002", "GAAM-DEL-011", "GAAM-EVID-003", "GAAM-OUT-003",
+                  "GAAM-RED-006", "GAAM-RUN-002", "GAAM-RUN-003", "GAAM-RUN-005",
+                  "GAAM-RUN-011", "GAAM-TIME-004"
+                ]}}
+              ]
+            },
             "additionalProperties": {
               "type": "object", "additionalProperties": false,
               "required": ["value", "assessmentRule"],
