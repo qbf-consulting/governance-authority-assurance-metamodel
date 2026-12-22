@@ -1,5 +1,6 @@
 """Claim bundle checks reject unrelated, stale and substituted dependencies."""
 import json
+import copy
 import shutil
 import subprocess
 import sys
@@ -149,6 +150,31 @@ def test_complete_mapping_still_does_not_prove_requirement_evidence():
     data["claim"]["evidence"] = ["unverified-pointer"]
     # The comparator checks declared coverage and links, not the truth of evidence.
     assert evaluate(data)["structurallyConsistent"] is True
+
+
+def test_structural_claim_and_outcome_do_not_compose_into_effect_admission():
+    data = bundle()
+    data["dependencies"]["framework-claim1"]["issuedBy"] = "untrusted-issuer"
+    data["dependencies"]["framework-claim1"]["evidence"] = ["fabricated-pointer"]
+    assert evaluate(data) == {"structurallyConsistent": True, "errors": []}
+    sample = json.loads((CLI.parent / "examples/effect-binding.json").read_text())
+    for outcome, conditions, reason in (
+        ("deny", [], "NON_ADMITTING_OUTCOME"),
+        ("permit-with-conditions", ["approval-required"], "CONDITIONS_NOT_EVALUATED"),
+        ("restrict", [], "RESTRICTION_NOT_EVALUATED"),
+    ):
+        effect = copy.deepcopy(sample)
+        effect["receipt"].update(outcome=outcome, conditions=conditions)
+        run = subprocess.run([sys.executable, str(CLI.parent / "check_effect_binding.py")],
+                             input=json.dumps(effect), text=True, capture_output=True, check=True)
+        result = json.loads(run.stdout)
+        assert result["effectBindingConsistent"] is False
+        assert result["reason"] == reason
+    # A forged active claim and an unconditional matching receipt remain structurally positive.
+    run = subprocess.run([sys.executable, str(CLI.parent / "check_effect_binding.py")],
+                         input=json.dumps(sample), text=True, capture_output=True, check=True)
+    assert json.loads(run.stdout)["effectBindingConsistent"] is True
+    assert json.loads(run.stdout)["assessmentState"] == "unverified-receipt-and-replay-only"
 
 
 def test_declared_dependency_level_bounds_claim_level_at_cli():
