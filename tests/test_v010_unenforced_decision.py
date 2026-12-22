@@ -61,6 +61,39 @@ def test_receipt_can_carry_run013_context_without_making_it_authoritative():
     assert module.check(forged)["assessmentState"] == "unverified-current-status-and-receipt-only"
 
 
+def test_agent_material_data_input_refs_are_structural_only_at_real_clis():
+    base = sample()
+    base["receipt"]["materialDataInputs"] = [
+        {"ref": "purpose-scoped-input-1", "purpose": "payment-amount"}]
+    for cli_name, key in (("check_unenforced_decision.py", "unenforcedDecisionConsistent"),
+                          ("check_effect_binding.py", "effectBindingConsistent")):
+        if cli_name == "check_effect_binding.py":
+            effect = json.loads((BASE / "examples/effect-binding.json").read_text())
+            effect["receipt"]["materialDataInputs"] = base["receipt"]["materialDataInputs"]
+            payload = effect
+        else:
+            payload = base
+        def invoke(value):
+            run = subprocess.run([sys.executable, str(BASE / cli_name)],
+                                 input=json.dumps(value), text=True, capture_output=True, check=True)
+            return json.loads(run.stdout)
+        result = invoke(payload)
+        assert result[key] is True
+        assert result["assessmentState"].startswith("unverified-")
+        for bad_ref in ({"ref": "purpose-scoped-input-1", "purpose": "payment-amount",
+                         "content": "confidential source text"},
+                        {"ref": "purpose-scoped-input-1"}):
+            bad = copy.deepcopy(payload)
+            bad["receipt"]["materialDataInputs"] = [bad_ref]
+            assert invoke(bad)[key] is False
+        omitted = copy.deepcopy(payload)
+        del omitted["receipt"]["materialDataInputs"]
+        assert invoke(omitted)[key] is True  # Actor kind and materiality are not established.
+        forged = copy.deepcopy(payload)
+        forged["receipt"]["materialDataInputs"][0]["ref"] = "fabricated-reference"
+        assert invoke(forged)[key] is True  # Reference authenticity is outside these CLIs.
+
+
 def test_revoked_or_suspended_authority_does_not_use_old_receipt():
     for status in ("revoked", "suspended", "expired"):
         bad = sample()

@@ -1,0 +1,18 @@
+---
+title: "GAAM v0.10.0 agent data and state evidence review"
+nav_exclude: true
+artifact_type: "Author-side requirement evidence review"
+normative_status: "Candidate; no conformance disposition"
+---
+# GAAM v0.10.0 agent data and state evidence review
+
+This reviews the four agent IDs in the [first evidence-triage wave](evidence-triage.md) against the candidate schemas and executable examples. The subject is the versioned draft's partial agent-binding, receipt and effect comparators, not a deployed agent, governed decision point or authenticated issuer. Historical 0.9 artifacts keep their existing meaning.
+
+| Requirement | Actual observation and judgment | Evidence still needed |
+|---|---|---|
+| GAAM-AGT-023 | The candidate agent-binding comparator accepts supplied delegation and identity artifacts; it has no data-channel input or issuer-authentication path. The existing forged-matching-state test remains structurally positive when `modelVersion` changes without recomputing the asserted digest. **Unresolved.** A data-channel assertion could still be mistaken for authority by a downstream consumer; no prompt-injection resistance is established. | A governed consumer that separates untrusted tool/retrieval/peer content from policy and authority, validates embedded authority independently, and rejects an injected task or grant change despite plausible formatting. |
+| GAAM-AGT-024 | `runtime-envelope.schema.json` requires a `decisionPoint` string, but neither it nor the partial receipt/effect CLIs authenticates that point or produces an admission verdict. **Unresolved.** A label or free-text agent reasoning cannot establish an actual governed decision. | An agent proposal crossing a decision-point boundary with source-bound authority, policy and status, plus a negative case where only free-text reasoning says to admit. |
+| GAAM-AGT-025 | The draft receipt schema now accepts optional `materialDataInputs` entries with `ref` and `purpose`, and rejects an embedded `content` property or a missing purpose. Both real receipt-consuming CLIs accept a valid reference and retain their `unverified-*` assessment state. Omission also remains structurally valid because the schema has no trustworthy actor-kind or material-influence evidence. **Partial carriage only; unresolved.** | A governed agent-initiated receipt that records all materially influential input references, verifies purpose-bound resolution/access and minimisation, and rejects a material omitted input or confidential source disclosure. A fabricated `ref` is not proof of influence. |
+| GAAM-AGT-027 | `check_agent_binding.py` rejects a supplied changed state digest, inactive delegation or identity, and identity mismatch. It accepts a forged matching digest-shaped assertion with an untrusted `modelVersion` change. **Partial comparison; unresolved.** | Defined state projection, independently recomputed and source-authenticated digest, material-change detection, suspension and reauthorisation evidence at the actual consequential-effect consumer. |
+
+Run `python -m pytest -q tests/test_v010_agent_binding.py tests/test_v010_unenforced_decision.py tests/test_v010_effect_binding.py` and `python scripts/validate.py`. The optional receipt field closes a structural inability to carry purpose-labelled references; it cannot enforce the conditional completeness and confidentiality duty. No candidate comparator is promoted into an authorization service. All four IDs remain `not-established` in the generated traceability catalogue and `unresolved` in the 129-ID triage. Final-source promotion must judge their material implementation, threat and affected-party evidence independently of this author-side review.
