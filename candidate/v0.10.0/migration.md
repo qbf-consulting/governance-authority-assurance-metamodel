@@ -63,7 +63,7 @@ Maintain v0.9.0 evaluation for historical claims while piloting v0.10.0 on isola
 
 ## Not ready for operational migration
 
-The candidate has a complete family inventory but lacks full schema/text parity and consumer migration, an authenticated decision-receipt verification and atomic replay contract, a full scope algebra, live authority/status integration, requirement-specific tests for the [reported gaps](requirement-traceability.json), threat/privacy disposition, and final publication evidence. These are dependencies, not approvals being withheld. [Review #135](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135) remains the tracking record.
+The candidate has a complete family inventory and an author-side sixteen-family structural audit, but lacks final accepted schema/text parity and consumer migration, an authenticated decision-receipt verification and atomic replay contract, a full scope algebra, live authority/status integration, requirement-specific tests for the [reported gaps](requirement-traceability.json), threat/privacy disposition, and final publication evidence. These are dependencies, not approvals being withheld. [Review #135](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135) remains the tracking record.
 
 ## Emergency review and high-impact notice
 

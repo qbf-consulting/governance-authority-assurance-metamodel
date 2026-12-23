@@ -19,7 +19,7 @@ On main `d5c78de`, PRs #173–#178 have merged. Their candidate author-side chan
 | Item 1 gate | State at this checkpoint | Remaining proof or decision |
 |---|---|---|
 | Agent delegation and candidate consumers | Candidate rules and structural negative paths implemented | Canonical state projection, authenticated current state and operational reauthorisation are unverified. |
-| Canonical schema/text parity | Family inventory and specific receipt/package discrepancies corrected | Field-by-field audit of all families, examples and semantic obligations remains open. |
+| Canonical schema/text parity | Sixteen-family author-side structural audit maps enumerated obligations, conditional branches and tested limits; a deeper claim-family field audit exists. Specific receipt/package discrepancies were corrected. | Field-level review of the other families, final examples, cross-artifact consumer semantics and final-source acceptance remain open. |
 | Extensions and identifiers | Override attempts rejected in five tested candidate consumer paths; distinct QBF-host candidate schema IDs exist | Authenticate extension ownership/activation, extend consumer coverage, publish and resolve final IDs, disposition the unregistered `urn:gaam:` usage and historical resolver risk. |
 | Profiles, parameters and precedence | Claim list/target/dependency checks and declared parameter intake exist | Verify conditional applicability, threshold legitimacy, actual runtime use, final ID migration and cross-artifact precedence. |
 

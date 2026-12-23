@@ -83,5 +83,5 @@
       "disposition": "Candidate-only structural correction; historical authority records retain their original validation contract. Interval order and current authority remain separate evaluation duties."
     }
   ],
-  "remaining": "All thirteen historical canonical artifact families have distinct candidate schema files, and draft parameter, evidence-manifest and implementation-report schemas exist. A separate author-side audit traces GAAM-CONF-007 fields for the conformance-claim family; this register and that bounded audit do not establish parity for the complete set. Other family audits, semantic validation, consumer integration and authenticated evidence remain open."
+  "remaining": "All thirteen historical canonical artifact families have distinct candidate schema files, and draft parameter, evidence-manifest and implementation-report schemas exist. An author-side structural audit maps all sixteen candidate families to enumerated obligations, conditional branches, cited tests and semantic limits; a separate deeper audit traces GAAM-CONF-007 fields for the claim family. This divergence register is not exhaustive and neither audit establishes final accepted parity. Field-level review of the other families, cross-artifact consumer validation and authenticated evidence remain open."
 }
