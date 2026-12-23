@@ -2,11 +2,12 @@
   "sourceEdition": "0.9.0",
   "candidateEdition": "0.10.0",
   "status": "candidate-identifier-and-profile-crosswalk",
-  "rule": "A retained ID is not an unchanged profile obligation or transferable claim. Reassess wording, context, evidence and dependencies; candidate IDs are not claimable until promotion.",
+  "rule": "A retained ID is not an unchanged profile obligation or transferable claim. wordingChanged compares the exact requirement paragraphs, not semantic equivalence; reassess wording, context, evidence and dependencies. Candidate IDs are not claimable until promotion.",
   "counts": {
     "retained": 190,
     "added": 91,
-    "removed": 0
+    "removed": 0,
+    "retainedWordingChanged": 13
   },
   "requirements": [
     {
@@ -98,7 +99,9 @@
       "candidateProfiles": [
         "agentic-systems",
         "high-impact-systems"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "Agent authority **SHOULD** be bound to a task, purpose or effect class wherever practical."
     },
     {
       "id": "GAAM-AGT-007",
@@ -109,7 +112,9 @@
       "candidateProfiles": [
         "agentic-systems",
         "high-impact-systems"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "Tool access **SHOULD** be limited to what is necessary for the authorised task."
     },
     {
       "id": "GAAM-AGT-008",
@@ -302,7 +307,9 @@
       ],
       "candidateProfiles": [
         "high-impact-systems"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "A consequential effect **MUST** identify affected-party notice, explanation, challenge, review and remedy arrangements proportionate to the effect."
     },
     {
       "id": "GAAM-APR-002",
@@ -350,7 +357,9 @@
         "delegated-authority",
         "foundation",
         "machine-actionable-governance"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "An authority record **MUST** distinguish permissions, prohibitions, obligations and constraints."
     },
     {
       "id": "GAAM-ART-003",
@@ -658,7 +667,9 @@
       "candidateProfiles": [
         "delegated-authority",
         "foundation"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "Emergency authority **MUST** be narrowly scoped, time-limited, attributable, reviewable and subject to post-event accountability."
     },
     {
       "id": "GAAM-AUTH-009",
@@ -1062,7 +1073,9 @@
       "candidateProfiles": [
         "agentic-systems",
         "delegated-authority"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "A delegation **MUST** identify the delegator, delegate, delegated authority, effective period and termination conditions."
     },
     {
       "id": "GAAM-DEL-002",
@@ -1345,7 +1358,9 @@
       "sourceProfiles": [],
       "candidateProfiles": [
         "foundation"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "The framework **MUST** identify its official language or languages and SHOULD use BCP 47 language tags."
     },
     {
       "id": "GAAM-GF-005",
@@ -1867,7 +1882,9 @@
       "sourceProfiles": [],
       "candidateProfiles": [
         "machine-actionable-governance"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "The package **MUST** identify its version, effective period, status and integrity mechanism."
     },
     {
       "id": "GAAM-MAG-003",
@@ -2005,7 +2022,9 @@
         "high-impact-systems",
         "machine-actionable-governance",
         "runtime-governance"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "A decision receipt for a consequential effect **MUST** identify the decision, applicable authority, policy, evidence references, assurance references, outcome, conditions, decision time, enforcement point and accountable party."
     },
     {
       "id": "GAAM-PCOMP-001",
@@ -2130,7 +2149,9 @@
       "sourceProfiles": [],
       "candidateProfiles": [
         "foundation"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "A profile claim **MUST** identify the specification version, profile version, applicable conformance targets, exclusions and evidence location."
     },
     {
       "id": "GAAM-PROF-002",
@@ -2170,7 +2191,9 @@
       "sourceProfiles": [],
       "candidateProfiles": [
         "foundation"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "Affected parties **SHOULD** receive notice of consequential decisions where lawful and practicable."
     },
     {
       "id": "GAAM-RED-003",
@@ -2489,7 +2512,9 @@
       "candidateProfiles": [
         "agentic-systems",
         "runtime-governance"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "Each consequential effect **MUST** produce or reference a decision receipt proportionate to the effect’s risk and accountability requirements."
     },
     {
       "id": "GAAM-RUN-006",
@@ -2619,7 +2644,9 @@
         "agentic-systems",
         "high-impact-systems",
         "runtime-governance"
-      ]
+      ],
+      "wordingChanged": true,
+      "sourceWording": "Emergency authority **MUST** be time-bounded, purpose-bounded, attributable and subject to independent or otherwise conflict-controlled review."
     },
     {
       "id": "GAAM-SAFE-004",

@@ -20,11 +20,13 @@ def manifests(directory):
 
 def build():
     frozen = ROOT / "specification/governance-authority-assurance-metamodel.md"
-    old_ids = set(re.findall(r"\*\*(GAAM-[A-Z]+-\d+):\*\*", frozen.read_text()))
+    source_wording = dict(re.findall(r"^\*\*(GAAM-[A-Z]+-\d+):\*\*\s*(.*)$", frozen.read_text(), re.M))
+    old_ids = set(source_wording)
     old_profiles = manifests(ROOT / "profiles/manifests")
     new_profiles = manifests(ROOT / "candidate/v0.10.0/profiles/manifests")
     trace = json.loads((ROOT / "candidate/v0.10.0/requirement-traceability.json").read_text())
     new_ids = {row["id"] for row in trace["requirements"]}
+    candidate_wording = {row["id"]: row["wording"] for row in trace["requirements"]}
     if len(old_ids) != 190 or len(new_ids) != 281 or not old_ids <= new_ids or set(new_profiles) != new_ids:
         raise ValueError("source ID set, candidate ID set or candidate profile coverage changed")
     if not set(old_profiles) <= old_ids:
@@ -33,11 +35,14 @@ def build():
         "sourceEdition": "0.9.0",
         "candidateEdition": "0.10.0",
         "status": "candidate-identifier-and-profile-crosswalk",
-        "rule": "A retained ID is not an unchanged profile obligation or transferable claim. Reassess wording, context, evidence and dependencies; candidate IDs are not claimable until promotion.",
-        "counts": {"retained": len(old_ids), "added": len(new_ids - old_ids), "removed": len(old_ids - new_ids)},
+        "rule": "A retained ID is not an unchanged profile obligation or transferable claim. wordingChanged compares the exact requirement paragraphs, not semantic equivalence; reassess wording, context, evidence and dependencies. Candidate IDs are not claimable until promotion.",
+        "counts": {"retained": len(old_ids), "added": len(new_ids - old_ids), "removed": len(old_ids - new_ids),
+                   "retainedWordingChanged": sum(source_wording[rid] != candidate_wording[rid] for rid in old_ids)},
         "requirements": [
             {"id": rid, "mapping": "retained" if rid in old_ids else "added",
-             "sourceProfiles": old_profiles.get(rid, []), "candidateProfiles": new_profiles[rid]}
+             "sourceProfiles": old_profiles.get(rid, []), "candidateProfiles": new_profiles[rid],
+             **({"wordingChanged": True, "sourceWording": source_wording[rid]}
+                if rid in old_ids and source_wording[rid] != candidate_wording[rid] else {})}
             for rid in sorted(new_ids)
         ],
     }
@@ -53,7 +58,7 @@ def main():
             parser.error("requirement migration crosswalk differs from current sources")
     else:
         OUT.write_text(generated)
-    print("candidate requirement migration: 190 retained, 91 added, 0 removed")
+    print("candidate requirement migration: 190 retained, 91 added, 0 removed; retained wording changes recorded")
 
 
 if __name__ == "__main__":
