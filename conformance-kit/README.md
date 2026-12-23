@@ -12,6 +12,8 @@ nav_order: 4
 
 The portable kit helps implementations run GAAM's reference behavioural vectors without adopting repository-internal build logic. It is informative tooling: a passing result contributes test evidence but does not by itself establish conformance, production fitness or assessment independence.
 
+The [v0.10.0 adopter walkthrough](../candidate/v0.10.0/adopter-walkthrough.md) exercises **separate draft examples**; the current kit and report acceptance pipeline have not migrated to that edition. Do not submit candidate comparator positives as an authorization or v0.10 conformance result.
+
 ## Adapter protocol
 
 For each vector, the runner starts the configured adapter, writes the vector's `input` object as JSON to standard input, and expects a JSON object with one Boolean member:

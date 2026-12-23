@@ -9,6 +9,8 @@ nav_order: 1
 
 This exercise gives a first result using published GAAM artefacts. It **does not** constitute an independent implementation, runtime authorization service, or conformance claim.
 
+For the separate proposed v0.10.0 contracts and partial comparators, use the [candidate adopter walkthrough](../candidate/v0.10.0/adopter-walkthrough.md). Those CLIs are not the portable kit's current adapter or an enforcement point.
+
 ## Run existing delegation vectors
 
 From a fresh checkout, install dependencies and invoke the portable vector runner against GAAM's *reference adapter*:
