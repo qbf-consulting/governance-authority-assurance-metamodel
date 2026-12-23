@@ -12,6 +12,20 @@ At the transition, the first release of a v0.10.0 normative edition will also be
 
 The [exact requirement and profile crosswalk](requirement-migration.json) maps every candidate ID to its 0.9.0 source-profile membership, if any, and its v0.10.0 candidate-profile membership. Its generated check retains 190 IDs, adds 91 and removes none. A retained ID does not transfer the old profile claim or prove that its wording and applicability are unchanged. The [overlap register](requirement-aliases.json) distinguishes restatements from complementary obligations; it does not waive any ID.
 
+The crosswalk also compares the exact requirement paragraphs: **13 retained IDs change wording**. Each changed row carries the 0.9 source wording and `wordingChanged: true`; rows without that marker have no paragraph-text change. This is a syntactic inventory, not a judgment that unchanged paragraphs preserve context or that changed paragraphs have all been accepted. Before migrating an existing claim, inspect the candidate wording and reassess evidence, target, dependencies and applicability. The migration consequences for the 13 changed paragraphs are:
+
+| Retained IDs | Difference requiring migration assessment |
+|---|---|
+| GAAM-AGT-006, GAAM-AGT-007 | High-impact task binding and tool limits become mandatory; other agent effects require the rule or a governed compensating-control exception. Reassess old SHOULD-only evidence. |
+| GAAM-APR-001, GAAM-RED-002 | Describing notice arrangements no longer substitutes for notice delivery; high-impact withholding or delay needs its basis and alternate review route. |
+| GAAM-ART-002, GAAM-OUT-003 | Candidate records require explicit prohibition/obligation/constraint categories and disclosure codes for empty evidence/assurance references. Old schema-valid records cannot be relabelled. |
+| GAAM-AUTH-008, GAAM-SAFE-003 | Emergency review is conflict-controlled; SAFE-003 identifies the same review condition, not an independent second proof. |
+| GAAM-DEL-001, GAAM-RUN-005 | An operative delegation needs an end or evaluated termination condition; a receipt reference must identify the effect and satisfy applicable profile content. |
+| GAAM-GF-004 | The official-language obligation remains; the 0.9 BCP 47 SHOULD text is no longer on this ID. Language-tag and accessible-explanation guidance must be assessed against the separate candidate GAAM-GF-025/GAAM-RED-010 duties. Do not silently treat this relocated guidance as identical conformance evidence. |
+| GAAM-MAG-002, GAAM-PROF-001 | Distinct package/framework/edition identifiers and exact direct-profile requirement sets/dependency subjects require re-evaluation. |
+
+This table is an author-side classification of paragraph changes, not the final contract acceptance or an exception to the published 0.9 semantics. The generated crosswalk check fails if any retained wording changes without updating the inventory; deciding the normative impact still needs the final-source review.
+
 | Consumer surface | Proposed change | Migration action |
 |---|---|---|
 | Profile claims | Eight v0.10.0 manifest IDs change obligation coverage; 66 formerly unprofiled source IDs are mapped and additional draft IDs exist. | Reassess the target against the new mapping and issue a new claim with fresh evidence. Do not relabel an old claim. |
