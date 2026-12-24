@@ -12,7 +12,7 @@ nav_order: 5
 
 ## Status
 
-This policy governs GAAM v0.9.x. Candidate status freezes requirement identifiers, profile identifiers and canonical schema identifiers except where a documented defect makes preservation unsafe or materially misleading.
+This policy governs GAAM v0.9.x and the proposed v0.10.0 Candidate release. Candidate status freezes requirement identifiers, profile identifiers and canonical schema identifiers within each published edition except where a governed new edition or documented defect makes preservation unsafe or materially misleading.
 
 ## Specification edition and distribution governance
 
@@ -41,3 +41,5 @@ A published artifact MAY be marked superseded or withdrawn when it creates an un
 ## v1.0.0 exit criteria
 
 GAAM advances to v1.0.0 only after two independent implementation reports cover the Foundation Profile and at least one composed profile; no unresolved critical security issue remains; all normative requirements have dispositioned testability; canonical identifiers are demonstrated in publication; and the candidate review record contains no unresolved breaking issue.
+
+For v0.10.0, independent implementation, independent evaluation and interoperability testing may be deferred under [promotion policy 1.1](../governance/promotion/promotion-gates.json) if the release decision identifies these as unverified and makes no corresponding assurance or operational claim. This is not a waiver of G1–G14, the other Candidate release checks, or the v1.0.0 exit criteria. Repository-authored fixtures and comparators are E1 evidence of their bounded paths only; later independent findings can require errata, reassessment or a new governed edition.
