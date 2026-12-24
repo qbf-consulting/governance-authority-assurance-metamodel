@@ -370,6 +370,34 @@ def test_integrity_manifest_requires_exact_digest_checked_artifact_inventory(tmp
     assert module.check(forged, tmp_path) == []  # Local identity, not publication authority.
 
 
+def test_package_cli_rejects_digest_verified_but_schema_invalid_known_artifact(tmp_path):
+    package = example()
+    (tmp_path / 'declared-parameters.json').write_bytes((BASE / 'examples/declared-parameters.json').read_bytes())
+    artifact = tmp_path / 'authority.json'
+    package['artifacts'].append({'id': 'urn:example:artifact:authority', 'path': artifact.name,
+                                 'mediaType': 'application/json', 'sha256': '0' * 64})
+    path = tmp_path / 'package.json'
+
+    def intake(payload):
+        content = json.dumps(payload).encode() if not isinstance(payload, bytes) else payload
+        artifact.write_bytes(content)
+        package['artifacts'][-1]['sha256'] = hashlib.sha256(content).hexdigest()
+        write_manifest(package, tmp_path)
+        path.write_text(json.dumps(package))
+        run = subprocess.run([sys.executable, str(BASE / 'validate_package.py'), str(path)],
+                             capture_output=True, text=True)
+        return run.returncode, json.loads(run.stdout)
+
+    valid = json.loads((BASE / 'examples/authority-path.json').read_text())['authority']
+    assert intake(valid)[1]['errors'] == []
+    code, record = intake({'type': 'authority'})
+    assert code == 1 and any('artifact schema mismatch: authority.json' in e for e in record['errors'])
+    code, record = intake(b'{"type":"authority",')
+    assert code == 1 and 'invalid JSON artifact: authority.json' in record['errors']
+    # The package may carry non-GAAM JSON; no schema or semantics are inferred for it.
+    assert intake({'type': 'unregistered-extension', 'data': {'purpose': 'example'}})[1]['errors'] == []
+
+
 def test_package_effective_period_is_required_and_nonempty_at_the_cli(tmp_path):
     base = example()
     (tmp_path / "declared-parameters.json").write_bytes(
