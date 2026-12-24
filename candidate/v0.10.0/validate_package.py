@@ -56,10 +56,12 @@ def check(package, package_dir=None, at=None):
                 errors.append(f"duplicate artifact {key}")
     profiles = package.get("profiles")
     claims = package.get("profileClaims", [])
-    if isinstance(profiles, list) and isinstance(claims, list):
+    valid_profiles = isinstance(profiles, list) and all(isinstance(p, str) for p in profiles)
+    if valid_profiles and isinstance(claims, list):
         required = set(profiles) - {FOUNDATION}
         declared = [item.get("profile") for item in claims if isinstance(item, dict)]
-        if set(declared) != required or len(declared) != len(set(declared)):
+        if (not all(isinstance(p, str) for p in declared)
+                or set(declared) != required or len(declared) != len(set(declared))):
             errors.append("profile claim set does not match non-Foundation profiles")
     if not MANIFESTS_VALID:
         errors.append("candidate profile manifest contract invalid")
@@ -78,7 +80,8 @@ def check(package, package_dir=None, at=None):
                 if hashlib.sha256(content).hexdigest() != artifact["sha256"]:
                     errors.append(f"artifact digest mismatch: {artifact['path']}")
                 elif artifact.get("mediaType") == "application/json":
-                    verified[artifact.get("id")] = content
+                    if isinstance(artifact.get("id"), str):
+                        verified[artifact["id"]] = content
                     try:
                         matching_declaration |= canonical_json(parse_json(content)) == canonical_json(declarations)
                     except (UnicodeDecodeError, ValueError):
@@ -87,8 +90,11 @@ def check(package, package_dir=None, at=None):
             errors.append("embedded parameter declaration has no matching digest-verified JSON artifact")
         if isinstance(claims, list):
             for entry in claims:
-                if not isinstance(entry, dict) or entry.get("profile") not in MANIFESTS:
+                if (not isinstance(entry, dict) or not isinstance(entry.get("profile"), str)
+                        or entry["profile"] not in MANIFESTS):
                     continue
+                if not isinstance(entry.get("claimArtifactId"), str):
+                    continue  # Already rejected by the package schema.
                 content = verified.get(entry.get("claimArtifactId"))
                 if content is None:
                     errors.append("profile claim artifact is missing or not digest-verified JSON")
@@ -101,13 +107,17 @@ def check(package, package_dir=None, at=None):
                             or claim.get("governingFramework") != package.get("frameworkId")):
                         errors.append("profile claim subject or profile mismatch")
                         continue
+                    if (not valid_profiles or not all(isinstance(p, str) for p in claim["profiles"])
+                            or set(claim["profiles"]) - (set(profiles) - {FOUNDATION})):
+                        errors.append("profile claim contains unlisted profile")
+                        continue
                     if at is None:
                         errors.append("profile claim assessment time required")
                         continue
                     errors.extend(inspect_claim(claim, bundle["dependencies"], at))
                 except (ValueError, KeyError, TypeError, AttributeError):
                     errors.append("profile claim bundle invalid")
-    elif isinstance(profiles, list) and set(profiles) - {FOUNDATION}:
+    elif valid_profiles and set(profiles) - {FOUNDATION}:
         errors.append("profile claim artifacts require a package directory")
     return errors
 
