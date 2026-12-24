@@ -89,6 +89,20 @@ def test_path_escape_and_unknown_requirement_fail_closed(tmp_path):
     assert 'UNKNOWN_REQUIREMENT' in run(tmp_path)[1]['errors']
 
 
+def test_known_requirement_outside_reported_profiles_is_rejected(tmp_path):
+    report, manifest, directory = setup(tmp_path)
+    unrelated = 'GAAM-AGT-023'
+    assert unrelated not in json.loads((ROOT / 'candidate/v0.10.0/profiles/manifests/foundation.json').read_text())['requirements']
+    report['requirementsEvaluated'][0] = unrelated
+    report['results'][0]['requirementId'] = unrelated
+    manifest['artifacts'][0]['supports'] = [unrelated]
+    save(directory, report, manifest)
+    code, result = run(tmp_path)
+    assert code == 1
+    assert result['errors'] == ['REQUIREMENT_OUTSIDE_REPORTED_PROFILES']
+    assert result['assessmentState'] == 'author-side-structure-only'
+
+
 def test_symlink_to_external_evidence_is_not_admitted(tmp_path):
     report, manifest, directory = setup(tmp_path)
     external = tmp_path.parent / (tmp_path.name + '-external-evidence.txt')
