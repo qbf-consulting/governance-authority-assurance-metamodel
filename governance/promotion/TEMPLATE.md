@@ -11,6 +11,7 @@ Use this template before creating a machine-readable candidate in `governance/pr
 ## Candidate identity
 
 - Enhancement ID:
+- Or source review issue URL (for the edition-wide #135 correction; choose exactly one source):
 - Target class:
 - Current lifecycle state:
 - Proposed release impact:

@@ -8,7 +8,6 @@
     "candidateId",
     "type",
     "gaamVersion",
-    "enhancementId",
     "synthetic",
     "targetClass",
     "lifecycleState",
@@ -35,6 +34,10 @@
     "enhancementId": {
       "type": "string",
       "pattern": "^FE-[0-9]{3}$"
+    },
+    "sourceReviewIssue": {
+      "type": "string",
+      "pattern": "^https://github\\.com/qbf-consulting/governance-authority-assurance-metamodel/issues/[1-9][0-9]*$"
     },
     "synthetic": {
       "type": "boolean"
@@ -277,5 +280,9 @@
         "type": "string"
       }
     }
-  }
+  },
+  "oneOf": [
+    {"required": ["enhancementId"]},
+    {"required": ["sourceReviewIssue"]}
+  ]
 }

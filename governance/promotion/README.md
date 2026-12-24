@@ -28,6 +28,8 @@ research
 
 Only records stored in `candidates/` and `decisions/` are operational promotion records. Files under `examples/` are synthetic and can never satisfy a promotion gate.
 
+An operational candidate identifies exactly one source: a registered `enhancementId` for a future-enhancement proposal, or `sourceReviewIssue` for the edition-wide correction tracked by #135. The latter must cite the exact issue URL and still complete G1–G14, impact assessment and an attributable decision. It is not an alias for an unrelated FE entry, and a review issue by itself is not promotion evidence.
+
 ## Artifacts
 
 - `promotion-gates.json` defines the 14 evidence gates and proportional thresholds.
