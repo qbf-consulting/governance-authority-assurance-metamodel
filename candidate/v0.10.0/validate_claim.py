@@ -37,6 +37,7 @@ def load_manifests():
                     or identifier in manifests or manifest.get("version") != "0.10.0"
                     or len(requirements) != len(set(requirements))
                     or set(requirements) != expected[slug]
+                    or manifest.get("dependencies") != ([] if slug == "foundation" else [FOUNDATION])
                     or not MANIFEST_VALIDATOR.is_valid(manifest)):
                 return {}, False
             manifests[identifier] = manifest

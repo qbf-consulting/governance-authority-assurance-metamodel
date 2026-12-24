@@ -147,6 +147,22 @@ def test_same_version_manifest_requirement_substitution_fails_at_claim_cli(tmp_p
             "assessmentState": "author-side-structure-only"}
 
 
+def test_same_version_manifest_cannot_suppress_foundation_dependency(tmp_path):
+    candidate = tmp_path / "candidate"
+    shutil.copytree(CLI.parent, candidate)
+    manifest_path = candidate / "profiles/manifests/agentic-systems.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["dependencies"] = []  # Schema-valid, but a same-version contract substitution.
+    manifest_path.write_text(json.dumps(manifest))
+    data = bundle()
+    data["claim"]["dependencyClaims"] = []
+    run = subprocess.run([sys.executable, str(candidate / "validate_claim.py")],
+                         input=json.dumps(data), text=True, capture_output=True, check=True)
+    assert json.loads(run.stdout) == {
+        "structurallyConsistent": False, "errors": ["MANIFEST_CONTRACT_INVALID"],
+        "assessmentState": "author-side-structure-only"}
+
+
 def test_complete_mapping_still_does_not_prove_requirement_evidence():
     data = bundle()
     data["claim"]["evidence"] = ["unverified-pointer"]

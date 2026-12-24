@@ -1,5 +1,6 @@
 """Exercise the candidate CLI with an isolated copy of repository report evidence."""
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -101,6 +102,23 @@ def test_known_requirement_outside_reported_profiles_is_rejected(tmp_path):
     assert code == 1
     assert result['errors'] == ['REQUIREMENT_OUTSIDE_REPORTED_PROFILES']
     assert result['assessmentState'] == 'author-side-structure-only'
+
+
+def test_report_intake_rejects_same_version_dependency_substitution(tmp_path):
+    report, manifest, directory = setup(tmp_path)
+    candidate = tmp_path / 'candidate'
+    shutil.copytree(CLI.parent, candidate)
+    profile = candidate / 'profiles/manifests/delegated-authority.json'
+    data = json.loads(profile.read_text())
+    data['dependencies'] = []
+    profile.write_text(json.dumps(data))
+    run = subprocess.run([sys.executable, str(candidate / 'validate_report.py'),
+                          str(REL / 'illustrative-report.json'), '--root', str(tmp_path)],
+                         capture_output=True, text=True)
+    assert run.returncode == 1
+    assert json.loads(run.stdout) == {
+        'structurallyConsistent': False, 'errors': ['MANIFEST_CONTRACT_INVALID'],
+        'assessmentState': 'author-side-structure-only'}
 
 
 def test_symlink_to_external_evidence_is_not_admitted(tmp_path):
