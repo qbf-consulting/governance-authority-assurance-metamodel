@@ -1,11 +1,11 @@
 {
-  "id": "urn:gaam:promotion-gates:1.0",
+  "id": "urn:gaam:promotion-gates:1.1",
   "type": "gaam-promotion-gate-policy",
   "gaamVersion": "0.9.0",
   "status": "active",
   "normativeStatus": "repository-governance",
-  "policyVersion": "1.0",
-  "updatedAt": "2026-08-11",
+  "policyVersion": "1.1",
+  "updatedAt": "2026-12-24",
   "principles": [
     "Evidence before normative authority",
     "Informative remedies must be considered before normative change",
@@ -18,8 +18,13 @@
     "informative-pattern": "reproducible implementation example",
     "normative-vocabulary": "demonstrated cross-use need, compatibility analysis and conformance impact",
     "normative-schema": "multiple implementation fixtures, implementation evidence, compatibility analysis and conformance coverage",
-    "normative-profile": "independent implementation evidence, behavioural/conformance coverage and independent review",
-    "core-semantics": "independent implementation and interoperability evidence, ADR, threat and affected-party review, migration plan and release-managed change"
+    "normative-profile": "For v0.10.0 Candidate: repository-authored implementation fixtures, behavioural/conformance coverage, disclosed independent-evidence gap and public review; independent implementation and review evidence remains required for v1.0.0 Stable",
+    "core-semantics": "For v0.10.0 Candidate: bounded reference implementation evidence, interoperability assumptions and limits, ADR, threat and affected-party review, migration plan and release-managed change; independent implementation and interoperability evidence remains required for v1.0.0 Stable"
+  },
+  "v010CandidateEvidenceBoundary": {
+    "independentImplementationRequiredForRelease": false,
+    "independentReviewRequiredForRelease": false,
+    "disposition": "Record missing independent evaluation, implementation and interoperability as unverified; do not mark those claims satisfied or infer production authorization. G1-G14, public review, attributable acceptance and all other release checks remain required. Reassess if later external evidence contradicts the candidate."
   },
   "gates": [
     {

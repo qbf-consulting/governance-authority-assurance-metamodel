@@ -272,6 +272,14 @@ try:
  thresholds=policy.get('targetEvidenceThresholds',{})
  expected_targets={'guidance','informative-pattern','normative-vocabulary','normative-schema','normative-profile','core-semantics'}
  if set(thresholds)!=expected_targets: promotion_errors.append('proportional target evidence thresholds incomplete')
+ boundary=policy.get('v010CandidateEvidenceBoundary',{})
+ if (policy.get('policyVersion')!='1.1' or policy.get('id')!='urn:gaam:promotion-gates:1.1'
+     or boundary.get('independentImplementationRequiredForRelease') is not False
+     or boundary.get('independentReviewRequiredForRelease') is not False
+     or 'G1-G14' not in boundary.get('disposition','')
+     or 'v1.0.0 Stable' not in thresholds.get('normative-profile','')
+     or 'v1.0.0 Stable' not in thresholds.get('core-semantics','')):
+  promotion_errors.append('v0.10 Candidate evidence deferral or v1.0 independent boundary invalid')
  fr=load(ROOT/'governance/future-enhancement-register.json'); feids={e.get('id') for e in fr.get('entries',[])}
  ex=load(promotion_root/'examples/illustrative-promotion.json')
  exerrs=list(candidate_validator.iter_errors(ex))
