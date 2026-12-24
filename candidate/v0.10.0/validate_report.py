@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
+from validate_claim import MANIFESTS, MANIFESTS_VALID
 
 BASE = Path(__file__).resolve().parent
 REPORT_SCHEMA = json.loads((BASE / 'schemas/implementation-report.schema.json').read_text())
@@ -32,11 +33,16 @@ def inspect(root, report_path):
     v = Draft202012Validator(REPORT_SCHEMA, format_checker=FormatChecker())
     if list(v.iter_errors(report)):
         return ['REPORT_SCHEMA_INVALID']
+    if not MANIFESTS_VALID:
+        return ['MANIFEST_CONTRACT_INVALID']
     if report['reportStatus'] == 'accepted':
         errors.append('ACCEPTANCE_NOT_SUPPORTED')
     declared = set(report['requirementsEvaluated'])
     if declared - REQUIREMENTS:
         errors.append('UNKNOWN_REQUIREMENT')
+    mapped = set().union(*(MANIFESTS[profile]['requirements'] for profile in report['profiles']))
+    if declared - mapped:
+        errors.append('REQUIREMENT_OUTSIDE_REPORTED_PROFILES')
     results = report['results']
     ids = [r['resultId'] for r in results]
     if len(ids) != len(set(ids)):
