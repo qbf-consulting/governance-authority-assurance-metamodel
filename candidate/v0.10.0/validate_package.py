@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural candidate package intake; does not authenticate integrity or authority."""
+"""Structural candidate package intake; local digests do not authenticate authority."""
 import argparse
 import hashlib
 import json
@@ -88,6 +88,29 @@ def check(package, package_dir=None, at=None):
                         pass
         if not matching_declaration:
             errors.append("embedded parameter declaration has no matching digest-verified JSON artifact")
+        manifest_id = package.get("integrity", {}).get("manifest") if isinstance(package.get("integrity"), dict) else None
+        manifest_bytes = verified.get(manifest_id) if isinstance(manifest_id, str) else None
+        if manifest_bytes is None:
+            errors.append("integrity manifest is missing or not digest-verified JSON")
+        else:
+            try:
+                manifest = parse_json(manifest_bytes)
+                expected_artifacts = {a["id"]: a["sha256"] for a in package["artifacts"]
+                                      if isinstance(a, dict) and a.get("id") != manifest_id
+                                      and isinstance(a.get("id"), str) and isinstance(a.get("sha256"), str)}
+                if (not isinstance(manifest, dict) or set(manifest) != {"packageId", "frameworkId", "frameworkVersion", "artifacts"}
+                        or manifest["packageId"] != package.get("id")
+                        or manifest["frameworkId"] != package.get("frameworkId")
+                        or manifest["frameworkVersion"] != package.get("frameworkVersion")
+                        or not isinstance(manifest["artifacts"], list)
+                        or any(not isinstance(a, dict) or set(a) != {"id", "sha256"}
+                               or not isinstance(a["id"], str) or not isinstance(a["sha256"], str)
+                               for a in manifest["artifacts"])
+                        or len(manifest["artifacts"]) != len(expected_artifacts)
+                        or {a["id"]: a["sha256"] for a in manifest["artifacts"]} != expected_artifacts):
+                    errors.append("integrity manifest does not match package artifacts and framework")
+            except (ValueError, TypeError, KeyError, UnicodeDecodeError):
+                errors.append("integrity manifest invalid")
         if isinstance(claims, list):
             for entry in claims:
                 if (not isinstance(entry, dict) or not isinstance(entry.get("profile"), str)

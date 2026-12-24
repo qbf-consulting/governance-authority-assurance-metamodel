@@ -23,6 +23,17 @@ def example():
     return json.loads((BASE / "examples/gaam-package.json").read_text())
 
 
+def write_manifest(package, directory):
+    manifest_id = package['integrity']['manifest']
+    manifest = {'packageId': package['id'], 'frameworkId': package['frameworkId'],
+                'frameworkVersion': package['frameworkVersion'],
+                'artifacts': [{'id': a['id'], 'sha256': a['sha256']} for a in package['artifacts']
+                              if a['id'] != manifest_id]}
+    content = (json.dumps(manifest, indent=2) + '\n').encode()
+    (directory / 'integrity-manifest.json').write_bytes(content)
+    next(a for a in package['artifacts'] if a['id'] == manifest_id)['sha256'] = hashlib.sha256(content).hexdigest()
+
+
 def test_cli_accepts_candidate_example_with_narrow_result():
     run = subprocess.run([sys.executable, str(BASE / "validate_package.py"),
                           str(BASE / "examples/gaam-package.json")],
@@ -48,8 +59,11 @@ def test_package_resolves_cross_target_foundation_claim_without_treating_token_a
     (tmp_path / 'declared-parameters.json').write_bytes((BASE / 'examples/declared-parameters.json').read_bytes())
     (tmp_path / 'claim-bundle.json').write_bytes(content)
     path = tmp_path / 'package.json'
+    write_manifest(package, tmp_path)
 
     def intake(value, at=AT):
+        # Keep the manifest bound when this scenario changes the artifact inventory.
+        write_manifest(value, tmp_path)
         path.write_text(json.dumps(value))
         cmd = [sys.executable, str(BASE / 'validate_package.py'), str(path)]
         if at is not None:
@@ -82,7 +96,7 @@ def test_package_resolves_cross_target_foundation_claim_without_treating_token_a
     duplicate['profileClaims'].append(copy.deepcopy(duplicate['profileClaims'][0]))
     assert 'profile claim set does not match non-Foundation profiles' in intake(duplicate)[1]['errors']
     tampered = copy.deepcopy(package)
-    tampered['artifacts'][1]['sha256'] = '0' * 64
+    tampered['artifacts'][-1]['sha256'] = '0' * 64
     assert 'profile claim artifact is missing or not digest-verified JSON' in intake(tampered)[1]['errors']
     stale = copy.deepcopy(package)
     assert 'CLAIM_OUTSIDE_VALIDITY' in intake(stale, '2027-01-01T00:00:00Z')[1]['errors']
@@ -96,14 +110,14 @@ def test_package_resolves_cross_target_foundation_claim_without_treating_token_a
     forged_content = json.dumps({'claim': unrelated['claim'], 'dependencies': unrelated['dependencies']}).encode()
     (tmp_path / 'claim-bundle.json').write_bytes(forged_content)
     unrelated_package = copy.deepcopy(package)
-    unrelated_package['artifacts'][1]['sha256'] = hashlib.sha256(forged_content).hexdigest()
+    unrelated_package['artifacts'][-1]['sha256'] = hashlib.sha256(forged_content).hexdigest()
     assert 'UNRELATED_FRAMEWORK' in intake(unrelated_package)[1]['errors']
     forged_issuer = copy.deepcopy(data)
     forged_issuer['dependencies']['framework-claim1']['issuedBy'] = 'unverified-issuer'
     forged_content = json.dumps({'claim': forged_issuer['claim'], 'dependencies': forged_issuer['dependencies']}).encode()
     (tmp_path / 'claim-bundle.json').write_bytes(forged_content)
     limited = copy.deepcopy(package)
-    limited['artifacts'][1]['sha256'] = hashlib.sha256(forged_content).hexdigest()
+    limited['artifacts'][-1]['sha256'] = hashlib.sha256(forged_content).hexdigest()
     assert intake(limited)[1]['structurallyConsistent'] is True  # No source authentication.
 
     runtime = 'gaam:profile:runtime-governance:0.10.0'
@@ -118,7 +132,7 @@ def test_package_resolves_cross_target_foundation_claim_without_treating_token_a
     unlisted = copy.deepcopy(package)
     unlisted['profiles'] = [runtime]
     unlisted['profileClaims'] = [{'profile': runtime, 'claimArtifactId': 'agent-claim-bundle'}]
-    unlisted['artifacts'][1]['sha256'] = hashlib.sha256(content).hexdigest()
+    unlisted['artifacts'][-1]['sha256'] = hashlib.sha256(content).hexdigest()
     assert intake(unlisted)[1]['errors'] == ['profile claim contains unlisted profile']
     complete = copy.deepcopy(unlisted)
     complete['profiles'].append(machine)
@@ -144,6 +158,7 @@ def test_cli_rejects_embedded_policy_override_of_digest_checked_artifact(tmp_pat
     base = example()
     (tmp_path / "declared-parameters.json").write_bytes(
         (BASE / "examples/declared-parameters.json").read_bytes())
+    write_manifest(base, tmp_path)
     assert module.check(base, tmp_path) == []
     bad = copy.deepcopy(base)
     bad["parameterDeclarations"]["effectClasses"][0]["parameters"]["maxStatusAge"] = 31
@@ -191,6 +206,7 @@ def test_package_structure_cannot_establish_consequential_effect_floor(tmp_path)
     content = json.dumps(declaration).encode()
     (tmp_path / "declared-parameters.json").write_bytes(content)
     package["artifacts"][0]["sha256"] = hashlib.sha256(content).hexdigest()
+    write_manifest(package, tmp_path)
     path = tmp_path / "package.json"
     path.write_text(json.dumps(package))
     run = subprocess.run([sys.executable, str(BASE / "validate_package.py"), str(path)],
@@ -237,6 +253,7 @@ def test_package_framework_and_gaam_versions_are_separate_at_cli(tmp_path):
     base = example()
     (tmp_path / "declared-parameters.json").write_bytes(
         (BASE / "examples/declared-parameters.json").read_bytes())
+    write_manifest(base, tmp_path)
     assert len({base["gaamVersion"], base["packageVersion"], base["frameworkVersion"]}) == 3
     assert module.check(base, tmp_path) == []
     for field in ("gaamVersion", "packageVersion", "frameworkVersion"):
@@ -259,12 +276,14 @@ def test_package_framework_and_gaam_versions_are_separate_at_cli(tmp_path):
     content = json.dumps(forged["parameterDeclarations"]).encode()
     (tmp_path / "declared-parameters.json").write_bytes(content)
     forged["artifacts"][0]["sha256"] = hashlib.sha256(content).hexdigest()
+    write_manifest(forged, tmp_path)
     assert module.check(forged, tmp_path) == []  # Matching strings do not authenticate the framework.
 
 
 def test_artifact_escape_missing_file_and_symlink_are_rejected(tmp_path):
     base = example()
     (tmp_path / "declared-parameters.json").write_bytes((BASE / "examples/declared-parameters.json").read_bytes())
+    write_manifest(base, tmp_path)
     assert module.check(base, tmp_path) == []
     (tmp_path / "declared-parameters.json").write_text("tampered")
     assert any("digest mismatch" in error for error in module.check(base, tmp_path))
@@ -283,6 +302,7 @@ def test_cli_rejects_duplicate_artifact_identity_and_path(tmp_path):
     base = example()
     (tmp_path / "declared-parameters.json").write_bytes(
         (BASE / "examples/declared-parameters.json").read_bytes())
+    write_manifest(base, tmp_path)
     for duplicate_key in ("id", "path"):
         bad = copy.deepcopy(base)
         duplicate = copy.deepcopy(bad["artifacts"][0])
@@ -292,27 +312,69 @@ def test_cli_rejects_duplicate_artifact_identity_and_path(tmp_path):
             duplicate["id"] = "urn:example:artifact:other"
         (tmp_path / "other.json").write_bytes((tmp_path / "declared-parameters.json").read_bytes())
         bad["artifacts"].append(duplicate)
+        write_manifest(bad, tmp_path)
         path = tmp_path / "package.json"
         path.write_text(json.dumps(bad))
         run = subprocess.run([sys.executable, str(BASE / "validate_package.py"), str(path)],
                              capture_output=True, text=True)
         assert run.returncode == 1
-        assert json.loads(run.stdout)["errors"] == [f"duplicate artifact {duplicate_key}"]
+        assert f"duplicate artifact {duplicate_key}" in json.loads(run.stdout)["errors"]
     valid = copy.deepcopy(base)
     valid["artifacts"].append({**valid["artifacts"][0], "id": "urn:example:artifact:other", "path": "other.json"})
+    write_manifest(valid, tmp_path)
     assert module.check(valid, tmp_path) == []
 
 
 def test_structural_success_does_not_prove_integrity_or_threshold_legitimacy():
     bad = example()
     bad["integrity"]["manifest"] = "unverified-value"
-    assert module.check(bad, BASE / "examples") == []
+    assert "integrity manifest is missing or not digest-verified JSON" in module.check(bad, BASE / "examples")
+    forged = example()
+    forged['frameworkVersion'] = 'unverified-revision'
+    forged['parameterDeclarations']['frameworkVersion'] = 'unverified-revision'
+    assert module.check(forged, BASE / 'examples')  # Matching strings still need a matching manifest.
+
+
+def test_integrity_manifest_requires_exact_digest_checked_artifact_inventory(tmp_path):
+    package = example()
+    (tmp_path / 'declared-parameters.json').write_bytes((BASE / 'examples/declared-parameters.json').read_bytes())
+    write_manifest(package, tmp_path)
+    assert module.check(package, tmp_path) == []
+    (tmp_path / 'integrity-manifest.json').unlink()
+    assert 'integrity manifest is missing or not digest-verified JSON' in module.check(package, tmp_path)
+    write_manifest(package, tmp_path)
+    manifest = json.loads((tmp_path / 'integrity-manifest.json').read_text())
+    manifest['artifacts'][0]['sha256'] = '0' * 64
+    content = json.dumps(manifest).encode()
+    (tmp_path / 'integrity-manifest.json').write_bytes(content)
+    package['artifacts'][1]['sha256'] = hashlib.sha256(content).hexdigest()
+    assert 'integrity manifest does not match package artifacts and framework' in module.check(package, tmp_path)
+    manifest['artifacts'] = []
+    content = json.dumps(manifest).encode()
+    (tmp_path / 'integrity-manifest.json').write_bytes(content)
+    package['artifacts'][1]['sha256'] = hashlib.sha256(content).hexdigest()
+    assert 'integrity manifest does not match package artifacts and framework' in module.check(package, tmp_path)
+    manifest['artifacts'] = [{'id': package['artifacts'][0]['id'], 'sha256': package['artifacts'][0]['sha256']}] * 2
+    content = json.dumps(manifest).encode()
+    (tmp_path / 'integrity-manifest.json').write_bytes(content)
+    package['artifacts'][1]['sha256'] = hashlib.sha256(content).hexdigest()
+    assert 'integrity manifest does not match package artifacts and framework' in module.check(package, tmp_path)
+    # An internally consistent republisher can still choose arbitrary governing values.
+    forged = example()
+    forged['frameworkVersion'] = 'unverified-revision'
+    forged['parameterDeclarations']['frameworkVersion'] = 'unverified-revision'
+    declaration = json.dumps(forged['parameterDeclarations']).encode()
+    (tmp_path / 'declared-parameters.json').write_bytes(declaration)
+    forged['artifacts'][0]['sha256'] = hashlib.sha256(declaration).hexdigest()
+    write_manifest(forged, tmp_path)
+    assert module.check(forged, tmp_path) == []  # Local identity, not publication authority.
 
 
 def test_package_effective_period_is_required_and_nonempty_at_the_cli(tmp_path):
     base = example()
     (tmp_path / "declared-parameters.json").write_bytes(
         (BASE / "examples/declared-parameters.json").read_bytes())
+    write_manifest(base, tmp_path)
     for change in (
         lambda p: p.pop("effectiveFrom"),
         lambda p: p.pop("effectiveUntil"),
@@ -340,6 +402,7 @@ def test_historical_package_without_period_retains_its_original_schema():
     historical = {key: example()[key] for key in schema["required"]}
     historical["gaamVersion"] = "0.9.0"
     historical["profiles"] = ["gaam:profile:foundation:0.9.0"]
+    historical['artifacts'] = [historical['artifacts'][0]]
     historical["artifacts"][0].pop("sha256")
     assert Draft202012Validator(schema).is_valid(historical)
     assert module.check(historical)

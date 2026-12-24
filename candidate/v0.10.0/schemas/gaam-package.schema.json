@@ -154,7 +154,8 @@
         },
         "manifest": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "ID of a listed digest-verified application/json artifact. Its packageId, frameworkId, frameworkVersion and exact non-self artifact ID/SHA-256 inventory are checked by candidate package intake; JSON Schema alone cannot resolve or authenticate it."
         }
       },
       "additionalProperties": false

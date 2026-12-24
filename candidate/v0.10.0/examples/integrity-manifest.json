@@ -1,0 +1,11 @@
+{
+  "packageId": "urn:example:package:parameters",
+  "frameworkId": "urn:example:framework:parameter-demo",
+  "frameworkVersion": "1.0.0",
+  "artifacts": [
+    {
+      "id": "urn:example:artifact:parameter-declaration",
+      "sha256": "f8ec89296032a84cc5257e764e9039bdd86cc4d5e49c13abe1f2712d192956d5"
+    }
+  ]
+}

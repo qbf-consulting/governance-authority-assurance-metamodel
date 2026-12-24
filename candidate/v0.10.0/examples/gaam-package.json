@@ -17,6 +17,12 @@
       "path": "declared-parameters.json",
       "mediaType": "application/json",
       "sha256": "f8ec89296032a84cc5257e764e9039bdd86cc4d5e49c13abe1f2712d192956d5"
+    },
+    {
+      "id": "urn:example:artifact:integrity-manifest",
+      "path": "integrity-manifest.json",
+      "mediaType": "application/json",
+      "sha256": "015799bd7418a65977940f6ff94a921ec9f70d43e0fea3fe670a3493a22afaf6"
     }
   ],
   "schemas": [
@@ -27,7 +33,7 @@
   ],
   "integrity": {
     "algorithm": "sha-256",
-    "manifest": "illustrative-not-a-proof"
+    "manifest": "urn:example:artifact:integrity-manifest"
   },
   "parameterDeclarations": {
     "frameworkId": "urn:example:framework:parameter-demo",
