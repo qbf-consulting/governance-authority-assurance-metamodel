@@ -72,6 +72,26 @@
       "minItems": 1,
       "uniqueItems": true
     },
+    "profileClaims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["profile", "claimArtifactId"],
+        "properties": {
+          "profile": {"enum": [
+            "gaam:profile:trust-graph:0.10.0",
+            "gaam:profile:machine-actionable-governance:0.10.0",
+            "gaam:profile:continuous-assurance:0.10.0",
+            "gaam:profile:runtime-governance:0.10.0",
+            "gaam:profile:delegated-authority:0.10.0",
+            "gaam:profile:agentic-systems:0.10.0",
+            "gaam:profile:high-impact-systems:0.10.0"
+          ]},
+          "claimArtifactId": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
     "artifacts": {
       "type": "array",
       "items": {
@@ -154,5 +174,21 @@
       "additionalProperties": true
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profiles": {
+            "contains": {"not": {"const": "gaam:profile:foundation:0.10.0"}}
+          }
+        },
+        "required": ["profiles"]
+      },
+      "then": {
+        "required": ["profileClaims"],
+        "properties": {"profileClaims": {"minItems": 1}}
+      }
+    }
+  ],
   "additionalProperties": false
 }

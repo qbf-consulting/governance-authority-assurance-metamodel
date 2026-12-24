@@ -10,11 +10,12 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 from validate_parameters import assess, canonical_json, parse_json
+from validate_claim import FOUNDATION, MANIFESTS, MANIFESTS_VALID, inspect_claim, instant
 
 BASE = Path(__file__).resolve().parent
 
 
-def check(package, package_dir=None):
+def check(package, package_dir=None, at=None):
     schema = json.loads((BASE / "schemas/gaam-package.schema.json").read_text())
     parameter_schema = json.loads((BASE / "schemas/declared-parameters.schema.json").read_text())
     Draft202012Validator.check_schema(schema)
@@ -37,6 +38,8 @@ def check(package, package_dir=None):
         else:
             if start_at >= end_at:
                 errors.append("package effective period is empty or reversed")
+            if at is not None and not start_at <= at < end_at:
+                errors.append("package outside declared effective period")
     declarations = package.get("parameterDeclarations")
     if isinstance(declarations, dict):
         errors.extend(assess(declarations))
@@ -51,9 +54,19 @@ def check(package, package_dir=None):
                       if isinstance(item, dict) and isinstance(item.get(key), str)]
             if len(values) != len(set(values)):
                 errors.append(f"duplicate artifact {key}")
+    profiles = package.get("profiles")
+    claims = package.get("profileClaims", [])
+    if isinstance(profiles, list) and isinstance(claims, list):
+        required = set(profiles) - {FOUNDATION}
+        declared = [item.get("profile") for item in claims if isinstance(item, dict)]
+        if set(declared) != required or len(declared) != len(set(declared)):
+            errors.append("profile claim set does not match non-Foundation profiles")
+    if not MANIFESTS_VALID:
+        errors.append("candidate profile manifest contract invalid")
     if package_dir is not None and isinstance(package.get("artifacts"), list):
         root = package_dir.resolve()
         matching_declaration = False
+        verified = {}
         for artifact in package["artifacts"]:
             if not isinstance(artifact, dict) or not isinstance(artifact.get("path"), str):
                 continue
@@ -65,24 +78,54 @@ def check(package, package_dir=None):
                 if hashlib.sha256(content).hexdigest() != artifact["sha256"]:
                     errors.append(f"artifact digest mismatch: {artifact['path']}")
                 elif artifact.get("mediaType") == "application/json":
+                    verified[artifact.get("id")] = content
                     try:
                         matching_declaration |= canonical_json(parse_json(content)) == canonical_json(declarations)
                     except (UnicodeDecodeError, ValueError):
                         pass
         if not matching_declaration:
             errors.append("embedded parameter declaration has no matching digest-verified JSON artifact")
+        if isinstance(claims, list):
+            for entry in claims:
+                if not isinstance(entry, dict) or entry.get("profile") not in MANIFESTS:
+                    continue
+                content = verified.get(entry.get("claimArtifactId"))
+                if content is None:
+                    errors.append("profile claim artifact is missing or not digest-verified JSON")
+                    continue
+                try:
+                    bundle = parse_json(content)
+                    claim = bundle["claim"]
+                    if (not isinstance(claim, dict) or not isinstance(claim.get("profiles"), list)
+                            or entry["profile"] not in claim["profiles"]
+                            or claim.get("governingFramework") != package.get("frameworkId")):
+                        errors.append("profile claim subject or profile mismatch")
+                        continue
+                    if at is None:
+                        errors.append("profile claim assessment time required")
+                        continue
+                    errors.extend(inspect_claim(claim, bundle["dependencies"], at))
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    errors.append("profile claim bundle invalid")
+    elif isinstance(profiles, list) and set(profiles) - {FOUNDATION}:
+        errors.append("profile claim artifacts require a package directory")
     return errors
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("package", type=Path)
+    parser.add_argument("--at", help="RFC 3339 assessment time for linked candidate claims")
     args = parser.parse_args()
     try:
         package = parse_json(args.package.read_text())
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
-    errors = check(package, args.package.parent)
+    try:
+        at = instant(args.at) if args.at is not None else None
+    except ValueError as exc:
+        parser.error(str(exc))
+    errors = check(package, args.package.parent, at)
     print(json.dumps({"structurallyConsistent": not errors,
                       "assessmentState": "author-side-structure-only", "errors": errors}, indent=2))
     raise SystemExit(1 if errors else 0)
