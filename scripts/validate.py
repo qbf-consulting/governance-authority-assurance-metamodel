@@ -296,7 +296,9 @@ try:
   co=load(cp); errs=list(candidate_validator.iter_errors(co))
   if errs: promotion_record_errors.append(f'{cp.name}: {errs[0].message}'); continue
   if co.get('synthetic') is not False: promotion_record_errors.append(f'{cp.name}: operational candidate must be non-synthetic')
-  if co.get('enhancementId') not in feids: promotion_record_errors.append(f'{cp.name}: unknown enhancement ID')
+  if 'enhancementId' in co and co['enhancementId'] not in feids: promotion_record_errors.append(f'{cp.name}: unknown enhancement ID')
+  if 'sourceReviewIssue' in co and co['sourceReviewIssue']!='https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135':
+   promotion_record_errors.append(f'{cp.name}: source review issue not registered for this release tranche')
   gids=[g.get('id') for g in co.get('gates',[])]
   if gids!=expected_gates: promotion_record_errors.append(f'{cp.name}: gates must be ordered G1-G14')
   candidates[co.get('candidateId')]=co
