@@ -9,7 +9,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
-from test_v010_claim_links import bundle as claim_bundle, AT
+from test_v010_claim_links import bundle as claim_bundle, requirements, AT
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "candidate/v0.10.0"
@@ -59,6 +59,12 @@ def test_package_resolves_cross_target_foundation_claim_without_treating_token_a
 
     assert intake(package) == (0, {'structurallyConsistent': True,
                                    'assessmentState': 'author-side-structure-only', 'errors': []})
+    invalid_shape = copy.deepcopy(package)
+    invalid_shape['profiles'] = [{'id': profile}]
+    assert intake(invalid_shape)[0] == 1  # Malformed input gets a verdict, not a CLI crash.
+    invalid_shape = copy.deepcopy(package)
+    invalid_shape['profileClaims'][0]['claimArtifactId'] = ['agent-claim-bundle']
+    assert intake(invalid_shape)[0] == 1
     assert 'profile claim assessment time required' in intake(package, None)[1]['errors']
     missing = copy.deepcopy(package)
     missing.pop('profileClaims')
@@ -99,6 +105,25 @@ def test_package_resolves_cross_target_foundation_claim_without_treating_token_a
     limited = copy.deepcopy(package)
     limited['artifacts'][1]['sha256'] = hashlib.sha256(forged_content).hexdigest()
     assert intake(limited)[1]['structurallyConsistent'] is True  # No source authentication.
+
+    runtime = 'gaam:profile:runtime-governance:0.10.0'
+    machine = 'gaam:profile:machine-actionable-governance:0.10.0'
+    composite = copy.deepcopy(data)
+    composite['claim']['profiles'] = [runtime, machine]
+    composite['claim']['target'] = 'policy-engine'
+    composite['claim']['applicableRequirements'] = sorted(
+        set(requirements('runtime-governance')) | set(requirements('machine-actionable-governance')))
+    content = json.dumps({'claim': composite['claim'], 'dependencies': composite['dependencies']}).encode()
+    (tmp_path / 'claim-bundle.json').write_bytes(content)
+    unlisted = copy.deepcopy(package)
+    unlisted['profiles'] = [runtime]
+    unlisted['profileClaims'] = [{'profile': runtime, 'claimArtifactId': 'agent-claim-bundle'}]
+    unlisted['artifacts'][1]['sha256'] = hashlib.sha256(content).hexdigest()
+    assert intake(unlisted)[1]['errors'] == ['profile claim contains unlisted profile']
+    complete = copy.deepcopy(unlisted)
+    complete['profiles'].append(machine)
+    complete['profileClaims'].append({'profile': machine, 'claimArtifactId': 'agent-claim-bundle'})
+    assert intake(complete)[1]['structurallyConsistent'] is True
 
 
 def test_missing_or_mismatched_declaration_and_unsafe_floor_fail():
