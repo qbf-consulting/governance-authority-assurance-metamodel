@@ -81,6 +81,10 @@ def test_package_resolves_cross_target_foundation_claim_without_treating_token_a
     stale = copy.deepcopy(package)
     assert 'CLAIM_OUTSIDE_VALIDITY' in intake(stale, '2027-01-01T00:00:00Z')[1]['errors']
     assert 'package outside declared effective period' in intake(stale, '2027-01-01T00:00:00Z')[1]['errors']
+    bounded = copy.deepcopy(package)
+    bounded['effectiveUntil'] = '2026-12-11T13:00:00Z'
+    assert intake(bounded, '2026-12-11T13:00:00Z')[1]['errors'] == [
+        'package outside declared effective period']  # Claim remains valid at this instant.
     unrelated = copy.deepcopy(data)
     unrelated['dependencies']['framework-claim1']['subjectId'] = 'urn:other:framework'
     forged_content = json.dumps({'claim': unrelated['claim'], 'dependencies': unrelated['dependencies']}).encode()
