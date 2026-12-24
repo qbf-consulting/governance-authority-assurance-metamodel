@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+from test_v010_claim_links import bundle as claim_bundle, AT
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "candidate/v0.10.0"
@@ -29,6 +31,74 @@ def test_cli_accepts_candidate_example_with_narrow_result():
                                       "assessmentState": "author-side-structure-only", "errors": []}
     old = json.loads((ROOT / "schemas/gaam-package.schema.json").read_text())
     assert not Draft202012Validator(old).is_valid(example())
+
+
+def test_package_resolves_cross_target_foundation_claim_without_treating_token_as_evidence(tmp_path):
+    package = example()
+    data = claim_bundle()
+    profile = data['claim']['profiles'][0]
+    data['claim']['governingFramework'] = package['frameworkId']
+    data['dependencies']['framework-claim1']['subjectId'] = package['frameworkId']
+    package['profiles'] = [profile]
+    package['schemas'].append('conformance-claim.schema.json')
+    package['profileClaims'] = [{'profile': profile, 'claimArtifactId': 'agent-claim-bundle'}]
+    content = json.dumps({'claim': data['claim'], 'dependencies': data['dependencies']}).encode()
+    package['artifacts'].append({'id': 'agent-claim-bundle', 'path': 'claim-bundle.json',
+                                 'mediaType': 'application/json', 'sha256': hashlib.sha256(content).hexdigest()})
+    (tmp_path / 'declared-parameters.json').write_bytes((BASE / 'examples/declared-parameters.json').read_bytes())
+    (tmp_path / 'claim-bundle.json').write_bytes(content)
+    path = tmp_path / 'package.json'
+
+    def intake(value, at=AT):
+        path.write_text(json.dumps(value))
+        cmd = [sys.executable, str(BASE / 'validate_package.py'), str(path)]
+        if at is not None:
+            cmd += ['--at', at]
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        return result.returncode, json.loads(result.stdout)
+
+    assert intake(package) == (0, {'structurallyConsistent': True,
+                                   'assessmentState': 'author-side-structure-only', 'errors': []})
+    assert 'profile claim assessment time required' in intake(package, None)[1]['errors']
+    missing = copy.deepcopy(package)
+    missing.pop('profileClaims')
+    schema = json.loads((BASE / 'schemas/gaam-package.schema.json').read_text())
+    parameter_schema = json.loads((BASE / 'schemas/declared-parameters.schema.json').read_text())
+    registry = Registry().with_resource(parameter_schema['$id'], Resource.from_contents(parameter_schema))
+    validator = Draft202012Validator(schema, registry=registry)
+    assert validator.is_valid(example())
+    assert not validator.is_valid(missing)
+    assert 'profile claim set does not match non-Foundation profiles' in intake(missing)[1]['errors']
+    substituted = copy.deepcopy(package)
+    substituted['profileClaims'][0]['claimArtifactId'] = package['artifacts'][0]['id']
+    assert 'profile claim bundle invalid' in intake(substituted)[1]['errors']
+    duplicate = copy.deepcopy(package)
+    duplicate['profileClaims'].append(copy.deepcopy(duplicate['profileClaims'][0]))
+    assert 'profile claim set does not match non-Foundation profiles' in intake(duplicate)[1]['errors']
+    tampered = copy.deepcopy(package)
+    tampered['artifacts'][1]['sha256'] = '0' * 64
+    assert 'profile claim artifact is missing or not digest-verified JSON' in intake(tampered)[1]['errors']
+    stale = copy.deepcopy(package)
+    assert 'CLAIM_OUTSIDE_VALIDITY' in intake(stale, '2027-01-01T00:00:00Z')[1]['errors']
+    assert 'package outside declared effective period' in intake(stale, '2027-01-01T00:00:00Z')[1]['errors']
+    bounded = copy.deepcopy(package)
+    bounded['effectiveUntil'] = '2026-12-11T13:00:00Z'
+    assert intake(bounded, '2026-12-11T13:00:00Z')[1]['errors'] == [
+        'package outside declared effective period']  # Claim remains valid at this instant.
+    unrelated = copy.deepcopy(data)
+    unrelated['dependencies']['framework-claim1']['subjectId'] = 'urn:other:framework'
+    forged_content = json.dumps({'claim': unrelated['claim'], 'dependencies': unrelated['dependencies']}).encode()
+    (tmp_path / 'claim-bundle.json').write_bytes(forged_content)
+    unrelated_package = copy.deepcopy(package)
+    unrelated_package['artifacts'][1]['sha256'] = hashlib.sha256(forged_content).hexdigest()
+    assert 'UNRELATED_FRAMEWORK' in intake(unrelated_package)[1]['errors']
+    forged_issuer = copy.deepcopy(data)
+    forged_issuer['dependencies']['framework-claim1']['issuedBy'] = 'unverified-issuer'
+    forged_content = json.dumps({'claim': forged_issuer['claim'], 'dependencies': forged_issuer['dependencies']}).encode()
+    (tmp_path / 'claim-bundle.json').write_bytes(forged_content)
+    limited = copy.deepcopy(package)
+    limited['artifacts'][1]['sha256'] = hashlib.sha256(forged_content).hexdigest()
+    assert intake(limited)[1]['structurallyConsistent'] is True  # No source authentication.
 
 
 def test_missing_or_mismatched_declaration_and_unsafe_floor_fail():
