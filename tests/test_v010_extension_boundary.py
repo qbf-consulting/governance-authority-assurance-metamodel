@@ -61,6 +61,7 @@ def test_package_extension_cannot_weaken_parameter_floor(tmp_path):
     package = example("gaam-package")
     package["extensions"] = {OVERRIDE: {"failureMode": "deny", "status": "active"}}
     shutil.copyfile(BASE / "examples/declared-parameters.json", tmp_path / "declared-parameters.json")
+    shutil.copyfile(BASE / "examples/integrity-manifest.json", tmp_path / "integrity-manifest.json")
     path = tmp_path / "package.json"
     path.write_text(json.dumps(package))
     command = [sys.executable, str(BASE / "validate_package.py"), str(path)]
