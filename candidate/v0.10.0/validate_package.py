@@ -21,6 +21,12 @@ def check(package, package_dir=None, at=None):
     Draft202012Validator.check_schema(schema)
     registry = Registry().with_resource(parameter_schema["$id"], Resource.from_contents(parameter_schema))
     checker = FormatChecker()
+    typed_schemas = {}
+    for schema_path in (BASE / "schemas").glob("*.schema.json"):
+        artifact_schema = json.loads(schema_path.read_text())
+        artifact_type = artifact_schema.get("properties", {}).get("type", {}).get("const")
+        if artifact_type:
+            typed_schemas[artifact_type] = artifact_schema
     errors = [error.message for error in Draft202012Validator(
         schema, registry=registry, format_checker=checker).iter_errors(package)]
     if checker.conforms("invalid", "date-time"):
@@ -83,9 +89,17 @@ def check(package, package_dir=None, at=None):
                     if isinstance(artifact.get("id"), str):
                         verified[artifact["id"]] = content
                     try:
-                        matching_declaration |= canonical_json(parse_json(content)) == canonical_json(declarations)
+                        parsed = parse_json(content)
                     except (UnicodeDecodeError, ValueError):
-                        pass
+                        errors.append(f"invalid JSON artifact: {artifact['path']}")
+                    else:
+                        matching_declaration |= canonical_json(parsed) == canonical_json(declarations)
+                        if isinstance(parsed, dict) and isinstance(parsed.get("type"), str) and parsed["type"] in typed_schemas:
+                            artifact_errors = list(Draft202012Validator(
+                                typed_schemas[parsed["type"]], registry=registry,
+                                format_checker=checker).iter_errors(parsed))
+                            if artifact_errors:
+                                errors.append(f"artifact schema mismatch: {artifact['path']}: {artifact_errors[0].message}")
         if not matching_declaration:
             errors.append("embedded parameter declaration has no matching digest-verified JSON artifact")
         manifest_id = package.get("integrity", {}).get("manifest") if isinstance(package.get("integrity"), dict) else None
