@@ -41,7 +41,7 @@ def evaluate(data):
 
 
 def test_distinct_agent_and_framework_claims_can_link_structurally():
-    assert evaluate(bundle()) == {"structurallyConsistent": True, "errors": []}
+    assert evaluate(bundle()) == {"structurallyConsistent": True, "errors": [], "assessmentState": "author-side-structure-only"}
 
 
 def test_claimant_is_required_separately_from_issuer_in_claim_bundle():
@@ -122,7 +122,8 @@ def test_same_version_manifest_exclusion_override_fails_at_claim_cli(tmp_path):
     run = subprocess.run([sys.executable, str(candidate / "validate_claim.py")],
                          input=json.dumps(data), text=True, capture_output=True, check=True)
     assert json.loads(run.stdout) == {
-        "structurallyConsistent": False, "errors": ["MANIFEST_CONTRACT_INVALID"]}
+        "structurallyConsistent": False, "errors": ["MANIFEST_CONTRACT_INVALID"],
+        "assessmentState": "author-side-structure-only"}
 
 
 def test_same_version_manifest_requirement_substitution_fails_at_claim_cli(tmp_path):
@@ -142,7 +143,8 @@ def test_same_version_manifest_requirement_substitution_fails_at_claim_cli(tmp_p
         run = subprocess.run([sys.executable, str(candidate / "validate_claim.py")],
                              input=json.dumps(data), text=True, capture_output=True, check=True)
         assert json.loads(run.stdout) == {
-            "structurallyConsistent": False, "errors": ["MANIFEST_CONTRACT_INVALID"]}
+            "structurallyConsistent": False, "errors": ["MANIFEST_CONTRACT_INVALID"],
+            "assessmentState": "author-side-structure-only"}
 
 
 def test_complete_mapping_still_does_not_prove_requirement_evidence():
@@ -156,7 +158,7 @@ def test_structural_claim_and_outcome_do_not_compose_into_effect_admission():
     data = bundle()
     data["dependencies"]["framework-claim1"]["issuedBy"] = "untrusted-issuer"
     data["dependencies"]["framework-claim1"]["evidence"] = ["fabricated-pointer"]
-    assert evaluate(data) == {"structurallyConsistent": True, "errors": []}
+    assert evaluate(data) == {"structurallyConsistent": True, "errors": [], "assessmentState": "author-side-structure-only"}
     sample = json.loads((CLI.parent / "examples/effect-binding.json").read_text())
     for outcome, conditions, reason in (
         ("deny", [], "NON_ADMITTING_OUTCOME"),
@@ -183,9 +185,9 @@ def test_declared_dependency_level_bounds_claim_level_at_cli():
     assert validator("conformance-claim").is_valid(data["claim"])
     assert "DEPENDENCY_LEVEL_FLOOR: gaam:profile:foundation:0.10.0" in evaluate(data)["errors"]
     data["dependencies"]["framework-claim1"]["level"] = "L2"
-    assert evaluate(data) == {"structurallyConsistent": True, "errors": []}
+    assert evaluate(data) == {"structurallyConsistent": True, "errors": [], "assessmentState": "author-side-structure-only"}
     data["dependencies"]["framework-claim1"]["level"] = "L3"
-    assert evaluate(data) == {"structurallyConsistent": True, "errors": []}
+    assert evaluate(data) == {"structurallyConsistent": True, "errors": [], "assessmentState": "author-side-structure-only"}
     data["dependencies"]["framework-claim1"]["level"] = "L0"
     assert "DEPENDENCY_LEVEL_FLOOR: gaam:profile:foundation:0.10.0" in evaluate(data)["errors"]
     data["claim"]["level"] = "L1"

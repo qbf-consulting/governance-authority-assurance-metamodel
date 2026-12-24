@@ -117,7 +117,8 @@ def main():
         errors = inspect_claim(bundle["claim"], bundle["dependencies"], at)
     except (ValueError, KeyError, TypeError, AttributeError):
         errors = ["INVALID_BUNDLE"]
-    print(json.dumps({"structurallyConsistent": not errors, "errors": errors}))
+    print(json.dumps({"structurallyConsistent": not errors, "errors": errors,
+                      "assessmentState": "author-side-structure-only"}))
 
 
 if __name__ == "__main__":

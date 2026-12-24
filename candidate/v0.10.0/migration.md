@@ -61,6 +61,8 @@ During a candidate assessment, record newly encountered schema/text conflicts in
 
 Maintain v0.9.0 evaluation for historical claims while piloting v0.10.0 on isolated artifacts. Never interpret a v0.9.0 profile identifier as the new obligation set. Treat a draft validator's positive result as structural evidence only. Publish a final cross-edition mapping, release notes and recovery procedure when the complete v0.10.0 release is validated. Existing evidence may be reused only after its subject, edition, configuration, time, provenance and applicability are re-established; otherwise request fresh evidence.
 
+The candidate `validate_claim.py` CLI now includes `assessmentState: author-side-structure-only` in both positive and negative JSON output, alongside its existing `structurallyConsistent` and `errors` fields. Adopters parsing exact JSON objects must accept this additive field; a structural positive still cannot be presented as a conformance verdict. The v0.9 kit and claims are unchanged.
+
 ## Not ready for operational migration
 
 The candidate has a complete family inventory and an author-side sixteen-family structural audit, but lacks final accepted schema/text parity and consumer migration, an authenticated decision-receipt verification and atomic replay contract, a full scope algebra, live authority/status integration, requirement-specific tests for the [reported gaps](requirement-traceability.json), threat/privacy disposition, and final publication evidence. These are dependencies, not approvals being withheld. [Review #135](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135) remains the tracking record.
