@@ -78,6 +78,22 @@ def test_missing_result_empty_pass_and_self_asserted_acceptance_fail(tmp_path):
     assert 'ACCEPTANCE_NOT_SUPPORTED' in run(tmp_path)[1]['errors']
 
 
+def test_evidence_or_review_lifecycle_cannot_be_laundered_through_structural_intake(tmp_path):
+    report, manifest, directory = setup(tmp_path)
+    for status in ('evidence-complete', 'reviewed', 'superseded'):
+        report['reportStatus'] = status
+        save(directory, report, manifest)
+        code, result = run(tmp_path)
+        assert code == 1
+        assert result == {'structurallyConsistent': False,
+                          'errors': ['LIFECYCLE_STATUS_NOT_SUPPORTED'],
+                          'assessmentState': 'author-side-structure-only'}
+    report['reportStatus'] = 'structurally-valid'
+    save(directory, report, manifest)
+    assert run(tmp_path)[1] == {'structurallyConsistent': True, 'errors': [],
+                                'assessmentState': 'author-side-structure-only'}
+
+
 def test_path_escape_and_unknown_requirement_fail_closed(tmp_path):
     report, manifest, directory = setup(tmp_path)
     assert run(tmp_path, '../outside.json')[1]['errors'] == ['REPORT_UNAVAILABLE_OR_INVALID']
