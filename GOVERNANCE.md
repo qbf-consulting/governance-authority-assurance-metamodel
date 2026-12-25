@@ -52,7 +52,7 @@ Pre-1.0 minor releases may introduce normative changes. Patch releases are reser
 A contributor may request reconsideration by opening a governance issue that states the disputed decision, unaddressed evidence and proposed remedy. The final disposition must be documented.
 ## v0.9.x Candidate change control
 
-GAAM v0.9.2 is the current normative Candidate baseline. The v0.9.x series retains the v0.9.0 semantic and canonical-artifact identifiers unless a governed change explicitly requires otherwise. Normative, schema, profile and conformance changes require an identified authority, traceability impact, validation evidence and maintainer approval. Revocation or supersession of published artifacts must preserve reconstructable history.
+GAAM v0.9.0 is the current normative Candidate edition, distributed in v0.9.5. The v0.9.x series retains the v0.9.0 semantic and canonical-artifact identifiers unless a governed change explicitly requires otherwise. Normative, schema, profile and conformance changes require an identified authority, traceability impact, validation evidence and maintainer approval. Revocation or supersession of published artifacts must preserve reconstructable history.
 
 ## Evidence-gated normative promotion
 
