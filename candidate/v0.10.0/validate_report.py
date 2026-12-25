@@ -37,6 +37,8 @@ def inspect(root, report_path):
         return ['MANIFEST_CONTRACT_INVALID']
     if report['reportStatus'] == 'accepted':
         errors.append('ACCEPTANCE_NOT_SUPPORTED')
+    elif report['reportStatus'] not in {'submitted', 'structurally-valid'}:
+        errors.append('LIFECYCLE_STATUS_NOT_SUPPORTED')
     declared = set(report['requirementsEvaluated'])
     if declared - REQUIREMENTS:
         errors.append('UNKNOWN_REQUIREMENT')
