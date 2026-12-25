@@ -19,12 +19,12 @@
     {
       "remedy": "documentation-clarification",
       "disposition": "insufficient",
-      "rationale": "Errata can disclose 0.9 limitations but cannot version the changed claim targets, authority bounds or artifact structure. This judgment still needs final per-change review under G3."
+      "rationale": "The edition-wide remedy review evaluates documentation against each material change group. Errata remain useful for frozen 0.9 limits, but cannot change mapped targets, mandatory strength or artifact obligations."
     },
     {
       "remedy": "informative-pattern",
       "disposition": "insufficient",
-      "rationale": "Partial comparators expose false success but cannot themselves change the normative obligations or migration interpretation. The full alternative review remains open under G4."
+      "rationale": "The edition-wide remedy review evaluates informative patterns against each material change group. Partial comparators illustrate boundaries but cannot change normative obligations or migrate an old claim."
     }
   ],
   "implementationEvidence": [
@@ -387,19 +387,21 @@
     },
     {
       "id": "G3",
-      "state": "not-satisfied",
+      "state": "satisfied",
       "evidence": [
-        "candidate/v0.10.0/change-decision.md"
+        "candidate/v0.10.0/change-decision.md",
+        "candidate/v0.10.0/remedy-alternatives-review.md"
       ],
-      "rationale": "The broad normative correction has not yet documented why clarification alone is insufficient for every material change."
+      "rationale": "The edition-wide review weighs this lower-impact remedy across material change groups, retains its legitimate historical or illustrative use, and explains why the changed conformance contract requires a new version. Final-source acceptance remains separate."
     },
     {
       "id": "G4",
-      "state": "not-satisfied",
+      "state": "satisfied",
       "evidence": [
-        "candidate/v0.10.0/adopter-walkthrough.md"
+        "candidate/v0.10.0/adopter-walkthrough.md",
+        "candidate/v0.10.0/remedy-alternatives-review.md"
       ],
-      "rationale": "Informative comparators exist, but the disposition of guidance or pattern remedies against the full contract is incomplete."
+      "rationale": "The edition-wide review weighs this lower-impact remedy across material change groups, retains its legitimate historical or illustrative use, and explains why the changed conformance contract requires a new version. Final-source acceptance remains separate."
     },
     {
       "id": "G5",
@@ -497,7 +499,7 @@
   "releaseImpact": "release-required",
   "proposedTargetVersion": "0.10.0",
   "notes": [
-    "Open operational candidate only; no accepted decision exists. The six satisfied gates reflect author-side scope or problem evidence, not release readiness.",
+    "Open operational candidate only; no accepted decision exists. Eight satisfied gates reflect bounded author-side problem, alternatives, impact or authority evidence, not release readiness.",
     "Independent implementation, evaluation and interoperability are unverified under the version-scoped Candidate policy; no L4, certification or production authorization claim follows.",
     "Source inventory is based on candidate tree at main 94c81b0; reassess all gate judgments against the eventual final source head."
   ]
