@@ -8,6 +8,8 @@ normative_status: "Incomplete candidate; no v0.10.0 claim yet"
 
 **Current publication:** specification edition v0.9.0, distribution v0.9.5. **Proposed:** v0.10.0 Candidate, incomplete and not claimable. Keep v0.9.0 artifacts and evidence under their original identifiers for historical interpretation.
 
+For offline historical schema validation, use the [exact-ID local resolver](../../docs/schema-resolution.md) from a pinned checkout. It checks frozen v0.9.0 schema bytes against the v0.9.5 checksum manifest and fails for a v0.10 identifier; it does not migrate old evidence or establish current hosted retrieval.
+
 At the transition, the first release of a v0.10.0 normative edition will also be distribution v0.10.0, with semantic and canonical artifact versions v0.10.0. Later maintenance patches may carry the unchanged v0.10.0 edition and must display both numbers. The release workflow checks this identity boundary; the rest of the versioned validators and publication pipeline still need migration before the draft can be promoted.
 
 The [exact requirement and profile crosswalk](requirement-migration.json) maps every candidate ID to its 0.9.0 source-profile membership, if any, and its v0.10.0 candidate-profile membership. Its generated check retains 190 IDs, adds 91 and removes none. A retained ID does not transfer the old profile claim or prove that its wording and applicability are unchanged. The [overlap register](requirement-aliases.json) distinguishes restatements from complementary obligations; it does not waive any ID.
