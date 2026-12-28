@@ -641,7 +641,7 @@ A **decision receipt** is a record sufficient to explain and reconstruct why a c
 - obligations and review route;
 - integrity protection.
 
-**GAAM-RUN-005:** Each consequential effect **MUST** produce a decision receipt or reference an existing receipt that identifies that effect and satisfies the applicable profile contents. The receipt **MUST** meet the effect’s declared risk and accountability requirements; a dangling reference is not a receipt.
+**GAAM-RUN-005:** Each consequential effect **MUST** produce a decision receipt or reference an existing receipt that identifies that effect and satisfies the applicable profile contents. The receipt **MUST** meet the effect’s declared risk and accountability requirements; a dangling reference is not a receipt. When the v0.10.0 decision-receipt schema's `effectDigest` is used, it **MUST** be the lowercase hexadecimal SHA-256 of RFC 8785 canonical UTF-8 JSON for an object containing exactly `id` (the receipt's `effect`) and `parameters` (the material effect parameters). Input **MUST** satisfy I-JSON, including unique object member names and representable numbers; invalid input cannot establish a binding. The receipt's `integrity.canonicalization` applies separately to receipt integrity and does not override this effect projection.
 
 **GAAM-RUN-006:** A receipt **MUST NOT** expose confidential evidence beyond what is necessary for authorised audit, review or challenge.
 

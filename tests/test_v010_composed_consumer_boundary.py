@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+import rfc8785
 
 BASE = Path(__file__).resolve().parents[1] / "candidate/v0.10.0"
 
@@ -21,8 +22,7 @@ def test_single_use_receipt_replay_and_revocation_across_real_clis():
     current = json.loads((BASE / "examples/unenforced-decision.json").read_text())
     receipt = effect["receipt"]
     effect["requestedEffect"] = {"id": "pay", "parameters": {"amount": "50"}}
-    projection = json.dumps(effect["requestedEffect"], sort_keys=True, separators=(",", ":"),
-                            ensure_ascii=False, allow_nan=False).encode("utf-8")
+    projection = rfc8785.dumps(effect["requestedEffect"])
     receipt["effect"] = "pay"
     receipt["effectDigest"] = hashlib.sha256(projection).hexdigest()
     assert receipt["maxUses"] == 1
