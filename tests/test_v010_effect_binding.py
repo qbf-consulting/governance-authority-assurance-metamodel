@@ -61,3 +61,24 @@ def test_forged_consistent_receipt_is_deliberate_false_success():
     forged["receipt"]["integrity"]["digest"] = "f" * 64
     assert module.check(forged)["effectBindingConsistent"] is True
     assert module.check(forged)["assessmentState"] == "unverified-receipt-and-replay-only"
+
+
+def test_numeric_effect_digest_from_javascript_is_not_interoperable():
+    # SHA-256 of JSON.stringify({id:"pay-vendor",parameters:
+    # {amount:1,currency:"USD",recipient:"vendor-a"}}). Python parses both
+    # JSON 1 and 1.0 as equal numeric values but serializes 1.0 differently.
+    case = sample()
+    case["requestedEffect"]["parameters"]["amount"] = 1.0
+    case["receipt"]["effectDigest"] = (
+        "42d8aba499564d81ec7c3c01750dc9e63fe8fe9d10bc449ebbc886b492c06af8")
+    run = subprocess.run([sys.executable, str(BASE / "check_effect_binding.py")],
+                         input=json.dumps(case), text=True, capture_output=True, check=True)
+    assert json.loads(run.stdout) == {
+        "effectBindingConsistent": False, "reason": "EFFECT_DIGEST_MISMATCH",
+        "assessmentState": "unverified-receipt-and-replay-only"}
+    # An issuer using this comparator's own serializer can still make the
+    # projection appear consistent; that is no cross-runtime assurance.
+    case["receipt"]["effectDigest"] = module.hashlib.sha256(
+        json.dumps(case["requestedEffect"], sort_keys=True, separators=(",", ":"),
+                   ensure_ascii=False, allow_nan=False).encode("utf-8")).hexdigest()
+    assert module.check(case)["effectBindingConsistent"] is True
