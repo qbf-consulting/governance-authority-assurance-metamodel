@@ -64,6 +64,18 @@ def test_completed_remedy_needs_timestamp_and_pending_is_not_completed():
     assert list(v.iter_errors(x))
 
 
+def test_completed_remedy_with_invented_links_is_only_structurally_valid():
+    v, _ = validator('remedy')
+    x = remedy()
+    x.update(status='completed', completedAt=NOW,
+             originalDecision='invented-decision', originalEffect='invented-effect')
+    assert list(v.iter_errors(x)) == []
+    # No decision/effect resolver or execution record was supplied; schema
+    # validity alone cannot establish GAAM-APR-003 linked completion.
+    x.pop('originalEffect')
+    assert list(v.iter_errors(x))
+
+
 def test_appeal_outcome_and_decision_time_are_bound_to_terminal_status():
     current,_ = validator('appeal')
     frozen,_ = validator('appeal', historical=True)
