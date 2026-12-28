@@ -357,7 +357,7 @@
     "revocationSupersession": "Historical 0.9 claims retain their meaning. Candidate propagation and unenforced decisions require current-state reassessment; operational source status remains unverified.",
     "privacySecurityAffectedParty": "Cross-context receipt linkability, notice delivery, challenge and remedy need actual disclosure and affected-party paths; author-side review is incomplete.",
     "threatModel": "Thirty-six candidate threats are inventoried, with material controls and residual-risk dispositions still open.",
-    "interoperability": "Candidate schema and profile identifiers are distinct; local tokens do not assert a registered namespace. Cross-implementation behavior and publisher authority are unverified.",
+    "interoperability": "Versioned schema/profile identities and downgrade non-mappings are reviewed in candidate/v0.10.0/interoperability-impact-review.md. RFC 8785 effect bytes agree on three ECMAScript/Python vectors. Independent cross-implementation behavior, receipt issuers and publisher authority remain unverified.",
     "compatibilityMigration": "The crosswalk retains 190 IDs, adds 91 and changes wording on 13 retained paragraphs. Old claims cannot be relabelled; kit/report migration and hosted resolution remain open.",
     "conformanceTests": [
       "tests/test_v010_package.py",
@@ -414,11 +414,13 @@
     },
     {
       "id": "G6",
-      "state": "not-satisfied",
+      "state": "satisfied",
       "evidence": [
-        "candidate/v0.10.0/migration.md"
+        "candidate/v0.10.0/migration.md",
+        "candidate/v0.10.0/interoperability-impact-review.md",
+        "candidate/v0.10.0/examples/effect-digest-vectors.json"
       ],
-      "rationale": "Cross-implementation assumptions and non-mappings are identified, but final consumer and interoperability impact has not been dispositioned."
+      "rationale": "The author-side review evaluates versioned identities, candidate consumer and downgrade boundaries, effect bytes and residual interoperability assumptions. Three repository-produced ECMAScript vectors match the Python effect CLI. Independent implementations and operational interoperability remain unverified, as allowed for this Candidate; final-source changes or contradictory evidence reopen this judgment."
     },
     {
       "id": "G7",
@@ -499,7 +501,7 @@
   "releaseImpact": "release-required",
   "proposedTargetVersion": "0.10.0",
   "notes": [
-    "Open operational candidate only; no accepted decision exists. Eight satisfied gates reflect bounded author-side problem, alternatives, impact or authority evidence, not release readiness.",
+    "Open operational candidate only; no accepted decision exists. Nine satisfied gates reflect bounded author-side problem, alternatives, impact or authority evidence, not release readiness.",
     "Independent implementation, evaluation and interoperability are unverified under the version-scoped Candidate policy; no L4, certification or production authorization claim follows.",
     "Source inventory is based on candidate tree at main 94c81b0; reassess all gate judgments against the eventual final source head."
   ]
