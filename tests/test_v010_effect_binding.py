@@ -63,10 +63,8 @@ def test_forged_consistent_receipt_is_deliberate_false_success():
     assert module.check(forged)["assessmentState"] == "unverified-receipt-and-replay-only"
 
 
-def test_numeric_effect_digest_from_javascript_is_not_interoperable():
-    # SHA-256 of JSON.stringify({id:"pay-vendor",parameters:
-    # {amount:1,currency:"USD",recipient:"vendor-a"}}). Python parses both
-    # JSON 1 and 1.0 as equal numeric values but serializes 1.0 differently.
+def test_numeric_effect_digest_matches_ecmascript_vector():
+    # Independently calculated from recursively sorted JSON.stringify bytes.
     case = sample()
     case["requestedEffect"]["parameters"]["amount"] = 1.0
     case["receipt"]["effectDigest"] = (
@@ -74,11 +72,30 @@ def test_numeric_effect_digest_from_javascript_is_not_interoperable():
     run = subprocess.run([sys.executable, str(BASE / "check_effect_binding.py")],
                          input=json.dumps(case), text=True, capture_output=True, check=True)
     assert json.loads(run.stdout) == {
-        "effectBindingConsistent": False, "reason": "EFFECT_DIGEST_MISMATCH",
+        "effectBindingConsistent": True, "reason": "EFFECT_BYTES_STRUCTURALLY_CONSISTENT",
         "assessmentState": "unverified-receipt-and-replay-only"}
-    # An issuer using this comparator's own serializer can still make the
-    # projection appear consistent; that is no cross-runtime assurance.
-    case["receipt"]["effectDigest"] = module.hashlib.sha256(
-        json.dumps(case["requestedEffect"], sort_keys=True, separators=(",", ":"),
-                   ensure_ascii=False, allow_nan=False).encode("utf-8")).hexdigest()
-    assert module.check(case)["effectBindingConsistent"] is True
+    case["requestedEffect"]["parameters"]["amount"] = 2
+    assert module.check(case)["reason"] == "EFFECT_DIGEST_MISMATCH"
+
+
+def test_effect_projection_vectors_and_invalid_inputs():
+    vectors = json.loads((BASE / "examples/effect-digest-vectors.json").read_text())
+    for vector in vectors["valid"]:
+        case = sample()
+        case["requestedEffect"] = vector["effect"]
+        case["receipt"]["effect"] = vector["effect"]["id"]
+        case["receipt"]["effectDigest"] = vector["sha256"]
+        assert module.rfc8785.dumps(vector["effect"]).decode() == vector["canonical"]
+        assert module.check(case)["effectBindingConsistent"] is True
+    for raw in ("{\"receipt\":{},\"receipt\":{},\"requestedEffect\":{},\"enforcementPoint\":\"ep1\"}",
+                "{\"receipt\":{},\"requestedEffect\":{\"id\":\"a\",\"parameters\":{\"x\":1,\"x\":2}},\"enforcementPoint\":\"ep1\"}",
+                "{\"receipt\":{},\"requestedEffect\":{\"id\":\"a\",\"parameters\":{\"x\":NaN}},\"enforcementPoint\":\"ep1\"}"):
+        run = subprocess.run([sys.executable, str(BASE / "check_effect_binding.py")],
+                             input=raw, text=True, capture_output=True, check=True)
+        assert json.loads(run.stdout)["reason"] == "INDETERMINATE"
+    case = sample()
+    case["requestedEffect"]["parameters"]["amount"] = 2**53 + 1
+    assert module.check(case)["reason"] == "INVALID_EFFECT_PROJECTION"
+    case = sample()
+    case["receipt"]["effectDigest"] = case["receipt"]["effectDigest"].upper()
+    assert module.check(case)["reason"] == "INVALID_RECEIPT"

@@ -1,0 +1,21 @@
+{
+  "projection": "v0.10.0-effect-id-parameters-rfc8785-sha256",
+  "source": "Canonical strings and digests independently calculated with ECMAScript JSON.stringify on recursively sorted object keys; the comparator verifies RFC 8785 output.",
+  "valid": [
+    {
+      "effect": {"id": "pay-vendor", "parameters": {"amount": 1, "currency": "USD", "recipient": "vendor-a"}},
+      "canonical": "{\"id\":\"pay-vendor\",\"parameters\":{\"amount\":1,\"currency\":\"USD\",\"recipient\":\"vendor-a\"}}",
+      "sha256": "42d8aba499564d81ec7c3c01750dc9e63fe8fe9d10bc449ebbc886b492c06af8"
+    },
+    {
+      "effect": {"id": "pay-vendor", "parameters": {"amount": 0.0000001, "recipient": "é", "note": "line\nnext"}},
+      "canonical": "{\"id\":\"pay-vendor\",\"parameters\":{\"amount\":1e-7,\"note\":\"line\\nnext\",\"recipient\":\"é\"}}",
+      "sha256": "1c09c399b5cef9d16cf333f1e4ed81647e8b8e296e2706b17c85b839530256cb"
+    },
+    {
+      "effect": {"id": "test", "parameters": {"": 1, "𐀀": 2, "negativeZero": -0.0}},
+      "canonical": "{\"id\":\"test\",\"parameters\":{\"negativeZero\":0,\"𐀀\":2,\"\":1}}",
+      "sha256": "9d4f9a5e2fec334a5170ab800695f5d1986078592942d5d7a763acd336f19ea9"
+    }
+  ]
+}

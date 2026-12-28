@@ -250,7 +250,8 @@
     },
     "effectDigest": {
       "type": "string",
-      "pattern": "^[0-9a-fA-F]{64}$"
+      "description": "SHA-256 of the RFC 8785 canonical UTF-8 JSON object containing exactly the effect id and parameters; the distinct receipt integrity canonicalization does not govern this digest.",
+      "pattern": "^[0-9a-f]{64}$"
     },
     "validUntil": {
       "type": "string",

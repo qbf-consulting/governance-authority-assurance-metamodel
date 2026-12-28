@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+import rfc8785
 from jsonschema import Draft202012Validator, FormatChecker
 
 SCHEMA = json.loads((Path(__file__).parent / "schemas/decision-receipt.schema.json").read_text())
@@ -32,11 +33,11 @@ def check(payload):
     if receipt["effect"] != effect["id"] or receipt["enforcementPoint"] != payload["enforcementPoint"]:
         return result(False, "TARGET_MISMATCH")
     try:
-        projection = json.dumps(effect, sort_keys=True, separators=(",", ":"),
-                                ensure_ascii=False, allow_nan=False).encode("utf-8")
-    except (TypeError, ValueError, OverflowError):
+        projection = rfc8785.dumps(effect)
+    except (rfc8785.CanonicalizationError, TypeError, ValueError, OverflowError,
+            UnicodeError):
         return result(False, "INVALID_EFFECT_PROJECTION")
-    if hashlib.sha256(projection).hexdigest() != receipt["effectDigest"].lower():
+    if hashlib.sha256(projection).hexdigest() != receipt["effectDigest"]:
         return result(False, "EFFECT_DIGEST_MISMATCH")
     if receipt["outcome"] == "restrict":
         return result(False, "RESTRICTION_NOT_EVALUATED")
@@ -46,9 +47,21 @@ def check(payload):
 
 
 def main():
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate JSON member")
+            obj[key] = value
+        return obj
+
+    def reject_constant(value):
+        raise ValueError("non-JSON numeric constant")
+
     try:
-        outcome = check(json.load(sys.stdin))
-    except (ValueError, TypeError, KeyError, AttributeError):
+        outcome = check(json.load(sys.stdin, object_pairs_hook=unique_object,
+                                  parse_constant=reject_constant))
+    except (ValueError, TypeError, KeyError, AttributeError, UnicodeError):
         outcome = {"effectBindingConsistent": False, "reason": "INDETERMINATE",
                    "assessmentState": "unverified-receipt-and-replay-only"}
     print(json.dumps(outcome))
