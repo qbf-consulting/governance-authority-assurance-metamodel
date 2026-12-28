@@ -2,9 +2,11 @@
 """Generate GAAM specification readiness and external evidence maturity independently."""
 from pathlib import Path
 import json,sys
+from jsonschema import Draft202012Validator, FormatChecker
 ROOT=Path(__file__).resolve().parents[1]
 RELEASE=json.loads((ROOT/'release.json').read_text()); VERSION=RELEASE.get('semanticBaseline',RELEASE.get('normativeVersion',RELEASE['version']))
 def load(path): return json.loads((ROOT/path).read_text())
+report_validator=Draft202012Validator(load('implementation-reports/implementation-report.schema.json'),format_checker=FormatChecker())
 def refs_for_review(name):
     path=f'governance/reviews/{name}.json'; obj=load(path); return obj,[path]+obj.get('evidence',[])
 issues=load('governance/candidate-issues.json'); issue_by_id={x['id']:x for x in issues.get('issues',[])}
@@ -12,7 +14,9 @@ classification={x['id']:x for x in load('governance/v1-gate-classification.json'
 reports=[]; reports_dir=ROOT/'implementation-reports/reports'
 if reports_dir.exists():
     for p in sorted(reports_dir.glob('*.json')): reports.append((p,json.loads(p.read_text())))
-accepted=[(p,o) for p,o in reports if o.get('reportStatus')=='accepted' and not o.get('synthetic',False)]
+# Readiness is edition-specific. A candidate report must not become 0.9 evidence
+# merely because a caller runs this builder without the broader repository validator.
+accepted=[(p,o) for p,o in reports if o.get('reportStatus')=='accepted' and o.get('synthetic') is False and o.get('gaamVersion')==VERSION and report_validator.is_valid(o)]
 accepted_ids=[o.get('reportId') for _,o in accepted]
 independent=[(p,o) for p,o in accepted if o.get('independence',{}).get('classification')=='independent' and o.get('independence',{}).get('relationshipsDisclosed') is True]
 def qualifies(o):

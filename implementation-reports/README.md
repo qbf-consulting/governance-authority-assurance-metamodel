@@ -47,6 +47,8 @@ submitted
 
 Only a non-synthetic report in `accepted` state can contribute to candidate readiness. Acceptance must identify the accepting authority, time, and decision evidence. To count toward the independent-implementation exit criterion, the report must additionally declare an independent assessor, disclose relevant relationships, and contain no failed or indeterminate evaluated result or open exception.
 
+The current readiness builder counts only schema-valid reports for the published 0.9.0 edition. It ignores v0.10 Candidate reports and mixed-edition profile lists, even when their status says `accepted`. Run `python scripts/validate.py` before interpreting generated readiness: the builder's edition and shape guard does not itself verify evidence bytes, acceptance authority or report provenance. Candidate structural intake remains separate and cannot be converted into an accepted 0.9 report by relabelling.
+
 The machine-readable contract does not replace the narrative report. The JSON record exists so version, implementation provenance, profile and requirement coverage, result state, evidence integrity, independence, limitations and reassessment triggers can be tested consistently.
 
 ## Claim boundary
