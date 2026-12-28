@@ -355,8 +355,8 @@
     ],
     "authorityDelegation": "The edition bounds source authority, scope, redelegation, agent state and effect admission; local comparators cannot authenticate live authority.",
     "revocationSupersession": "Historical 0.9 claims retain their meaning. Candidate propagation and unenforced decisions require current-state reassessment; operational source status remains unverified.",
-    "privacySecurityAffectedParty": "Cross-context receipt linkability, notice delivery, challenge and remedy need actual disclosure and affected-party paths; author-side review is incomplete.",
-    "threatModel": "Thirty-six candidate threats are inventoried, with material controls and residual-risk dispositions still open.",
+    "privacySecurityAffectedParty": "The author-side Candidate publication impact review maps linkability, redaction, explanation, remedy and aggregation to requirements and reproduced false-success boundaries. Actual disclosure, delivery, access and independent evaluation remain unverified.",
+    "threatModel": "The 36 inventoried threats have grouped mechanism, candidate-control, observed-boundary and residual publication dispositions. No operational control effectiveness is established.",
     "interoperability": "Versioned schema/profile identities and downgrade non-mappings are reviewed in candidate/v0.10.0/interoperability-impact-review.md. RFC 8785 effect bytes agree on three ECMAScript/Python vectors. Independent cross-implementation behavior, receipt issuers and publisher authority remain unverified.",
     "compatibilityMigration": "The crosswalk retains 190 IDs, adds 91 and changes wording on 13 retained paragraphs. Old claims cannot be relabelled; kit/report migration and hosted resolution remain open.",
     "conformanceTests": [
@@ -442,20 +442,25 @@
     },
     {
       "id": "G9",
-      "state": "not-satisfied",
+      "state": "satisfied",
       "evidence": [
         "candidate/v0.10.0/privacy-redress-evidence-review.md",
+        "candidate/v0.10.0/release-impact-disposition.md",
+        "tests/test_v010_privacy_disclosure_boundary.py",
+        "tests/test_v010_redress.py",
         "governance/reviews/privacy-review.json"
       ],
-      "rationale": "Author-side counterexamples exist, but the privacy and affected-party release disposition and actual disclosure route are incomplete."
+      "rationale": "The author-side Candidate publication review dispositions linkability, redaction, explanation, remedy and aggregation consequences against specific false-success observations and explicit residual limits. No actual disclosure or delivery, control effectiveness or independent evaluation is claimed; later contradictory evidence reopens this impact judgment."
     },
     {
       "id": "G10",
-      "state": "not-satisfied",
+      "state": "satisfied",
       "evidence": [
-        "candidate/v0.10.0/threat-inventory.json"
+        "candidate/v0.10.0/threat-inventory.json",
+        "candidate/v0.10.0/release-impact-disposition.md",
+        "tests/test_v010_composed_consumer_boundary.py"
       ],
-      "rationale": "Thirty-six threats are inventoried; material control, residual-risk and release dispositions remain open."
+      "rationale": "All 36 inventory entries are grouped by actual failure mechanism with candidate obligations, tested structural boundaries and residual publication risks. The disposition is an author-side impact review, not evidence that an adopter's security controls operate or that every requirement has a test."
     },
     {
       "id": "G11",
@@ -501,7 +506,7 @@
   "releaseImpact": "release-required",
   "proposedTargetVersion": "0.10.0",
   "notes": [
-    "Open operational candidate only; no accepted decision exists. Nine satisfied gates reflect bounded author-side problem, alternatives, impact or authority evidence, not release readiness.",
+    "Open operational candidate only; no accepted decision exists. Eleven satisfied gates reflect bounded author-side problem, alternatives, impact or authority evidence, not release readiness.",
     "Independent implementation, evaluation and interoperability are unverified under the version-scoped Candidate policy; no L4, certification or production authorization claim follows.",
     "Source inventory is based on candidate tree at main 94c81b0; reassess all gate judgments against the eventual final source head."
   ]
