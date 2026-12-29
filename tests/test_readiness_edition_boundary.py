@@ -26,6 +26,15 @@ def test_readiness_builder_rejects_cross_edition_and_mixed_profile_reports(tmp_p
     mixed = dict(historical, reportId="GAAM-IR-MIXED-TEST",
                  profiles=["gaam:profile:foundation:0.9.0", "gaam:profile:agentic-systems:0.10.0"])
     (reports / "mixed.json").write_text(json.dumps(mixed))
+    no_decision = dict(historical, reportId="GAAM-IR-NO-DECISION", review={
+        "acceptedBy": None, "acceptedAt": None, "decisionEvidence": None})
+    (reports / "no-decision.json").write_text(json.dumps(no_decision))
+    missing = dict(historical, reportId="GAAM-IR-MISSING-DECISION", review={
+        **historical["review"], "decisionEvidence": "implementation-reports/reports/nonexistent.md"})
+    (reports / "missing-decision.json").write_text(json.dumps(missing))
+    escaped = dict(historical, reportId="GAAM-IR-ESCAPED-DECISION", review={
+        **historical["review"], "decisionEvidence": "../outside.md"})
+    (reports / "escaped-decision.json").write_text(json.dumps(escaped))
 
     result = subprocess.run([sys.executable, str(checkout / "scripts/build_candidate_readiness.py")],
                             cwd=checkout, capture_output=True, text=True, check=False)
