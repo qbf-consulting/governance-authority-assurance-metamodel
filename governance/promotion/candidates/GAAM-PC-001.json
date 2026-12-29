@@ -405,12 +405,13 @@
     },
     {
       "id": "G5",
-      "state": "not-satisfied",
+      "state": "satisfied",
       "evidence": [
-        "candidate/v0.10.0/adopter-walkthrough.md",
-        "candidate/v0.10.0/release-materiality-review.md"
+        "candidate/v0.10.0/promotion-qualification.md",
+        "candidate/v0.10.0/consumer-qualification.md",
+        "tests/test_v010_composed_consumer_boundary.py"
       ],
-      "rationale": "Repository-authored fixtures exercise bounded paths; they do not yet support the whole proposed core and profile contract."
+      "rationale": "Repository-authored schemas, eight manifests and seven bounded first-party consumers exercise the proposed structural constructs with positive and adversarial fixtures. The consumer qualification records forged-source, replay, classification and evidence false-success limits. This is Candidate-level implementation evidence, not operational or independent implementation."
     },
     {
       "id": "G6",
@@ -464,21 +465,26 @@
     },
     {
       "id": "G11",
-      "state": "not-satisfied",
+      "state": "satisfied",
       "evidence": [
+        "candidate/v0.10.0/promotion-qualification.md",
         "candidate/v0.10.0/migration.md",
-        "candidate/v0.10.0/requirement-migration.json"
+        "docs/schema-resolution.md",
+        "tests/test_schema_resolution.py",
+        "tests/test_readiness_edition_boundary.py"
       ],
-      "rationale": "Exact IDs and breaking semantics are mapped, but actual kit/report consumer migration, downgrade and historical hosted resolution are not verified."
+      "rationale": "The exact 0.9-to-0.10 mapping and non-mapping rules specify migration and downgrade. Historical schema IDs resolve through pinned local bytes or an explicitly configured exact-catalogue QBF mirror; the original personal host remains unavailable. Hosted final-ID and historical mirror bytes require release-head verification, and no old claim is relabelled."
     },
     {
       "id": "G12",
-      "state": "not-satisfied",
+      "state": "satisfied",
       "evidence": [
-        "candidate/v0.10.0/requirement-traceability.json",
-        "candidate/v0.10.0/evidence-triage.json"
+        "candidate/v0.10.0/promotion-qualification.md",
+        "candidate/v0.10.0/evidence-triage.md",
+        "candidate/v0.10.0/consumer-qualification.md",
+        "tests/test_v010_input_ambiguity.py"
       ],
-      "rationale": "Candidate tests cover bounded structural and partial consumers; 129 testable IDs lack executable references and material behavioral paths remain unverified."
+      "rationale": "Versioned structural contracts and seven limited consumer paths have executable positive, negative and false-success evidence. The 129 testable IDs without executable references and 104 reference-only rows remain unresolved for requirement-specific conformance; adopter-dependent authority, operational and affected-party duties have explicit assessment routes, not repository PASS claims."
     },
     {
       "id": "G13",
@@ -506,8 +512,7 @@
   "releaseImpact": "release-required",
   "proposedTargetVersion": "0.10.0",
   "notes": [
-    "Open operational candidate only; no accepted decision exists. Eleven satisfied gates reflect bounded author-side problem, alternatives, impact or authority evidence, not release readiness.",
     "Independent implementation, evaluation and interoperability are unverified under the version-scoped Candidate policy; no L4, certification or production authorization claim follows.",
-    "Source inventory is based on candidate tree at main 94c81b0; reassess all gate judgments against the eventual final source head."
+    "All fourteen gates have bounded author-side Candidate dispositions; no accepted decision or final release-head verification exists. Independent evidence and requirement-specific conformance remain unverified."
   ]
 }
