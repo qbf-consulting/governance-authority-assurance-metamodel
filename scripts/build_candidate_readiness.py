@@ -7,6 +7,14 @@ ROOT=Path(__file__).resolve().parents[1]
 RELEASE=json.loads((ROOT/'release.json').read_text()); VERSION=RELEASE.get('semanticBaseline',RELEASE.get('normativeVersion',RELEASE['version']))
 def load(path): return json.loads((ROOT/path).read_text())
 report_validator=Draft202012Validator(load('implementation-reports/implementation-report.schema.json'),format_checker=FormatChecker())
+def has_review_decision(o):
+    review=o.get('review',{})
+    reference=review.get('decisionEvidence')
+    if not review.get('acceptedBy') or not review.get('acceptedAt') or not isinstance(reference,str) or not reference:
+        return False
+    path=Path(reference)
+    resolved=(ROOT/path).resolve()
+    return not path.is_absolute() and resolved.is_relative_to(ROOT.resolve()) and resolved.is_file()
 def refs_for_review(name):
     path=f'governance/reviews/{name}.json'; obj=load(path); return obj,[path]+obj.get('evidence',[])
 issues=load('governance/candidate-issues.json'); issue_by_id={x['id']:x for x in issues.get('issues',[])}
@@ -16,7 +24,7 @@ if reports_dir.exists():
     for p in sorted(reports_dir.glob('*.json')): reports.append((p,json.loads(p.read_text())))
 # Readiness is edition-specific. A candidate report must not become 0.9 evidence
 # merely because a caller runs this builder without the broader repository validator.
-accepted=[(p,o) for p,o in reports if o.get('reportStatus')=='accepted' and o.get('synthetic') is False and o.get('gaamVersion')==VERSION and report_validator.is_valid(o)]
+accepted=[(p,o) for p,o in reports if o.get('reportStatus')=='accepted' and o.get('synthetic') is False and o.get('gaamVersion')==VERSION and report_validator.is_valid(o) and has_review_decision(o)]
 accepted_ids=[o.get('reportId') for _,o in accepted]
 independent=[(p,o) for p,o in accepted if o.get('independence',{}).get('classification')=='independent' and o.get('independence',{}).get('relationshipsDisclosed') is True]
 def qualifies(o):
