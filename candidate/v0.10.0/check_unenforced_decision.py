@@ -7,6 +7,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
 from scope import instant
+from validate_parameters import parse_json
 
 BASE = Path(__file__).resolve().parent
 
@@ -60,7 +61,7 @@ def check(payload):
 
 def main():
     try:
-        outcome = check(json.load(sys.stdin))
+        outcome = check(parse_json(sys.stdin.read()))
     except (ValueError, TypeError, KeyError, AttributeError):
         outcome = {"unenforcedDecisionConsistent": False, "reason": "INDETERMINATE",
                    "assessmentState": "unverified-current-status-and-receipt-only"}

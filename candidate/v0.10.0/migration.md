@@ -64,6 +64,15 @@ During a candidate assessment, record newly encountered schema/text conflicts in
 
 Maintain v0.9.0 evaluation for historical claims while piloting v0.10.0 on isolated artifacts. Never interpret a v0.9.0 profile identifier as the new obligation set. Treat a draft validator's positive result as structural evidence only. Publish a final cross-edition mapping, release notes and recovery procedure when the complete v0.10.0 release is validated. Existing evidence may be reused only after its subject, edition, configuration, time, provenance and applicability are re-established; otherwise request fresh evidence.
 
+| Consumer at the edition boundary | Supported action | Downgrade or non-mapping rule |
+|---|---|---|
+| Historical schema resolver | Select exact 0.9 catalogue `$id` and checksum-pinned local bytes; use the separately byte-checked QBF mirror only when explicitly configured. | A missing original host or mirror is a retrieval failure, never a candidate-schema fallback. The original host's 404 remains disclosed. |
+| Historical claim and package | Validate and retain under the frozen 0.9 contract. Issue a newly assessed candidate claim/package for the actual target, framework and requirements. | A 0.9 Foundation `document` or `package` target has no automatic candidate `framework` or `governance-package` equivalent; neither a renamed ID nor a copied digest transfers authority or assurance. |
+| Portable kit and readiness | Continue using the released 0.9 vectors and accepted-report pipeline for 0.9 evidence only. | The 0.9 readiness builder excludes candidate and mixed-edition reports; a kit PASS is vector agreement, not a v0.10 conformance result. |
+| Candidate report | Use the separate v0.10 structural intake with local evidence bytes and explicit `submitted` or `structurally-valid` status. | No accepted-report, E2, or 0.9 readiness route exists for this candidate format; archive old reports rather than relabelling them. |
+
+Recovery from an unsuccessful candidate migration is to continue evaluating the preserved 0.9 artifacts under their original edition while correcting or reassessing a **separate** candidate record. A failed candidate assessment cannot make the old claim newly valid or extend its historical validity period. The [first-party consumer qualification](consumer-qualification.md) specifies the tested partial CLI boundaries; hosted final schema availability and the maintainer's historical-resolution interpretation remain publication decisions.
+
 The candidate `validate_claim.py` CLI now includes `assessmentState: author-side-structure-only` in both positive and negative JSON output, alongside its existing `structurallyConsistent` and `errors` fields. Adopters parsing exact JSON objects must accept this additive field; a structural positive still cannot be presented as a conformance verdict. The v0.9 kit and claims are unchanged.
 
 ## Candidate publication and operational migration are separate

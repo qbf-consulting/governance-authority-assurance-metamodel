@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
+from validate_parameters import parse_json
 
 BASE = Path(__file__).resolve().parent
 SCHEMA = json.loads((BASE / "schemas" / "conformance-claim.schema.json").read_text())
@@ -113,7 +114,7 @@ def inspect_claim(claim, dependencies, at, visiting=None):
 
 def main():
     try:
-        bundle = json.load(sys.stdin)
+        bundle = parse_json(sys.stdin.read())
         at = instant(bundle["at"])
         errors = inspect_claim(bundle["claim"], bundle["dependencies"], at)
     except (ValueError, KeyError, TypeError, AttributeError):
