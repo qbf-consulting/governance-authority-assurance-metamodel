@@ -63,6 +63,31 @@ def test_evidence_tamper_missing_and_subject_substitution_fail(tmp_path):
     assert 'MANIFEST_REPORT_MISMATCH' in run(tmp_path)[1]['errors']
 
 
+def test_conflicting_duplicate_json_members_cannot_pass_report_or_manifest_intake(tmp_path):
+    report, manifest, directory = setup(tmp_path)
+    report_path = directory / 'illustrative-report.json'
+    report_path.write_text(report_path.read_text().replace(
+        '"gaamVersion": "0.10.0"', '"gaamVersion": "0.9.0", "gaamVersion": "0.10.0"', 1))
+    assert run(tmp_path) == (1, {'structurallyConsistent': False,
+                                'errors': ['REPORT_UNAVAILABLE_OR_INVALID'],
+                                'assessmentState': 'author-side-structure-only'})
+    save(directory, report, manifest)
+    manifest_path = directory / 'illustrative-evidence-manifest.json'
+    manifest_path.write_text(manifest_path.read_text().replace(
+        '"gaamVersion": "0.10.0"', '"gaamVersion": "0.9.0", "gaamVersion": "0.10.0"', 1))
+    assert run(tmp_path) == (1, {'structurallyConsistent': False,
+                                'errors': ['MANIFEST_UNAVAILABLE_OR_INVALID'],
+                                'assessmentState': 'author-side-structure-only'})
+    save(directory, report, manifest)
+    report_path.write_text(report_path.read_text().replace(
+        '"reportId":', '"reportId": "GAAM-IR-FORGED", "reportId":', 1))
+    assert run(tmp_path)[1]['errors'] == ['REPORT_UNAVAILABLE_OR_INVALID']
+    save(directory, report, manifest)
+    manifest_path.write_text(manifest_path.read_text().replace(
+        '"sha256":', '"untrustedNumber": NaN, "sha256":', 1))
+    assert run(tmp_path)[1]['errors'] == ['MANIFEST_UNAVAILABLE_OR_INVALID']
+
+
 def test_missing_result_empty_pass_and_self_asserted_acceptance_fail(tmp_path):
     report, manifest, directory = setup(tmp_path)
     report['results'].pop()

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 from validate_claim import MANIFESTS, MANIFESTS_VALID
+from validate_parameters import parse_json
 
 BASE = Path(__file__).resolve().parent
 REPORT_SCHEMA = json.loads((BASE / 'schemas/implementation-report.schema.json').read_text())
@@ -27,7 +28,7 @@ def inspect(root, report_path):
     """Return reproducible structural defects; no governance judgment is made."""
     errors = []
     try:
-        report = json.loads(inside(root, report_path).read_text())
+        report = parse_json(inside(root, report_path).read_text())
     except (OSError, ValueError, TypeError, json.JSONDecodeError):
         return ['REPORT_UNAVAILABLE_OR_INVALID']
     v = Draft202012Validator(REPORT_SCHEMA, format_checker=FormatChecker())
@@ -55,7 +56,7 @@ def inspect(root, report_path):
         if r['status'] == 'pass' and not r['evidenceIds']:
             errors.append('PASS_WITHOUT_EVIDENCE')
     try:
-        manifest = json.loads(inside(root, report['evidenceManifest']).read_text())
+        manifest = parse_json(inside(root, report['evidenceManifest']).read_text())
     except (OSError, ValueError, TypeError, json.JSONDecodeError):
         return sorted(set(errors + ['MANIFEST_UNAVAILABLE_OR_INVALID']))
     if list(Draft202012Validator(MANIFEST_SCHEMA, format_checker=FormatChecker()).iter_errors(manifest)):
