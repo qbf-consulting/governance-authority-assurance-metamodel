@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "candidate/v0.10.0"
+sys.path.insert(0, str(BASE))
 spec = importlib.util.spec_from_file_location("binding", BASE / "check_agent_binding.py")
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)

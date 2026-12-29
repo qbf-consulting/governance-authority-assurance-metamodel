@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
+from validate_parameters import parse_json
 
 BASE = Path(__file__).resolve().parent
 
@@ -39,7 +40,7 @@ def check(payload):
 
 def main():
     try:
-        outcome = check(json.load(sys.stdin))
+        outcome = check(parse_json(sys.stdin.read()))
     except (ValueError, TypeError, KeyError, AttributeError):
         outcome = {"agentBindingConsistent": False, "reason": "INDETERMINATE",
                    "assessmentState": "unverified-artifact-and-current-state-only"}

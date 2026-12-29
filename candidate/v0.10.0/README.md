@@ -20,6 +20,10 @@ A separate [draft implementation-report schema](schemas/implementation-report.sc
 
 Report and evidence-manifest JSON intake rejects duplicate object members and non-finite numbers before schema checks, including conflicting edition, status or evidence identifiers. A structural pass still establishes only the interpretation of the supplied local bytes, not their issuer or substantive truth.
 
+The seven candidate CLI entry points use this strict JSON input boundary for supplied records. In particular, claim target, agent-state digest and receipt outcome cannot contain conflicting duplicate values that a last-value parser would silently resolve. Invalid or ambiguous input yields no positive structural result; the individual CLI result shapes remain intentionally limited and are not authorization verdicts.
+
+The [first-party consumer qualification](consumer-qualification.md) records each CLI's positive, negative and false-success evidence, along with the G5/G12 limitations that remain before a final-source promotion decision.
+
 The [scope comparator](scope.py) and [claim-link check](validate_claim.py) are intentionally narrow executable examples. The former checks strict typed attenuation; the latter compares profile targets and declared dependency records and labels both result paths `author-side-structure-only`. Neither admits an effect nor establishes conformance.
 
 Run `python scripts/validate_v010_profiles.py`, `python scripts/generate_v010_traceability.py --check` and `python -m pytest tests -q`. The [candidate requirement catalogue](requirement-traceability.json) derives section and profile mappings from this draft and carries forward historical test references without asserting requirement-specific verification. It lists each testable requirement without an executable reference as a gap linked to [review #135](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135). The checks reject removal of frozen IDs, unmapped draft IDs, bad dependency closure, page/count and target-vocabulary drift. They are not execution evidence for attenuation, injection resistance, expiry or replay.
