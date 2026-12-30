@@ -1,0 +1,39 @@
+{
+  "decisionId": "GAAM-PD-001",
+  "type": "gaam-promotion-decision",
+  "gaamVersion": "0.9.0",
+  "candidateId": "GAAM-PC-001",
+  "decision": "accepted",
+  "decidedBy": {
+    "authority": "Sankarshan Mukhopadhyay, GAAM maintainer and principal author",
+    "scope": "Bounded v0.10.0 Candidate normative edition and matching release, accepted against source head 4ad23bfd73edc404b7c5aead560a11eacb69fb80; author and maintainer roles coincide."
+  },
+  "decidedAt": "2026-12-30",
+  "evidence": [
+    "https://github.com/qbf-consulting/governance-authority-assurance-metamodel/pull/251#issuecomment-8206144590",
+    "governance/promotion/candidates/GAAM-PC-001.json",
+    "candidate/v0.10.0/finding-disposition.md",
+    "candidate/v0.10.0/promotion-qualification.md",
+    "candidate/v0.10.0/requirement-migration.json",
+    "https://github.com/qbf-consulting/governance-authority-assurance-metamodel/actions/runs/52654493457",
+    "https://github.com/qbf-consulting/governance-authority-assurance-metamodel/actions/runs/52654493990"
+  ],
+  "releaseImpact": "release-required",
+  "targetVersion": "0.10.0",
+  "conditions": [
+    "Merge only after the governance-only decision commit passes required CI and DCO.",
+    "Verify main validation and Pages deployment, the v0.10.0 tag and archive/manifest/text/checksum assets, sixteen hosted v0.10.0 schema bytes and thirteen historical mirror bytes before closing #135."
+  ],
+  "supersessionOrRollback": "If release or hosted-byte checks fail, keep #135 open, correct publication on a governed revision and do not relabel old claims. Subsequent material contradictions require an attributable new disposition; published versioned artifacts and historical evidence remain reconstructable.",
+  "rationale": "The new edition remedies the review findings through versioned text, schemas, profiles and vocabularies with explicit breaking migration and historical isolation. Author-side consumer and false-success tests substantiate only bounded structural claims. The maintainer approved this precise source after public PR review and disclosed their principal-author role; no independent review is inferred. The earlier approved rights boundary remains CC BY 4.0 for content and Apache-2.0 for code, with the bounded no-relevant-patent-claim statement in #172; final-text and contributor disposition is confirmed for this edition. Operational and independent evidence gaps remain unverified, as permitted for this Candidate under policy 1.1.",
+  "evidenceDisposition": {
+    "independentImplementation": "unverified",
+    "independentEvaluation": "unverified",
+    "interoperability": "unverified",
+    "limitations": [
+      "No operational authorization, authenticated live authority or agent state, atomic replay prevention, downstream enforcement, privacy control or affected-party delivery is established.",
+      "129 testable requirements lack executable references; 104 rows are reference-only. First-party fixtures are not independent conformance evidence.",
+      "Original personal-host v0.9 schema identifiers remain unavailable; use pinned local bytes or an exact-catalogue, byte-checked QBF mirror. Hosted v0.10.0 publication awaits post-merge verification."
+    ]
+  }
+}
