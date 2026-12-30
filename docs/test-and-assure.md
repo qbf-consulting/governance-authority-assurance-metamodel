@@ -8,22 +8,20 @@ normative_status: "Mixed; see child artifacts"
 ---
 # Test & Assure
 
-Use this route to answer four questions: **what is required, what is tested, what evidence exists, and what remains unproven?**
+Start with the **claim and its edition**, then ask what was actually observed. GAAM's repository tests establish source and selected reference behavior; they do not attest a deployed decision or independent conformance.
 
-- [Conformance and Assurance](../conformance/)
-- [Requirement Evidence Coverage](requirement-evidence-coverage.md)
-- [November 2026 Adversarial Review Disposition](adversarial-review-disposition-2026-11.md)
-- [Matrices](../matrices/)
-- [Threat and Misuse-Case Model](../threat-model/)
-- [Implementation Reports](../implementation-reports/)
-- [Assurance and Governance Tracking](assurance-and-governance-tracking.md)
-- [Validation Report](../VALIDATION_REPORT.md)
+| Question | Evidence to inspect |
+|---|---|
+| What does v0.10 require? | [Normative specification](../v0.10.0/specification.md), [profile contract](../candidate/v0.10.0/profile-contract.md) and [requirement mapping](../candidate/v0.10.0/requirement-migration.json). |
+| What has the repository tested? | [Candidate requirement traceability](../candidate/v0.10.0/requirement-traceability.json), [consumer qualification](../candidate/v0.10.0/consumer-qualification.md) and the current [validation report](../VALIDATION_REPORT.md). A linked test is not full requirement verification. |
+| What remains unverified? | [Evidence-gap triage](../candidate/v0.10.0/evidence-triage.md), [Candidate readiness](candidate-readiness.md), [threat model](../threat-model/) and [post-release evidence issue](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/253). |
+| How is an implementation assessed? | [Implementation reports](../implementation-reports/) and the declared subject, environment, observations, assessor and decision evidence. The existing portable kit/readiness acceptance is v0.9-only. |
 
-## Requirement-to-evidence reading path
+## Evidence reading order
 
-1. Identify the applicable `GAAM-...` requirement in the [normative specification](../specification/) and the selected [profile](../profiles/).
-2. Find the requirement in the [traceability matrix](../matrices/requirement-assurance-traceability.csv). A test ID is a reference, not a verification verdict.
-3. Review [requirement evidence dispositions](requirement-evidence-dispositions.md), actual fixtures and [implementation reports](../implementation-reports/). Distinguish structural checks, runtime behavior, organizational process and independent observation.
-4. Record absent, stale, contradictory or out-of-scope evidence as **unestablished**, not PASS. Check negative cases, effective-time authority, revocation and external effects when applicable.
+1. Select the edition, profile target and applicable `GAAM-...` IDs in the normative source. For v0.9 history, use its [separate specification](../specification/) and [traceability matrix](../matrices/requirement-assurance-traceability.csv).
+2. Identify the actual consumer or controlled artifact, source revision, configuration, assessment time and authority source. Reproduce positive, negative and boundary cases, including stale, forged, contradictory and repeated-use inputs where applicable.
+3. Compare the observed decision, enforced effect, receipt and affected-party route. A structural `true` is not a permit; a reference adapter PASS is not independent implementation evidence.
+4. Record missing, indeterminate, failed and out-of-scope evidence separately. Keep exceptions and independence disclosures visible in the report and its attributable review decision.
 
-Repository validation demonstrates repeatable checks; it is not certification or independent assessment.
+[Conformance and assurance guidance](../conformance/) explains claim levels. [Security review](../governance/reviews/) and [threat cases](../threat-model/) remain separate from evidence of operational control effectiveness.

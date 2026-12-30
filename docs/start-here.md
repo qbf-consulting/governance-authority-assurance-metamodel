@@ -8,20 +8,14 @@ normative_status: "Informative"
 ---
 # Start Here
 
-Use this route to understand what GAAM is, choose the shortest path for your role, and get to a first useful result without learning the repository layout.
+Choose the path closest to your task. The [current normative edition is v0.10.0](current-specification.md); the v0.9 kit is historical.
 
-## Choose your route
+| If you need to… | Read or run | Expected result |
+|---|---|---|
+| Learn the concepts | [Architecture overview](architecture-overview.md) | Understand authority, delegation, decision, effect and remedy before selecting a profile. |
+| Design a governed system | [Specification & Profiles](specification-and-profiles.md) | Identify the applicable v0.10 requirements, profile target and governed artifacts. |
+| Exercise the supplied tools | [v0.10 adopter walkthrough](../candidate/v0.10.0/adopter-walkthrough.md) | Reproduce structural positives and negatives, including cases the tools cannot decide. |
+| Assess evidence | [Test & Assure](test-and-assure.md) | Separate requirement mapping, test observations and unverified operational claims. |
+| Migrate an earlier claim | [Migration guide](../candidate/v0.10.0/migration.md) | Reassess rather than relabel a v0.9 claim or report. |
 
-| You are trying to… | Start with |
-|---|---|
-| Understand GAAM quickly | [Guided Learning Paths](guided-learning.md) |
-| Implement a concrete authority/delegation check | [v0.10 adopter walkthrough](../candidate/v0.10.0/adopter-walkthrough.md) (partial structural examples); [v0.9 kit quickstart](implementer-quickstart.md) for historical vectors |
-| Read the normative model | [Specification & Profiles](specification-and-profiles.md) |
-| Assess requirements, tests, threats or evidence | [Test & Assure](test-and-assure.md) |
-| Understand project status, releases or evolution | [Project & Evolution](project-and-evolution.md) |
-
-For the same delegated-agent purchase scenario viewed by a governance designer, implementer and reviewer, follow the [role-specific gateway decision paths](guided-learning.md#apply-each-role-to-one-bounded-gateway-decision). They lead to a reproducible example and explicitly identify what remains unverified.
-
-GAAM separates normative requirements from implementation guidance and from evidence. A passing repository check is not independent assurance.
-
-To evaluate the v0.10.0 Candidate contract without treating its partial CLIs as an authorization service, follow the [candidate adopter walkthrough](../candidate/v0.10.0/adopter-walkthrough.md). The [v0.9.0 edition](../specification/) and portable kit remain historical and separately identified.
+The [role-specific learning paths](guided-learning.md) provide a longer route through one delegated-agent scenario. For historical v0.9 vectors, use the [v0.9 kit quickstart](implementer-quickstart.md); its PASS is not a v0.10 conformance result. Neither walkthrough supplies an authorization or enforcement service.
