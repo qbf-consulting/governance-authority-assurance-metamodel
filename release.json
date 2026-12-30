@@ -1,25 +1,25 @@
 {
   "specification": "Governance, Authority and Assurance Metamodel",
   "shortName": "GAAM",
-  "version": "0.9.5",
-  "normativeVersion": "0.9.5",
-  "candidateBaseline": "0.9.5",
+  "version": "0.10.0",
+  "normativeVersion": "0.10.0",
+  "candidateBaseline": "0.10.0",
   "status": "candidate",
   "statusLabel": "Candidate Specification",
-  "releaseDate": "2026-11-04",
-  "normativeSpecification": "specification/governance-authority-assurance-metamodel.md",
+  "releaseDate": "2026-12-30",
+  "normativeSpecification": "v0.10.0/specification.md",
   "canonicalRepository": "https://github.com/qbf-consulting/governance-authority-assurance-metamodel",
-  "schemaBase": "https://sankarshanmukhopadhyay.github.io/governance-authority-assurance-metamodel/v0.9.0/schemas/",
-  "publicationBase": "https://qbf-consulting.github.io/governance-authority-assurance-metamodel/v0.9.0/schemas/",
+  "schemaBase": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/",
+  "publicationBase": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/",
   "retainedSchemaVersions": [
-    "0.9.0"
+    "0.9.0",
+    "0.10.0"
   ],
-  "normativeChange": false,
+  "normativeChange": true,
   "allowedPublicationBases": [
-    "https://qbf-consulting.github.io/governance-authority-assurance-metamodel/v0.9.0/schemas/",
-    "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.9.0/schemas/"
+    "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/"
   ],
-  "semanticBaseline": "0.9.0",
-  "canonicalArtifactVersion": "0.9.0",
-  "specificationEdition": "0.9.0"
+  "semanticBaseline": "0.10.0",
+  "canonicalArtifactVersion": "0.10.0",
+  "specificationEdition": "0.10.0"
 }

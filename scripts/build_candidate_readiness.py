@@ -31,7 +31,7 @@ def qualifies(o):
     rs={x.get('status') for x in o.get('results',[])}; es={x.get('status') for x in o.get('exceptions',[])}
     return bool(o.get('results')) and not (rs & {'fail','indeterminate'}) and not (es & {'open'})
 qualifying=[(p,o) for p,o in independent if qualifies(o)]
-foundation='gaam:profile:foundation:0.9.0'
+foundation=f'gaam:profile:foundation:{VERSION}'
 foundation_covered=any(foundation in o.get('profiles',[]) for _,o in qualifying)
 composed_covered=any(foundation in o.get('profiles',[]) and any(x!=foundation for x in o.get('profiles',[])) for _,o in qualifying)
 privacy,privacy_refs=refs_for_review('privacy-review'); security,security_refs=refs_for_review('security-review'); affected,affected_refs=refs_for_review('affected-party-review'); interop,interop_refs=refs_for_review('interoperability-review'); implementation,impl_refs=refs_for_review('implementation-evidence')
@@ -44,7 +44,9 @@ gates=[
  gate('independent-implementations','Two independent implementations','satisfied' if len(qualifying)>=2 else ('in-progress' if qualifying else 'not-satisfied'),'At least two admissible independent implementation reports.',report_evidence,['GAAM-CR-001']),
  gate('foundation-implementation','Foundation implementation coverage','satisfied' if foundation_covered else 'not-satisfied','At least one admissible independent report covers Foundation.',report_evidence,['GAAM-CR-001']),
  gate('composed-profile-implementation','Composed-profile implementation coverage','satisfied' if composed_covered else 'not-satisfied','At least one admissible independent report covers Foundation plus another profile.',report_evidence,['GAAM-CR-001']),
- gate('requirement-testability','Requirement testability disposition','satisfied','Normative requirement index and test coverage remain validator-clean.',['matrices/normative-requirements-index.csv','matrices/requirement-test-coverage.csv']),
+ gate('requirement-testability','Requirement testability disposition','not-satisfied' if VERSION=='0.10.0' else 'satisfied',
+      'Requirement-specific coverage for the current edition is assessed; the 0.9 index and Candidate structural tests cannot establish v0.10 Stable testability.',
+      ['candidate/v0.10.0/evidence-triage.json'] if VERSION=='0.10.0' else ['matrices/normative-requirements-index.csv','matrices/requirement-test-coverage.csv']),
  gate('canonical-identifiers','Canonical identifier publication','satisfied' if issue_by_id['GAAM-CR-003']['status']=='closed' else 'not-satisfied','Canonical identifiers remain publication-bound and historically retrievable.',['governance/candidate-issues.json'],['GAAM-CR-003']),
  gate('privacy-review','Independent privacy review','satisfied' if review_complete(privacy) else ('in-progress' if privacy.get('status')=='in-progress' else 'not-satisfied'),'Independent privacy review is complete and attested.',privacy_refs,['GAAM-CR-004']),
  gate('security-review','Independent security review','satisfied' if review_complete(security) else ('in-progress' if security.get('status')=='in-progress' else 'not-satisfied'),'Independent security review is complete and attested.',security_refs,['GAAM-CR-005']),

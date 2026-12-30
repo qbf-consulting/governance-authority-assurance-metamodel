@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/governance/release-source-index-v0.10.0.schema.json",
+  "title": "GAAM v0.10.0 release source index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "releaseVersion", "specificationEdition", "normativeSpecification", "profileManifests", "schemas", "vocabularies", "artifacts", "integrity", "claimBoundary"],
+  "properties": {
+    "type": {"const": "gaam-release-source-index"},
+    "releaseVersion": {"const": "0.10.0"},
+    "specificationEdition": {"const": "0.10.0"},
+    "normativeSpecification": {"const": "v0.10.0/specification.md"},
+    "profileManifests": {"type": "array", "minItems": 8, "maxItems": 8, "uniqueItems": true, "items": {"type": "string", "pattern": "^v0\\.10\\.0/profiles/manifests/[a-z-]+\\.json$"}},
+    "schemas": {"type": "array", "minItems": 16, "maxItems": 16, "uniqueItems": true, "items": {"type": "string", "pattern": "^v0\\.10\\.0/schemas/[a-z-]+\\.schema\\.json$"}},
+    "vocabularies": {"type": "array", "minItems": 7, "maxItems": 7, "uniqueItems": true, "items": {"type": "string", "pattern": "^v0\\.10\\.0/vocabularies/[a-z-]+\\.json$"}},
+    "artifacts": {"type": "array", "minItems": 40, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]*$"}},
+    "integrity": {"type": "object", "additionalProperties": false, "required": ["algorithm", "manifest"], "properties": {"algorithm": {"const": "sha-256"}, "manifest": {"const": "checksums.json"}}},
+    "claimBoundary": {"const": "source-inventory-only; no conformance, authorization or independent implementation claim"}
+  }
+}

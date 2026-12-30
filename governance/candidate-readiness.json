@@ -1,12 +1,16 @@
 {
-  "gaamVersion": "0.9.0",
-  "eligibleForV1Decision": true,
-  "blockingGates": [],
+  "gaamVersion": "0.10.0",
+  "eligibleForV1Decision": false,
+  "blockingGates": [
+    "requirement-testability"
+  ],
   "maturityModel": "governance/maturity-model.json",
   "gateClassification": "governance/v1-gate-classification.json",
   "specification": {
-    "eligibleForStableDecision": true,
-    "blockingGates": [],
+    "eligibleForStableDecision": false,
+    "blockingGates": [
+      "requirement-testability"
+    ],
     "knownBlockingFindings": []
   },
   "evidence": {
@@ -62,16 +66,15 @@
     {
       "id": "requirement-testability",
       "title": "Requirement testability disposition",
-      "state": "satisfied",
+      "state": "not-satisfied",
       "controlBoundary": "repository-controlled",
       "blocksSpecificationStable": true,
       "evidenceLevel": "E1",
       "proves": "Normative requirements are deterministically indexed and testable",
       "evidence": [
-        "matrices/normative-requirements-index.csv",
-        "matrices/requirement-test-coverage.csv"
+        "candidate/v0.10.0/evidence-triage.json"
       ],
-      "closurePredicate": "Normative requirement index and test coverage remain validator-clean.",
+      "closurePredicate": "Requirement-specific coverage for the current edition is assessed; the 0.9 index and Candidate structural tests cannot establish v0.10 Stable testability.",
       "sourceIssues": []
     },
     {

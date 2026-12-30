@@ -7,6 +7,12 @@ normative_status: "Release record"
 ---
 # Changelog
 
+## [0.10.0] - 2026-12-30
+
+- Publish a revised Candidate normative edition with matching distribution, versioned schemas, profiles and vocabularies. This is a **breaking semantic change**; consult the requirement crosswalk and migration guide. Historical v0.9.0 identifiers and the v0.9.5 portable kit remain distinct.
+- Add bounded first-party structural CLIs and adversarial fixtures; they do not establish operational authorization, replay prevention, affected-party delivery, independent interoperability or certification. The 129 requirements awaiting executable references and 104 reference-only rows remain explicit evidence limits.
+- Prepare a deterministic release source inventory and versioned plain-text specification. Release and hosted-byte observations remain subject to the publication workflow.
+
 ## Unreleased: temporal governance semantic alignment (informative)
 
 - Refine GAAM-owned temporal governance roles, temporal non-amplification and evidentiary boundaries without adopting TRQP or ARPA wire models or changing the frozen v0.9.0 normative edition.

@@ -134,7 +134,7 @@ jobs:
         run: |
           gh release create "v$VERSION" \
             --target "$TARGET_SHA" \
-            --title "GAAM v$VERSION — Ecosystem Validation Evidence" \
+            --title "GAAM v$VERSION — Candidate Normative Edition" \
             --notes-file dist/release-notes.md \
             --latest \
             "dist/governance-authority-assurance-metamodel-v$VERSION.zip" \

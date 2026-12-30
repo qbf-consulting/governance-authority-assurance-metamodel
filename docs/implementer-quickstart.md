@@ -7,9 +7,9 @@ nav_order: 1
 ---
 # Five-Minute Implementer Quickstart
 
-This exercise gives a first result using published GAAM artefacts. It **does not** constitute an independent implementation, runtime authorization service, or conformance claim.
+This exercise gives a first result using the historical v0.9 portable kit and v0.9.0 semantics. It does not assess the current v0.10 Candidate edition. It **does not** constitute an independent implementation, runtime authorization service, or conformance claim.
 
-For the separate proposed v0.10.0 contracts and partial comparators, use the [candidate adopter walkthrough](../candidate/v0.10.0/adopter-walkthrough.md). Those CLIs are not the portable kit's current adapter or an enforcement point.
+For the current v0.10.0 contract and partial comparators, use the [candidate adopter walkthrough](../candidate/v0.10.0/adopter-walkthrough.md). Those CLIs are not the v0.9 portable kit's adapter or an enforcement point.
 
 ## Run existing delegation vectors
 

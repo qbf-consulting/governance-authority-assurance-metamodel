@@ -10,16 +10,17 @@ normative_status: "Mixed; see child artifacts"
 
 This route contains GAAM's authoritative human-readable specification and the normative artifacts used to define conformance targets and machine-readable structures.
 
-- [Normative Specification](../specification/)
-- [Conformance Profiles](../profiles/)
-- [Canonical Schemas](../schemas/)
-- [Controlled Vocabularies](../vocabularies/)
+- [Current v0.10.0 Normative Specification](../v0.10.0/specification.md)
+- [Current v0.10.0 Profiles](../v0.10.0/profiles/foundation-profile.md)
+- [Current v0.10.0 Schemas](../v0.10.0/schemas/)
+- [Current v0.10.0 Vocabularies](../v0.10.0/vocabularies/)
+- [Historical v0.9.0 Specification](../specification/)
 - [Specification Publication and Reading Guide](specification-publication.md)
 
-The current **normative specification edition is v0.9.0**, distributed with the **GAAM v0.9.5 Candidate maintenance release**. The frozen v0.9.0 semantic text and canonical requirement/profile/schema identifiers remain authoritative. The [current specification publication pointer](current-specification.md) and [version identity guide](specification-publication.md) distinguish edition, distribution and conformance-tooling versions. Experimental v0.10.0 extensions remain informative.
+The current **normative specification edition and Candidate distribution are v0.10.0**. Read the [versioned specification](../v0.10.0/specification.md), [profiles](../v0.10.0/profiles/foundation-profile.md), and [migration mapping](../candidate/v0.10.0/migration.md). The frozen v0.9.0 edition retains its historical identifiers and meaning; its portable kit does not assert v0.10 conformance. The [current specification publication pointer](current-specification.md) distinguishes those editions.
 
 ## Read and cite the applicable contract
 
-Begin with the [current edition pointer](current-specification.md), read the [normative specification](../specification/) and select applicable profiles. Schemas govern artifact structure and vocabularies govern controlled values in their declared scope; neither replaces the specification's substantive authority semantics.
+Begin with the [current edition pointer](current-specification.md), read the [normative specification](../v0.10.0/specification.md) and select applicable profiles. Schemas govern artifact structure and vocabularies govern controlled values in their declared scope; neither replaces the specification's substantive authority semantics.
 
-Cite **GAAM Candidate Specification edition v0.9.0**, selected profiles and stable `GAAM-...` requirements. Identify **distribution/test suite v0.9.5** separately. Schema validity or repository PASS does not establish effective authorization or independent assurance. See [Test & Assure](test-and-assure.md).
+Cite **GAAM Candidate Specification edition v0.10.0**, selected versioned profiles and `GAAM-...` requirements. Identify the v0.9.5 kit separately if using its historical tests. Schema validity or repository PASS does not establish effective authorization or independent assurance. See [Test & Assure](test-and-assure.md).

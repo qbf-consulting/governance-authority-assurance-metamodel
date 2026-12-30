@@ -23,12 +23,13 @@ def read_json(path):
 
 def emit(command, checks):
     failed = [check for check in checks if check["status"] == "fail"]
+    kit = read_json(ROOT / "conformance-kit/manifest.json")
     result = {
         "tool": "gaam-portable-validator",
         "command": command,
-        "releaseVersion": read_json(ROOT / "release.json")["version"],
-        "normativeVersion": read_json(ROOT / "release.json")["normativeVersion"],
-        "semanticBaseline": read_json(ROOT / "release.json").get("semanticBaseline", read_json(ROOT / "release.json")["normativeVersion"]),
+        "releaseVersion": kit["releaseVersion"],
+        "normativeVersion": kit["normativeVersion"],
+        "semanticBaseline": kit["semanticBaseline"],
         "status": "fail" if failed else "pass",
         "checks": checks,
     }
