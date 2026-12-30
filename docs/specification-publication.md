@@ -10,76 +10,41 @@ normative_status: "Informative"
 
 {% include gaam-meta.html %}
 
-This guide distinguishes the current Candidate **distribution release v0.9.5** from the authoritative **normative specification edition v0.9.0**. It does not introduce normative requirements.
+This guide identifies v0.10.0 as the current Candidate normative edition and distribution. It does not introduce normative requirements. The frozen v0.9.0 edition and v0.9.5 portable kit retain their historical meanings.
 
 ## Canonical reading surface
 
-GAAM **v0.9.5 is the current Candidate distribution and implementation-tooling release**. The [Governance, Authority and Assurance Metamodel v0.9.0](../specification/governance-authority-assurance-metamodel.md) remains the current normative **specification edition**, incorporated unchanged. The [current edition and distribution pointer](current-specification.md) identifies that edition and the historical `/specification/gaam-v0.9.0/` permalink remains stable; the frozen `/specification/` index is retained.
+The [v0.10.0 specification](../v0.10.0/specification.md) is the current normative source. Its [schemas](../v0.10.0/schemas/), [profiles](../v0.10.0/profiles/) and [vocabularies](../v0.10.0/vocabularies/) define the new versioned contract. The [current edition pointer](current-specification.md) records the active edition. The frozen [v0.9.0 specification](../specification/governance-authority-assurance-metamodel.md) remains at its original permalink; its identifier and evidence meanings are not reinterpreted.
 
-The Markdown source is maintained in the repository and rendered by the existing Jekyll/Just the Docs publication pipeline. The rendered HTML is therefore a publication view of the same source, not a separately edited specification. Plain text is likewise a generated publication representation: it is derived from the same normative source and MUST NOT be edited independently.
+The Markdown normative source is rendered through Jekyll. The generated plain text derives from `release.json.normativeSpecification`; neither rendering is independently edited. Schema `$id` is an identifier, not proof of live retrieval or publisher authority. Historical resolution uses [checksum-pinned bytes](schema-resolution.md).
 
-The historical schema identifiers use a personal GitHub Pages host retained for compatibility. That host was reported unreachable in the November 2026 adversarial review; the identifier string must not be taken as proof of live retrieval. See the [schema resolution boundary](schema-resolution.md) for an informative, release-controlled mirror mapping and its remaining operational limitation.
+## Version identity and precedence
 
-## Version ontology and publication rules
-
-| Version dimension | Current | Governed meaning |
+| Dimension | Active value | Meaning |
 | --- | --- | --- |
-| `version` / `VERSION` | **0.9.5** | Distribution and test-suite release. Advances for compatible maintained tooling, evidence and documentation. |
-| `normativeVersion` / `candidateBaseline` | **0.9.5** | **Legacy machine contract:** Candidate **release** identity. The name does not mean the printed normative document edition. Preserve it for existing consumers pending a separately governed migration. |
-| `specificationEdition` | **0.9.0** | Version printed on the current authoritative normative document. Advances only when revised normative text is formally published as a distinct edition. |
-| `semanticBaseline` | **0.9.0** | Normative semantic/conformance meaning, independently reassessed for substantive changes. |
-| `canonicalArtifactVersion` | **0.9.0** | Retained schema `$id`, profile and requirement identifier lineage. Never mechanically renumber to match a distribution. |
+| `version`, `normativeVersion`, `candidateBaseline` | 0.10.0 | Current Candidate distribution and baseline; legacy fields remain compatible with their release identity meaning. |
+| `specificationEdition`, `semanticBaseline`, `canonicalArtifactVersion` | 0.10.0 | Printed normative edition, revised semantics and versioned artifact namespace. |
+| Historical edition / kit | 0.9.0 / 0.9.5 | Frozen normative semantics and separately versioned implementation tooling; no automatic migration. |
 
-`PROJECT-STATUS.yaml.project.specification_edition` mirrors the normative edition. Its existing `normative_baseline` continues to denote the **Candidate release** for compatibility. These definitions clarify current machine contracts; they do not reinterpret historic tagged source or change existing conformance obligations.
+For the current edition, the normative text defines semantics, JSON Schemas define artifact structure in their declared scope, vocabularies govern controlled values, and profiles compose conformance targets. A schema-valid input does not override textual policy or create a permit. Tests and generated reports provide bounded evidence; they cannot independently authorize, accept a conformance claim, or establish deployment behavior. If representations conflict, follow the normative specification's precedence rules and treat the mismatch as a publication defect.
 
-**Change rules:** (1) Distribution-only, editorial website or informative tooling maintenance advances distribution identity but **does not** create a new normative edition. (2) A governed revision of the normative document, including editorial clarification in that normative text, requires an explicit edition decision/publication; preserving semantic meaning does not justify retroactively rewriting an old edition. (3) A change to normative meaning, conformance or canonical identifiers additionally requires impact, tests, compatibility, migration and identifier disposition under Candidate change control. (4) New specification edition numbers must not be declared without a matching actual document, current-index entry and publication checks.
+A future distribution-only release may advance its patch number without creating a new edition. A normative change requires a new document, explicit semantic and identifier disposition, migration mapping and governed acceptance. New normative editions must align distribution and normative versions on first publication (`normativeChange: true`).
 
-**Next normative baseline:** The first release publishing a new normative edition uses the *same* version for the distribution, printed specification edition, semantic baseline and canonical artifact version. `normativeChange: true` is rejected if these differ. A later maintenance distribution within that minor line may advance its patch number while retaining the edition and setting `normativeChange: false`; the current-index page and citations must continue to show both numbers. This rule does not promote the incomplete v0.10.0 draft or rewrite the v0.9.0 historical identifiers.
+**Canonical citation:** “GAAM Candidate Specification edition v0.10.0,” with selected profile(s), requirement identifiers, evidence and independently stated implementation or assessment context. The [migration guide](../candidate/v0.10.0/migration.md) and [requirement crosswalk](../candidate/v0.10.0/requirement-migration.json) distinguish retained, revised and added IDs.
 
-**Canonical citation:** “GAAM Candidate Specification **edition v0.9.0**, distributed with **GAAM v0.9.5**.” An implementation report separately identifies profile(s), test-suite release, requirements, evidence, exceptions and assessment independence.
+## Historical citation
 
-**Historical provenance:** v0.9.1–v0.9.4 were maintenance distributions incorporating normative document v0.9.0. Their tags, historical assets and field names are not rewritten by this prospective v0.9.5 clarification.
-
-## Frozen-section citation clarification
-
-The retained v0.9.0 source has two headings numbered **18**: the first is *Implementation guidance* (before Annex A), and the second is *Feature-complete governance artifacts* (after Annex B). This is an editorial numbering defect in the frozen semantic publication, not an additional requirement or competing section authority. Until a governed version updates the source, citations must use the full heading and, where applicable, the stable `GAAM-...` requirement identifier rather than the ambiguous number alone. Annex B.1 is a separately named annex and should be cited by that identifier. The current v0.9.5 Candidate distribution preserves the original source bytes and historical references.
-
-## Normative precedence
-
-For the v0.9.5 distribution, normative specification edition v0.9.0 and its retained semantic/canonical artifacts have the following precedence:
-
-1. the human-readable specification defines normative semantics;
-2. JSON Schemas are normative for the structure of artifacts in their declared scope;
-3. governed vocabularies define controlled values in their declared scope;
-4. profiles define composable conformance targets;
-5. executable tests and validation reports provide evidence about repository conformance and publication integrity; and
-6. generated catalogues, indexes and reading aids are derivative and non-authoritative.
-
-Where a machine-actionable artifact and human-readable normative semantics conflict, the precedence rules in the Candidate Specification apply.
-
-## Stable requirement identifiers
-
-Normative statements use stable `GAAM-<SECTION>-<NUMBER>` identifiers. The [Normative Requirement Catalogue](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/blob/v0.9.5/artifacts/gaam-v0.9.0-requirements.md) is generated directly from the Candidate Specification and is checked in CI for exact regeneration and duplicate identifiers.
-
-The machine-readable catalogue is published in the repository at `artifacts/gaam-v0.9.0-requirements.json`. It is intended for traceability tooling, conformance tooling and downstream mappings. It is not a second normative source.
+Cite the frozen v0.9.0 source by full heading and stable requirement ID. Its two headings numbered 18 remain an editorial numbering defect; their positions alone do not establish a new requirement. Historical reports and conformance kit results are not v0.10.0 evidence.
 
 ## Publication integrity
 
-A change to the Candidate Specification publication surface is acceptable only when:
-
-- the existing canonical specification permalink remains available;
-- the complete Jekyll site builds with strict front matter;
-- existing diagram and guided-learning validation continues to pass;
-- generated requirement catalogues exactly match the normative source;
-- the plain-text renderer passes deterministic and semantic-preservation tests;
-- duplicate normative requirement identifiers are rejected; and
-- the existing post-deployment canonical-publication verifier remains able to validate the deployed site and retained v0.9.0 artifacts.
+For a new edition, validate exact source-to-schema parity, generation of the plain-text representation, strict Jekyll build, internal links, hosted source bytes and retained historical schema resolution. The release tag and published assets must identify the same accepted source head. Until the release and Pages deployment are observed, repository checks establish only source preparation.
 
 ## Plain-text publication
 
-`scripts/generate_plaintext_spec.py` produces a deterministic UTF-8 text representation from `specification/governance-authority-assurance-metamodel.md`. It removes Jekyll front matter, Liquid presentation includes and Markdown emphasis while preserving headings, prose, lists, tables, code examples, requirement identifiers and link destinations.
+`scripts/generate_plaintext_spec.py` produces a deterministic UTF-8 text representation from `release.json.normativeSpecification`. It removes Jekyll front matter, Liquid presentation includes and Markdown emphasis while preserving headings, prose, lists, tables, code examples, requirement identifiers and link destinations.
 
-The output filename uses `release.json.semanticBaseline` because the generated bytes reproduce the frozen semantic specification text, while `release.json.normativeVersion` is the legacy Candidate distribution identity. `release.json.specificationEdition` identifies the authoritative normative document edition:
+The output filename uses `release.json.semanticBaseline` to identify the normative text rendered. `release.json.specificationEdition` identifies the authoritative normative document edition:
 
 ```text
 dist/gaam-specification-v<semanticBaseline>.txt

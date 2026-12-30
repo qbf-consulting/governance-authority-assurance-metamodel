@@ -17,8 +17,8 @@ GAAM tracks **specification maturity** separately from **external evidence matur
 
 ## Current decision state
 
-**Eligible for a Stable specification release decision:** **YES**  
-**Specification blockers:** 0  
+**Eligible for a Stable specification release decision:** **NO**  
+**Specification blockers:** 1  
 **External evidence maturity:** **E1**  
 **Accepted independent implementation reports:** 0
 
@@ -33,7 +33,7 @@ A Stable/E1 state asserts specification stability and repository validation only
 | Two independent implementations | Not started | external | No | E2 | E2 independent implementation evidence |
 | Foundation implementation coverage | Not started | external | No | E2 | E2 independent Foundation Profile implementation coverage |
 | Composed-profile implementation coverage | Not started | external | No | E2 | E2 independent composed-profile implementation coverage |
-| Requirement testability disposition | Complete | repository-controlled | Yes | E1 | Normative requirements are deterministically indexed and testable |
+| Requirement testability disposition | Not started | repository-controlled | Yes | E1 | Normative requirements are deterministically indexed and testable |
 | Canonical identifier publication | Complete | repository-controlled | Yes | E1 | Canonical/versioned normative identifiers are stable and publication-bound |
 | Independent privacy review | Not started | shared | No | E2 | Independent privacy attestation at E2; repository preparation and disposition remain maintainer-controlled |
 | Independent security review | Not started | shared | No | E2 | Independent security attestation at E2; repository threat analysis and disposition remain maintainer-controlled |
@@ -44,7 +44,7 @@ A Stable/E1 state asserts specification stability and repository validation only
 
 ## Specification blockers
 
-No repository-controlled Stable blocker is currently open.
+- `requirement-testability`
 
 ## Evidence boundary
 

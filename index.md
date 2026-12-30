@@ -26,10 +26,10 @@ The six routes below are the recommended reader journeys. Legacy and supplementa
 
 | Attribute | Value |
 |---|---|
-| Current distribution and test-suite release | v0.9.5 |
-| Current normative specification edition | [v0.9.0](docs/current-specification.md) |
-| Status | Candidate distribution incorporating normative specification edition v0.9.0 |
-| Semantic/canonical baseline | v0.9.0 identifiers retained |
+| Current Candidate distribution and normative edition | [v0.10.0](docs/current-specification.md) |
+| Historical portable kit | v0.9.5 distribution using v0.9.0 semantics; not a v0.10 conformance kit |
+| Status | Candidate specification; operational authorization and independent implementation unverified |
+| Semantic/canonical baseline | v0.10.0; historical v0.9.0 identifiers retained in their edition |
 | Repository validation | Automated structural, behavioural, conformance and publication checks |
 | Assurance boundary | Repository validation is not certification or independent assessment |
 
@@ -43,4 +43,4 @@ If you are implementing GAAM, run the [Five-Minute Implementer Quickstart](docs/
 
 If you are assessing GAAM, begin with [Test & Assure](docs/test-and-assure.md) and the [Requirement Evidence Coverage](docs/requirement-evidence-coverage.md) guide.
 
-The authoritative normative semantics remain in the [Specification](specification/). Reader-oriented navigation does not alter normative authority, canonical identifiers, or existing public permalinks.
+The current authoritative normative semantics are in the [v0.10.0 specification](v0.10.0/specification.md). The [v0.9.0 edition](specification/) retains its historical permalink and meaning.

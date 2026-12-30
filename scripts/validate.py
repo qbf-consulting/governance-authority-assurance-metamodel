@@ -18,6 +18,7 @@ if not report_path.exists():
  )
 REL=json.loads((ROOT/'release.json').read_text())
 RELEASE_VERSION=REL['version']; NORMATIVE_VERSION=REL.get('normativeVersion',RELEASE_VERSION); VERSION=REL.get('semanticBaseline',NORMATIVE_VERSION); CANONICAL_VERSION=REL.get('canonicalArtifactVersion',VERSION); results=[]
+HISTORICAL_VERSION='0.9.0'; HISTORICAL_DISTRIBUTION='0.9.5'
 def add(cid,ok,detail,kind='structural'):
  results.append({'id':cid,'kind':kind,'status':'pass' if ok else 'fail','evidence':detail})
 def load(p): return json.loads(p.read_text())
@@ -174,7 +175,7 @@ valid_future_statuses={'candidate','prototype-available','under-evaluation','clo
 valid_promotion={'not-assessed','retain-as-guidance','retain-as-pattern','retain-as-experimental','promote-to-profile','promote-to-core','promote-to-normative-schema','defer','reject'}
 try:
  fr=load(future_register_path)
- if fr.get('gaamVersion')!=VERSION or fr.get('normativeStatus')!='informative' or fr.get('status')!='active-research': future_register_errors.append('register identity or normative boundary invalid')
+ if fr.get('gaamVersion')!=HISTORICAL_VERSION or fr.get('normativeStatus')!='informative' or fr.get('status')!='active-research': future_register_errors.append('register identity or normative boundary invalid')
  pc=fr.get('promotionControl',{})
  expected_pc={'policy':'governance/promotion/promotion-gates.json','candidateSchema':'governance/promotion/promotion-candidate.schema.json','decisionSchema':'governance/promotion/promotion-decision.schema.json'}
  for k,v in expected_pc.items():
@@ -204,13 +205,13 @@ for slug in sorted(expected_drafts):
  if not p.exists(): research_errors.append(f'{slug}: profile-candidate.json missing'); continue
  try:
   o=load(p)
-  if o.get('gaamVersion')!=VERSION or o.get('status')!='research-draft' or o.get('normativeStatus')!='informative-non-conformant' or o.get('conformanceClaimPermitted') is not False: research_errors.append(f'{slug}: invalid research boundary')
+  if o.get('gaamVersion')!=HISTORICAL_VERSION or o.get('status')!='research-draft' or o.get('normativeStatus')!='informative-non-conformant' or o.get('conformanceClaimPermitted') is not False: research_errors.append(f'{slug}: invalid research boundary')
  except Exception as e: research_errors.append(f'{slug}: {e}')
 add('GOV-FUTURE-DRAFT-PROFILES',not research_errors,f'{len(expected_drafts)} draft profiles are explicitly non-conformant' if not research_errors else '; '.join(research_errors[:10]),'governance')
 experimental_errors=[]
 try:
  ec=load(exp_root/'catalog.json'); entries=ec.get('schemas',[])
- if ec.get('gaamVersion')!=VERSION or ec.get('normativeStatus')!='non-normative': experimental_errors.append('catalog boundary invalid')
+ if ec.get('gaamVersion')!=HISTORICAL_VERSION or ec.get('normativeStatus')!='non-normative': experimental_errors.append('catalog boundary invalid')
  for e in entries:
   sp=exp_root/e['schema']; xp=exp_root/e['example']
   if not sp.exists() or not xp.exists(): experimental_errors.append(f"{e.get('id')}: missing schema/example"); continue
@@ -276,7 +277,7 @@ try:
  policy=load(promotion_root/'promotion-gates.json')
  gate_ids=[g.get('id') for g in policy.get('gates',[])]
  expected_gates=[f'G{i}' for i in range(1,15)]
- if policy.get('gaamVersion')!=VERSION or policy.get('status')!='active' or policy.get('normativeStatus')!='repository-governance': promotion_errors.append('promotion policy identity/status invalid')
+ if policy.get('gaamVersion')!=HISTORICAL_VERSION or policy.get('status')!='active' or policy.get('normativeStatus')!='repository-governance': promotion_errors.append('promotion policy identity/status invalid')
  if gate_ids!=expected_gates or len(set(gate_ids))!=14: promotion_errors.append('promotion policy must define ordered unique G1-G14')
  if any(g.get('requiredForNormative') is not True or not g.get('name') or not g.get('question') for g in policy.get('gates',[])): promotion_errors.append('promotion gate metadata incomplete')
  thresholds=policy.get('targetEvidenceThresholds',{})
@@ -340,10 +341,15 @@ add('GOV-PROMOTION-POLICY',not promotion_errors,'promotion schemas, G1-G14 polic
 add('GOV-PROMOTION-RECORDS',not promotion_record_errors,f'{len(candidates) if "candidates" in locals() else 0} operational promotion candidates and {len(decisions) if "decisions" in locals() else 0} decisions are schema-valid and attributable' if not promotion_record_errors else '; '.join(promotion_record_errors[:10]),'governance')
 add('GOV-PROMOTION-BOUNDARY',not promotion_boundary_errors,'research dispositions remain non-normative and normative acceptance is fail-closed behind evidence, authority and release gates' if not promotion_boundary_errors else '; '.join(promotion_boundary_errors[:10]),'governance')
 # Requirements
-ids=re.findall(r'\*\*(GAAM-[A-Z]+-\d{3}):\*\*',spec)
+ids=re.findall(r'\*\*(GAAM-[A-Z]+-\d{3}):\*\*',(ROOT/'specification/governance-authority-assurance-metamodel.md').read_text())
 idx=list(csv.DictReader((ROOT/'matrices/normative-requirements-index.csv').open())); idxids=[r['requirement_id'] for r in idx]
 add('REQ-001-unique',len(ids)==len(set(ids)),f'{len(ids)} identifiers','normative')
 add('REQ-002-index-exact',ids==idxids,f'{len(idxids)} indexed requirements','normative')
+if VERSION=='0.10.0':
+ new_ids=re.findall(r'\*\*(GAAM-[A-Z]+-\d{3}):\*\*',spec)
+ crosswalk=load(ROOT/'candidate/v0.10.0/requirement-migration.json')
+ add('REQ-NEW-EDITION',len(new_ids)==len(set(new_ids))==281 and set(new_ids)=={row['id'] for row in crosswalk['requirements']},
+     f'{len(new_ids)} versioned normative IDs match migration crosswalk','normative')
 add('REQ-003-normative-language',all(any(k in r['requirement'] for k in ['MUST','SHALL','SHOULD','MAY']) for r in idx),f'{len(idx)} indexed statements classified','normative')
 # Informative ecosystem readiness crosswalks
 crosswalk_errors=[]
@@ -371,19 +377,19 @@ for name,obj in schemas.items():
  try: Draft202012Validator.check_schema(obj); ok=True; detail='valid Draft 2020-12 schema'
  except Exception as e: ok=False; detail=str(e)
  add('SCH-'+name,ok,detail,'schema'); ids_seen.append(obj.get('$id'))
-add('SCH-IDS',len(ids_seen)==len(set(ids_seen)) and all(x.startswith(base) for x in ids_seen),f'{len(ids_seen)} unique canonical identifiers','schema')
+add('SCH-IDS',len(ids_seen)==len(set(ids_seen)) and all(f'/v{HISTORICAL_VERSION}/schemas/' in x for x in ids_seen),f'{len(ids_seen)} unique historical canonical identifiers','schema')
 cat=load(ROOT/'schemas/catalog.json'); add('SCH-CATALOG',len(cat['schemas'])==len(schemas) and {x['id'] for x in cat['schemas']}==set(ids_seen),'catalog covers all schemas','schema')
 # Vocabularies
 for p in sorted((ROOT/'vocabularies').glob('*.json')):
  o=load(p); vals=o.get('values',o.get('terms',[])); normalized=[json.dumps(x,sort_keys=True) for x in vals]
- add('VOC-'+p.stem,o.get('version')==VERSION and o.get('status')=='candidate' and o.get('extensionPolicy') in {'closed','controlled-extensible','profile-extensible','implementation-defined'} and len(normalized)==len(set(normalized)),f'{len(vals)} governed values','vocabulary')
+ add('VOC-'+p.stem,o.get('version')==HISTORICAL_VERSION and o.get('status')=='candidate' and o.get('extensionPolicy') in {'closed','controlled-extensible','profile-extensible','implementation-defined'} and len(normalized)==len(set(normalized)),f'{len(vals)} historical governed values','vocabulary')
 # Profiles
 pids=set(ids); manifests={}
 for p in sorted((ROOT/'profiles/manifests').glob('*.json')):
  o=load(p); manifests[o['id']]=o
  errs=list(Draft202012Validator(schemas['profile-manifest'],format_checker=FormatChecker()).iter_errors(o)); missing=[x for x in o['requirements'] if x not in pids]
- depok=(p.stem=='foundation' and not o['dependencies']) or (p.stem!='foundation' and f'gaam:profile:foundation:{VERSION}' in o['dependencies'])
- doc=ROOT/'profiles'/(p.stem+'-profile.md'); doceq=doc.exists() and f'**Version:** {VERSION}' in doc.read_text()
+ depok=(p.stem=='foundation' and not o['dependencies']) or (p.stem!='foundation' and f'gaam:profile:foundation:{HISTORICAL_VERSION}' in o['dependencies'])
+ doc=ROOT/'profiles'/(p.stem+'-profile.md'); doceq=doc.exists() and f'**Version:** {HISTORICAL_VERSION}' in doc.read_text()
  add('PRO-'+p.stem,not errs and not missing and depok and doceq,f'{len(o["requirements"])} requirements; dependencies={depok}; document={doceq}','profile')
 all_profile_ids=set(manifests)
 missingdeps=[d for o in manifests.values() for d in o['dependencies'] if d not in all_profile_ids]
@@ -629,7 +635,7 @@ add('GOV-PROJECT-STATUS',not status_errors,'repository-local candidate status, a
 baseline_errors=[]
 try:
  baseline=load(ROOT/'governance/reviews/review-baseline.json')
- if baseline.get('gaamVersion')!=VERSION or baseline.get('status')!='frozen': baseline_errors.append('version/status mismatch')
+ if baseline.get('gaamVersion')!=HISTORICAL_VERSION or baseline.get('status')!='frozen': baseline_errors.append('version/status mismatch')
  ns=baseline.get('normativeSurface',{}); surface_paths=ns.get('paths',[])
  if surface_paths!=['specification','schemas','profiles','vocabularies','conformance','threat-model']: baseline_errors.append('normative surface path set mismatch')
  digest_lines=[]; count=0
@@ -677,7 +683,7 @@ for name in required_reviews:
  if review_validator:
   errs=list(review_validator.iter_errors(obj))
   if errs: review_errors.append(f'{name}: schema: {errs[0].message}')
- if obj.get('gaamVersion')!=VERSION: review_errors.append(f'{name}: version mismatch')
+ if obj.get('gaamVersion')!=HISTORICAL_VERSION: review_errors.append(f'{name}: version mismatch')
  reviewer=obj.get('reviewer',{})
  if obj.get('status')=='complete':
   if reviewer.get('independence')=='unassigned': review_errors.append(f'{name}: complete review has unassigned independence')
@@ -712,7 +718,7 @@ add('GOV-REVIEW-FINDING-IDS',len(finding_ids)==len(set(finding_ids)),f'{len(find
 joint_errors=[]
 try:
  joint=load(ROOT/'governance/reviews/joint-disposition-register.json')
- if joint.get('gaamVersion')!=VERSION or joint.get('baseline')!='governance/reviews/review-baseline.json': joint_errors.append('version/baseline mismatch')
+ if joint.get('gaamVersion')!=HISTORICAL_VERSION or joint.get('baseline')!='governance/reviews/review-baseline.json': joint_errors.append('version/baseline mismatch')
  if not joint.get('decisionAuthority') or not joint.get('closureRule'): joint_errors.append('authority or closure rule missing')
  for entry in joint.get('entries',[]):
   if not entry.get('id') or not entry.get('disposition') or not entry.get('verificationEvidence'): joint_errors.append(f"{entry.get('id','unknown')}: incomplete disposition")
@@ -737,7 +743,7 @@ if not eco_missing:
    if bad: eco_errors.append(f"{row.get('ecosystem_capability')}: unknown requirements {bad}")
   reg=load(eco_dir/'governed-ecosystem-enhancement-register.json')
   if len(reg.get('entries',[]))!=len(eco_rows): eco_errors.append('enhancement register and capability matrix differ in size')
-  if reg.get('gaamVersion')!=VERSION: eco_errors.append('enhancement register version mismatch')
+  if reg.get('gaamVersion')!=HISTORICAL_VERSION: eco_errors.append('enhancement register version mismatch')
   att=load(eco_dir/'reviewer-attestation.json')
   if att.get('independence')!='not-independent': eco_errors.append('maintainer-prepared assessment must not claim independence')
  except Exception as e: eco_errors.append(str(e))
@@ -831,7 +837,7 @@ add('ASSURANCE-IMPLEMENTATION-FIXTURES',not fixture_errors,'implementation-repor
 # Candidate readiness is generated, schema-valid and current with its authoritative inputs.
 readiness_errors=[]
 try:
- readiness_schema=load(ROOT/'governance/candidate-readiness.schema.json'); Draft202012Validator.check_schema(readiness_schema)
+ readiness_schema=load(ROOT/('governance/candidate-readiness-v0.10.0.schema.json' if VERSION=='0.10.0' else 'governance/candidate-readiness.schema.json')); Draft202012Validator.check_schema(readiness_schema)
  readiness=load(ROOT/'governance/candidate-readiness.json')
  errs=list(Draft202012Validator(readiness_schema).iter_errors(readiness))
  if errs: readiness_errors.append('schema: '+errs[0].message)
@@ -854,7 +860,7 @@ kit_errors=[]
 try:
  kit=load(ROOT/'conformance-kit/manifest.json')
  result_schema=load(ROOT/'conformance-kit/result.schema.json'); Draft202012Validator.check_schema(result_schema)
- if kit.get('releaseVersion')!=RELEASE_VERSION or kit.get('normativeVersion')!=NORMATIVE_VERSION or kit.get('semanticBaseline')!=VERSION or kit.get('status')!='informative' or kit.get('normativeEffect')!='none': kit_errors.append('portable kit identity or normative boundary invalid')
+ if kit.get('releaseVersion')!=HISTORICAL_DISTRIBUTION or kit.get('normativeVersion')!=HISTORICAL_DISTRIBUTION or kit.get('semanticBaseline')!=HISTORICAL_VERSION or kit.get('status')!='informative' or kit.get('normativeEffect')!='none': kit_errors.append('portable kit identity or normative boundary invalid')
  commands=[
   [sys.executable,str(ROOT/'scripts/gaam.py'),'validate-package',str(ROOT/'conformance-kit/starter')],
   [sys.executable,str(ROOT/'scripts/gaam.py'),'validate-claim',str(ROOT/'conformance-kit/starter/artifacts/conformance-claim.json')],
@@ -896,9 +902,36 @@ for rp in report_paths:
   pass
 artifact_paths += [str(p.relative_to(ROOT)) for b in ['profiles-draft','experimental'] for p in sorted((ROOT/b).rglob('*')) if p.is_file() and p.name not in {'.gitkeep'}]
 artifact_paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/'conformance-kit').rglob('*')) if p.is_file() and p.name not in {'.gitkeep'}]
+if VERSION=='0.10.0':
+ # The released 0.9 portable kit remains a historical consumer. The new edition
+ # distributes source and evidence, not an invented governance-package verdict.
+ artifact_paths=['VERSION','release.json','PROJECT-STATUS.yaml','docs/current-specification.md',
+                 'releases/v0.10.0.md','candidate/v0.10.0/requirement-migration.json',
+                 'candidate/v0.10.0/migration.md','candidate/v0.10.0/finding-disposition.md',
+                 'governance/promotion/candidates/GAAM-PC-001.json']
+ artifact_paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/'v0.10.0').rglob('*')) if p.is_file()]
+ artifact_paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/'governance/promotion/decisions').glob('*.json'))]
 manifest={'id':f'urn:gaam:package:{RELEASE_VERSION}','type':'gaam-governance-package','gaamVersion':VERSION,'status':'active','profiles':sorted(manifests),'artifacts':[{'id':Path(x).stem,'path':x,'mediaType':'application/json' if x.endswith('.json') else 'application/yaml' if x.endswith(('.yaml','.yml')) else 'text/markdown' if x.endswith('.md') else 'text/csv'} for x in artifact_paths if not x.startswith(('schemas/','vocabularies/'))], 'schemas':[p.name for p in sorted((ROOT/'schemas').glob('*.schema.json'))], 'vocabularies':[p.name for p in sorted((ROOT/'vocabularies').glob('*.json'))], 'integrity':{'algorithm':'sha-256','manifest':'checksums.json'}}
+if VERSION=='0.10.0':
+ manifest={'type':'gaam-release-source-index','releaseVersion':RELEASE_VERSION,
+           'specificationEdition':VERSION,'normativeSpecification':REL['normativeSpecification'],
+           'profileManifests':[str(p.relative_to(ROOT)) for p in sorted((ROOT/'v0.10.0/profiles/manifests').glob('*.json'))],
+           'schemas':[str(p.relative_to(ROOT)) for p in sorted((ROOT/'v0.10.0/schemas').glob('*.schema.json'))],
+           'vocabularies':[str(p.relative_to(ROOT)) for p in sorted((ROOT/'v0.10.0/vocabularies').glob('*.json'))],
+           'artifacts':sorted(artifact_paths),'integrity':{'algorithm':'sha-256','manifest':'checksums.json'},
+           'claimBoundary':'source-inventory-only; no conformance, authorization or independent implementation claim'}
 (pkg/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-perrs=list(Draft202012Validator(schemas['gaam-package']).iter_errors(manifest)); add('PKG-MANIFEST',not perrs,'package manifest conforms','package')
+if VERSION=='0.10.0':
+ source_index_schema=load(ROOT/'governance/release-source-index-v0.10.0.schema.json')
+ Draft202012Validator.check_schema(source_index_schema)
+ perrs=list(Draft202012Validator(source_index_schema).iter_errors(manifest))
+ inventory=set(manifest['artifacts'])
+ expected={REL['normativeSpecification'],*manifest['profileManifests'],*manifest['schemas'],*manifest['vocabularies']}
+ if len(inventory)!=len(manifest['artifacts']) or not expected<=inventory or any(not (ROOT/p).is_file() for p in inventory):
+  perrs.append('source index has duplicate, missing or nonexistent entries')
+else:
+ perrs=list(Draft202012Validator(schemas['gaam-package']).iter_errors(manifest))
+add('PKG-MANIFEST',not perrs,'release source inventory conforms' if VERSION=='0.10.0' else 'package manifest conforms','package')
 checks=[]
 for x in sorted(set(artifact_paths+[f'packages/gaam-v{RELEASE_VERSION}/manifest.json'])):
  p=ROOT/x

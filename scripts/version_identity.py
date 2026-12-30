@@ -32,7 +32,9 @@ def check_identity(release, specification, current_index, status, version):
         problems.append("normative document historical permalink differs from specificationEdition")
     if f"**Current specification edition:** v{edition}" not in current_index:
         problems.append("current index edition mismatch")
-    if f"**Current Candidate distribution and implementation kit:** v{distribution}" not in current_index:
+    distribution_label=("**Current Candidate distribution:**" if release.get("normativeChange") is True
+                        else "**Current Candidate distribution and implementation kit:**")
+    if f"{distribution_label} v{distribution}" not in current_index:
         problems.append("current index distribution mismatch")
     if "permalink: /specification/current/" not in current_index:
         problems.append("stable current index permalink missing")

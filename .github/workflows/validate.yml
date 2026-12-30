@@ -158,6 +158,12 @@ jobs:
       - name: Verify canonical schema mirror bytes
         run: python scripts/verify_canonical_publication.py --site-root _site --output validation/canonical-publication-report.json
 
+      - name: Verify current v0.10.0 schema publication bytes
+        run: |
+          if [ "$(cat VERSION)" = "0.10.0" ]; then
+            python scripts/verify_canonical_publication.py --site-root _site --edition 0.10.0 --output validation/current-publication-report.json
+          fi
+
       - name: Build reproducible release archive twice
         run: |
           version=$(cat VERSION)

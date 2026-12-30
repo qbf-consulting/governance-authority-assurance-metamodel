@@ -1,12 +1,12 @@
 ---
 title: "GAAM v0.10.0 Candidate Change Package"
 artifact_type: "Versioned normative change preparation"
-normative_status: "Candidate under validation; not the current edition"
+normative_status: "Informative preparation record"
 nav_exclude: true
 ---
 # GAAM v0.10.0 Candidate Change Package
 
-The maintainer approved a new v0.10.0 Candidate normative baseline and the direction of breaking semantic corrections on 10 December 2026. These versioned artifacts are incomplete proposals. Publication as the current specification, and claims against v0.10.0, require the remaining specification, schema, test, migration and release changes to agree. The current `release.json` still names v0.9.5 as the distribution and v0.9.0 as the normative edition.
+The new [v0.10.0 normative specification](../../v0.10.0/specification.md) and matching versioned schemas, profiles and vocabularies are the release sources. This directory retains the preparation record, candidate fixtures and partial structural CLIs. Statements below about an incomplete draft describe the historical author-side preparation state; they do not supersede the release source or establish a v0.10 implementation conformance verdict. The v0.9 portable kit remains historical.
 
 The [change decision](change-decision.md) records the approved direction and the remaining release gates. The [preliminary migration note](migration.md) identifies affected consumers and explains why the current draft cannot be used for operational migration.
 

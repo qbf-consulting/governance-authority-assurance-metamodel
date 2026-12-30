@@ -57,6 +57,14 @@ if str(config.get("defaults", [{}])[-1].get("values", {}).get("version")) != str
 for rel in REQUIRED:
     if not (SITE / rel).is_file():
         errors.append(f"missing rendered page: {rel}")
+if release["specificationEdition"] == "0.10.0":
+    current_spec = SITE / "specification/gaam-v0.10.0/index.html"
+    if not current_spec.is_file():
+        errors.append("missing current v0.10.0 normative specification page")
+    for src in (ROOT / "v0.10.0/schemas").glob("*.schema.json"):
+        target = SITE / "v0.10.0/schemas" / src.name
+        if not target.is_file() or target.read_bytes() != src.read_bytes():
+            errors.append(f"v0.10.0 schema publication byte mismatch: {src.name}")
 
 html_pages = list(SITE.rglob("*.html"))
 for page in html_pages:

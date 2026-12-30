@@ -40,5 +40,6 @@ def test_readiness_builder_rejects_cross_edition_and_mixed_profile_reports(tmp_p
                             cwd=checkout, capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stderr
     evidence = json.loads((checkout / "governance/candidate-readiness.json").read_text())["evidence"]
-    assert evidence["acceptedImplementationReports"] == ["GAAM-IR-HISTORICAL-TEST"]
+    # The active v0.10 dashboard cannot promote historical 0.9 evidence.
+    assert evidence["acceptedImplementationReports"] == []
     assert evidence["independentImplementationEvidenceSatisfied"] is False

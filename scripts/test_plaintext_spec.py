@@ -49,9 +49,11 @@ title: Example
     def test_repository_spec_contains_normative_identity(self):
         rendered = module.render()
         self.assertIn("Governance, Authority and Assurance Metamodel Specification", rendered)
-        self.assertIn("Version: 0.9.0", rendered)
+        self.assertIn("Version: 0.10.0", rendered)
         self.assertIn("GAAM-AUTH-001", rendered)
         self.assertIn("GAAM-RED-008", rendered)
+        self.assertIn("GAAM-AGT-027", rendered)
+        self.assertNotIn("Incomplete normative draft", rendered)
 
     def test_release_metadata_selects_new_edition_without_old_text_leaking(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -75,7 +77,7 @@ title: Example
                 module.render(root, release)
 
     def test_output_path_uses_semantic_baseline(self):
-        self.assertEqual(module.output_path().name, "gaam-specification-v0.9.0.txt")
+        self.assertEqual(module.output_path().name, "gaam-specification-v0.10.0.txt")
 
     def test_generated_artifact_round_trip(self):
         rendered = module.render()

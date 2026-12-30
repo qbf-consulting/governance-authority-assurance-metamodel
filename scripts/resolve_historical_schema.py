@@ -20,9 +20,11 @@ def resolve(identifier, root=ROOT):
     name = matches[0]["name"]
     if name != Path(name).name or identifier != catalog["base"] + name:
         raise ValueError("HISTORICAL_CATALOG_MISMATCH")
-    pins = json.loads((root / "packages/gaam-v0.9.5/checksums.json").read_text())
+    # This pin set is edition-specific. The 0.9.5 distribution checksum was
+    # generated from a mutable checkout and is not available in a new edition.
+    pins = json.loads((root / "docs/historical-schema-pins-v0.9.0.json").read_text())
     pinned = [row["sha256"] for row in pins["files"] if row["path"] == "schemas/" + name]
-    if pins["algorithm"] != "sha-256" or len(pinned) != 1:
+    if pins["algorithm"] != "sha-256" or pins.get("edition") != "0.9.0" or len(pinned) != 1:
         raise ValueError("HISTORICAL_PIN_MISSING_OR_AMBIGUOUS")
     data = (root / "schemas" / name).read_bytes()
     if hashlib.sha256(data).hexdigest() != pinned[0]:

@@ -3,12 +3,12 @@ description: Protocol-neutral governance semantics for authority, delegation, ev
 url: https://qbf-consulting.github.io
 baseurl: /governance-authority-assurance-metamodel
 repository: qbf-consulting/governance-authority-assurance-metamodel
-version: 0.9.5
+version: 0.10.0
 # Printed edition of the authoritative normative document; not the legacy
 # release.json normativeVersion field (which identifies the distribution).
-normative_version: 0.9.0
-semantic_baseline: 0.9.0
-canonical_artifact_version: 0.9.0
+normative_version: 0.10.0
+semantic_baseline: 0.10.0
+canonical_artifact_version: 0.10.0
 status: Normative Candidate Specification
 theme: just-the-docs
 color_scheme: light
@@ -111,5 +111,5 @@ defaults:
       path: ""
     values:
       layout: default
-      version: "0.9.5"
+      version: "0.10.0"
       release_status: "Normative Candidate Specification"

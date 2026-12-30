@@ -24,7 +24,7 @@ def test_map_is_informative_and_prefix_is_exact():
 
 def test_all_historical_ids_resolve_to_pinned_local_bytes():
     catalog = json.loads((ROOT / "schemas/catalog.json").read_text())
-    pins = json.loads((ROOT / "packages/gaam-v0.9.5/checksums.json").read_text())
+    pins = json.loads((ROOT / "docs/historical-schema-pins-v0.9.0.json").read_text())
     expected = {row["path"]: row["sha256"] for row in pins["files"]}
     assert len(catalog["schemas"]) == 13
     for entry in catalog["schemas"]:
@@ -63,7 +63,7 @@ def test_historical_cli_emits_exact_frozen_bytes():
 
 def test_historical_resolver_rejects_changed_bytes_even_with_same_id(tmp_path):
     entry = json.loads((ROOT / "schemas/catalog.json").read_text())["schemas"][3]
-    for relative in ("schemas/catalog.json", "docs/schema-resolver-map.json", "packages/gaam-v0.9.5/checksums.json"):
+    for relative in ("schemas/catalog.json", "docs/schema-resolver-map.json", "docs/historical-schema-pins-v0.9.0.json"):
         target = tmp_path / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((ROOT / relative).read_bytes())

@@ -19,8 +19,10 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "schemas/catalog.json").read_text())
 RELEASE = json.loads((ROOT / "release.json").read_text())
-PUBLICATION_BASE = RELEASE.get("publicationBase", RELEASE["schemaBase"])
-ALLOWED_PUBLICATION_BASES = RELEASE.get("allowedPublicationBases", [PUBLICATION_BASE])
+HISTORICAL_MAP = json.loads((ROOT / "docs/schema-resolver-map.json").read_text())
+PUBLICATION_BASE = HISTORICAL_MAP["publishedMirrorPrefix"]
+ALLOWED_PUBLICATION_BASES = [PUBLICATION_BASE,
+    PUBLICATION_BASE.replace("qbf-consulting.github.io", "qbfconsulting.digital")]
 
 
 def publication_url_allowed(requested_url, resolved_url):
@@ -29,7 +31,10 @@ def publication_url_allowed(requested_url, resolved_url):
     resolved = urlparse(resolved_url)
     if requested.scheme != "https" or resolved.scheme != "https":
         return False
-    relative_path = requested.path[len(urlparse(PUBLICATION_BASE).path):].lstrip("/")
+    prefix = urlparse(PUBLICATION_BASE).path
+    if (requested.scheme, requested.netloc) != (urlparse(PUBLICATION_BASE).scheme, urlparse(PUBLICATION_BASE).netloc) or not requested.path.startswith(prefix):
+        return False
+    relative_path = requested.path[len(prefix):].lstrip("/")
     for base in ALLOWED_PUBLICATION_BASES:
         parsed_base = urlparse(base)
         expected_path = parsed_base.path.rstrip("/") + "/" + relative_path
@@ -58,24 +63,43 @@ source.add_argument("--site-root", type=Path, help="rendered site directory")
 source.add_argument("--remote", action="store_true", help="retrieve current publication URLs")
 parser.add_argument("--attempts", type=int, default=4)
 parser.add_argument("--output", type=Path)
+parser.add_argument("--edition", choices=["0.9.0", "0.10.0"], default="0.9.0")
 args = parser.parse_args()
 
+if args.edition == "0.10.0":
+    if RELEASE["specificationEdition"] != "0.10.0":
+        parser.error("v0.10.0 has not been selected as the current edition")
+    entries = [{"name": p.name, "id": json.loads(p.read_text())["$id"]}
+               for p in sorted((ROOT / "v0.10.0/schemas").glob("*.schema.json"))]
+    if len(entries) != 16:
+        parser.error("expected sixteen release schemas")
+    expected_base = RELEASE["schemaBase"]
+    published_base = RELEASE["publicationBase"]
+else:
+    entries = CATALOG["schemas"]
+    expected_base = HISTORICAL_MAP["canonicalIdPrefix"]
+    published_base = PUBLICATION_BASE
+
 checks = []
-for entry in CATALOG["schemas"]:
-    expected_path = ROOT / "schemas" / entry["name"]
+for entry in entries:
+    expected_path = ROOT / ("v0.10.0/schemas" if args.edition == "0.10.0" else "schemas") / entry["name"]
     expected = expected_path.read_bytes()
     declared_id = entry["id"]
-    publication_url = PUBLICATION_BASE.rstrip("/") + "/" + entry["name"]
+    publication_url = published_base.rstrip("/") + "/" + entry["name"]
     try:
+        if declared_id != expected_base + entry["name"]:
+            raise ValueError("source $id does not match edition base")
         if args.site_root:
-            version = RELEASE.get("canonicalArtifactVersion", RELEASE.get("semanticBaseline", RELEASE["normativeVersion"]))
-            published_path = args.site_root / f"v{version}" / "schemas" / entry["name"]
+            published_path = args.site_root / f"v{args.edition}" / "schemas" / entry["name"]
             actual = published_path.read_bytes()
             resolved = str(published_path)
             ok = actual == expected
         else:
             actual, resolved = remote_bytes(publication_url, args.attempts)
-            ok = actual == expected and publication_url_allowed(publication_url, resolved)
+            if args.edition == "0.10.0":
+                ok = actual == expected and resolved == publication_url
+            else:
+                ok = actual == expected and publication_url_allowed(publication_url, resolved)
         detail = "published bytes match retained source" if ok else f"content or publication URL mismatch; resolved={resolved}"
     except Exception as error:
         ok = False
@@ -90,6 +114,7 @@ for entry in CATALOG["schemas"]:
     })
 
 report = {
+    "checkedEdition": args.edition,
     "releaseVersion": RELEASE["version"],
     "normativeVersion": RELEASE["normativeVersion"],
     "canonicalArtifactVersion": RELEASE.get("canonicalArtifactVersion", RELEASE.get("semanticBaseline", RELEASE["normativeVersion"])),

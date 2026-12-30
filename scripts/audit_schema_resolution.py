@@ -9,8 +9,10 @@ release = json.loads((ROOT / "release.json").read_text())
 mapping = json.loads((ROOT / "docs/schema-resolver-map.json").read_text())
 old = mapping["canonicalIdPrefix"]
 mirror = mapping["publishedMirrorPrefix"]
-assert old == catalog["base"] == release["schemaBase"], "canonical ID base drift"
-assert mirror == release["publicationBase"], "publication mirror base drift"
+assert old == catalog["base"], "historical canonical ID base drift"
+assert mirror == "https://qbf-consulting.github.io/governance-authority-assurance-metamodel/v0.9.0/schemas/", "historical publication mirror base drift"
+if release["specificationEdition"] == "0.9.0":
+    assert old == release["schemaBase"] and mirror == release["publicationBase"], "0.9 release base drift"
 seen = set()
 for s in catalog["schemas"]:
     name = s["name"]
