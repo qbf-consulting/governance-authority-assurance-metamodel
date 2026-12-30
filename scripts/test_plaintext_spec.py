@@ -2,6 +2,7 @@
 """Tests for deterministic GAAM plain-text publication."""
 from pathlib import Path
 import importlib.util
+import json
 import tempfile
 import unittest
 
@@ -51,6 +52,27 @@ title: Example
         self.assertIn("Version: 0.9.0", rendered)
         self.assertIn("GAAM-AUTH-001", rendered)
         self.assertIn("GAAM-RED-008", rendered)
+
+    def test_release_metadata_selects_new_edition_without_old_text_leaking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            (root / "specification").mkdir(parents=True)
+            (root / "specification/gaam-v0.10.0.md").write_text(
+                "# GAAM\n\n**Version:** 0.10.0\n\nGAAM-AGT-027\n")
+            release = root / "release.json"
+            release.write_text(json.dumps({"normativeSpecification": "specification/gaam-v0.10.0.md"}))
+            rendered = module.render(root, release)
+            self.assertIn("Version: 0.10.0", rendered)
+            self.assertIn("GAAM-AGT-027", rendered)
+            self.assertNotIn("GAAM-AUTH-001", rendered)
+
+            release.write_text(json.dumps({"normativeSpecification": "specification/missing.md"}))
+            with self.assertRaisesRegex(ValueError, "existing repository file"):
+                module.render(root, release)
+            (Path(tmp) / "outside.md").write_text("# Forged normative source\n")
+            release.write_text(json.dumps({"normativeSpecification": "../outside.md"}))
+            with self.assertRaisesRegex(ValueError, "existing repository file"):
+                module.render(root, release)
 
     def test_output_path_uses_semantic_baseline(self):
         self.assertEqual(module.output_path().name, "gaam-specification-v0.9.0.txt")

@@ -34,9 +34,19 @@ for p in active:
 add('PUB-001-version-source',(ROOT/'VERSION').read_text().strip()==RELEASE_VERSION,f'distribution version={RELEASE_VERSION}','publication')
 add('PUB-002-active-version-coherence',not stale,'no stale active v0.5.0 references' if not stale else ', '.join(stale),'publication')
 spec=(ROOT/REL['normativeSpecification']).read_text()
-add('PUB-003-specification-identity',f'**Version:** {VERSION}' in spec and '**Status:** Candidate Specification' in spec,f'v{NORMATIVE_VERSION} normative Candidate incorporates v{VERSION} normative text unchanged','publication')
-stable_identity=(REL.get('candidateBaseline')==NORMATIVE_VERSION==RELEASE_VERSION and REL.get('semanticBaseline')==VERSION and CANONICAL_VERSION==VERSION and REL.get('normativeChange') is False and f'/v{CANONICAL_VERSION}/schemas/' in REL['schemaBase'])
-add('PUB-004-maintenance-boundary',stable_identity,f'v{NORMATIVE_VERSION} is current normative Candidate baseline; v{VERSION} semantic and canonical identifiers are retained','publication')
+add('PUB-003-specification-identity',f'**Version:** {VERSION}' in spec and '**Status:** Candidate Specification' in spec,f'v{NORMATIVE_VERSION} Candidate distribution references edition v{VERSION} normative text','publication')
+same_lineage=(REL.get('candidateBaseline')==NORMATIVE_VERSION==RELEASE_VERSION and
+              REL.get('semanticBaseline')==VERSION and CANONICAL_VERSION==VERSION and
+              f'/v{CANONICAL_VERSION}/schemas/' in REL['schemaBase'])
+edition=REL.get('specificationEdition')
+if REL.get('normativeChange') is True:
+ stable_identity=same_lineage and edition==RELEASE_VERSION
+else:
+ stable_identity=(REL.get('normativeChange') is False and same_lineage and edition==VERSION and
+                  RELEASE_VERSION.split('.')[:2]==VERSION.split('.')[:2])
+add('PUB-004-maintenance-boundary',stable_identity,
+    f'v{NORMATIVE_VERSION} Candidate distribution and v{VERSION} semantic/canonical lineage: '+
+    ('new normative edition' if REL.get('normativeChange') is True else 'maintenance edition'), 'publication')
 edition_errors=check_repository(ROOT)
 add('PUB-005-specification-edition',not edition_errors,'candidate release, normative edition, status and canonical identifiers agree' if not edition_errors else '; '.join(edition_errors),'publication')
 # Publication hygiene: repository source files, published landing pages and sidebar entries

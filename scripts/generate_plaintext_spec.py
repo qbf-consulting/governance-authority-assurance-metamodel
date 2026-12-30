@@ -8,7 +8,6 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "specification" / "governance-authority-assurance-metamodel.md"
 RELEASE = ROOT / "release.json"
 
 FRONT_MATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
@@ -91,8 +90,18 @@ def output_path() -> Path:
     return ROOT / "dist" / f"gaam-specification-v{semantic}.txt"
 
 
-def render() -> str:
-    return markdown_to_text(SOURCE.read_text(encoding="utf-8"))
+def source_path(root: Path = ROOT, release_path: Path = RELEASE) -> Path:
+    """Select the released normative source, never an earlier hard-coded edition."""
+    release = json.loads(release_path.read_text(encoding="utf-8"))
+    relative = Path(release["normativeSpecification"])
+    source = (root / relative).resolve()
+    if relative.is_absolute() or not source.is_relative_to(root.resolve()) or not source.is_file():
+        raise ValueError("normativeSpecification must identify an existing repository file")
+    return source
+
+
+def render(root: Path = ROOT, release_path: Path = RELEASE) -> str:
+    return markdown_to_text(source_path(root, release_path).read_text(encoding="utf-8"))
 
 
 def main() -> int:
