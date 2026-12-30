@@ -71,6 +71,10 @@ jobs:
           python scripts/version_identity.py
           echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
 
+      - name: Check versioned v0.10 source parity
+        if: steps.meta.outputs.version == '0.10.0'
+        run: python scripts/materialize_v010_release.py --check
+
       - name: Check whether release already exists
         id: existing
         env:

@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qbfconsulting.digital/governance-authority-assurance-metamodel/v0.10.0/schemas/delegation.schema.json",
+  "title": "Delegation",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "parentAuthority",
+    "delegator",
+    "delegate",
+    "delegateKind",
+    "delegatedScope",
+    "redelegation",
+    "status",
+    "effectiveFrom",
+    "propagation",
+    "originatingPrincipal",
+    "structuredScope"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "const": "delegation"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "issued",
+        "accepted",
+        "active",
+        "restricted",
+        "suspended",
+        "revoked",
+        "expired",
+        "superseded",
+        "terminated",
+        "archived",
+        "contested",
+        "remediated"
+      ]
+    },
+    "effectiveFrom": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effectiveUntil": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "parentAuthority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delegator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delegate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "delegateKind": {
+      "enum": ["agent", "person", "organization", "service"]
+    },
+    "delegatedScope": {
+      "type": "object"
+    },
+    "redelegation": {
+      "enum": [
+        "prohibited",
+        "permitted-with-attenuation",
+        "permitted-as-specified"
+      ]
+    },
+    "propagation": {
+      "oneOf": [
+        {
+          "enum": [
+            "immediate",
+            "explicit-review"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "maxDelaySeconds"
+          ],
+          "properties": {
+            "mode": {
+              "const": "bounded-delay"
+            },
+            "maxDelaySeconds": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "$ref": "#/$defs/LocalizedText"
+          }
+        ]
+      }
+    },
+    "originatingPrincipal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "at"
+      ],
+      "properties": {
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "structuredScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "purposes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "jurisdictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "valueCeiling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            }
+          }
+        },
+        "timeWindow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end"
+          ],
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "required": [
+        "effects"
+      ]
+    },
+    "terminationConditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "accountableParties": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "delegateStateDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^https?://[^\\s/?#]+(?:/[^\\s#]*)?$"
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "x-gaam-status": "incomplete-proposed-v0.10.0; not published as current",
+  "anyOf": [
+    {
+      "required": [
+        "effectiveUntil"
+      ]
+    },
+    {
+      "required": [
+        "terminationConditions"
+      ]
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "acceptance",
+          "accountableParties"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {"delegateKind": {"const": "agent"}},
+        "required": ["delegateKind"]
+      },
+      "then": {"required": ["delegateStateDigest"]},
+      "else": {"not": {"required": ["delegateStateDigest"]}}
+    }
+  ],
+  "$defs": {
+    "LocalizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "lang"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lang": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+        },
+        "dir": {
+          "enum": [
+            "ltr",
+            "rtl",
+            "auto"
+          ]
+        }
+      }
+    }
+  }
+}
