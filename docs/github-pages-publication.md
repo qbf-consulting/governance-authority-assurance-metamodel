@@ -18,7 +18,7 @@ The site uses [Just the Docs](https://just-the-docs.com), a documentation-focuse
 
 Just the Docs' own bundled templates unconditionally reference several `_includes/*_custom.html` files (`head_custom.html`, `header_custom.html`, `footer_custom.html`, `nav_footer_custom.html`) as customization hooks, and the theme gem does not ship default/empty versions of them -- the build fails with a Liquid "could not locate the included file" error until the site provides them. GAAM's repo provides all four as empty (comment-only) stubs, since none currently need custom content.
 
-The repository root is the Pages source. GitHub Actions builds the complete site into `_site` with GitHub's supported Jekyll build action, mirrors `schemas/*.json` into the versioned path declared by each schema's `$id` (`scripts/publish_versioned_schemas.py`; see Canonical identifier publication below), and deploys the resulting Pages artifact.
+The repository root is the Pages source. GitHub Actions builds the complete site into `_site` with GitHub's supported Jekyll build action, mirrors each edition's schemas into its distinct versioned path (`scripts/publish_versioned_schemas.py`; see Canonical identifier publication below), and deploys the resulting Pages artifact.
 
 ## Navigation
 
@@ -32,7 +32,7 @@ Every page derives its sole level-one heading from the front-matter `title`, ren
 
 ## Canonical identifier publication
 
-Every file in `schemas/*.schema.json` declares a canonical `$id` under `release.json`'s `schemaBase`, which includes a version segment (for example `v0.9.0/schemas/authority.schema.json`). Jekyll publishes `schemas/` verbatim to `_site/schemas/` for human browsing and relative links from `schemas/index.md`, but that path has no version segment. `scripts/publish_versioned_schemas.py` runs after the Jekyll build and copies each schema into `_site/<version>/schemas/`, so the `$id` a schema declares is also the URL at which it is actually published. The script fails the build if any schema's `$id` does not start with `schemaBase`, keeping the two in lockstep.
+The frozen `schemas/*.schema.json` files retain v0.9.0 `$id` values. The v0.10.0 files in `v0.10.0/schemas/` carry distinct release `$id` values under `release.json.schemaBase`. After Jekyll build, `scripts/publish_versioned_schemas.py` verifies each edition's exact `$id` and copies thirteen historical schemas to `_site/v0.9.0/schemas/` and sixteen new schemas to `_site/v0.10.0/schemas/`. It does not substitute historical bytes into the new path. The rendered-site verifier checks both sets byte for byte. The old personal-host IDs remain historical identifiers; a sanctioned QBF mirror is an explicit resolver path, not a redefinition of those IDs. Local checks do not prove live hosted resolution or publisher authority.
 
 ## Publication guarantees
 
