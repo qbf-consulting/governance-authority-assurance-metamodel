@@ -9,38 +9,24 @@ normative_status: "Candidate Specification"
 
 {% include gaam-meta.html %}
 
-GAAM defines protocol-neutral governance semantics for **authority, delegation, evidence, assurance, trust decisions, effects, accountability and remedy** across distributed and agentic systems. Its specification identifies the obligations that governed implementations must satisfy; a JSON Schema check alone cannot demonstrate that an authority decision was correct. The bundled portable tests provide reference evidence, not independent implementation assurance.
+GAAM defines protocol-neutral rules for authority, delegation, decisions, evidence, assurance and accountable effects in digital and agentic systems. **v0.10.0 is the current Candidate specification and release.** It is a contract for implementers and reviewers, not an authorization service.
 
-The six routes below are the recommended reader journeys. Legacy and supplementary entries may also appear in the site navigation; their presence does not change normative authority.
+## Choose a path
 
-| Route | Use it when you need to… |
+| Your task | Recommended route | What you will find |
+|---|---|---|
+| Understand the model | [Understand GAAM](docs/understand-gaam.md) | Concepts, architecture and the authority-to-effect lifecycle. |
+| Read or cite requirements | [Specification & Profiles](docs/specification-and-profiles.md) | The current normative text, profile targets, schemas and vocabularies. |
+| Try implementation examples | [Implement](docs/implement.md) | A v0.10 adopter walkthrough, with the historical v0.9 kit clearly separated. |
+| Assess a claim or evidence | [Test & Assure](docs/test-and-assure.md) | Traceability, observed tests, gaps and reporting boundaries. |
+
+[Start Here](docs/start-here.md) offers a guided route; [Project & Evolution](docs/project-and-evolution.md) covers releases, governance and change decisions.
+
+## Current and historical editions
+
+| Publication | Use |
 |---|---|
-| [Start Here](docs/start-here.md) | orient yourself, choose a role-based path, or get a first result |
-| [Understand GAAM](docs/understand-gaam.md) | learn the model, architecture, terminology and design rationale |
-| [Specification & Profiles](docs/specification-and-profiles.md) | read normative semantics and select conformance artifacts |
-| [Implement](docs/implement.md) | build governed artifacts, run the quickstart, and use implementation patterns |
-| [Test & Assure](docs/test-and-assure.md) | inspect requirements, tests, threats, evidence and validation |
-| [Project & Evolution](docs/project-and-evolution.md) | review governance, releases, decisions, mappings and future work |
+| [v0.10.0 Candidate normative specification](v0.10.0/specification.md) | Current requirements and versioned artifacts. [Migration mapping](candidate/v0.10.0/migration.md) explains breaking changes. |
+| [v0.9.0 specification](specification/governance-authority-assurance-metamodel.md) and [v0.9.5 portable kit](conformance-kit/README.md) | Historical semantics and kit vectors. Old claims and reports do not become v0.10 claims. |
 
-## Current publication state
-
-| Attribute | Value |
-|---|---|
-| Current Candidate distribution and normative edition | [v0.10.0](docs/current-specification.md) |
-| Historical portable kit | v0.9.5 distribution using v0.9.0 semantics; not a v0.10 conformance kit |
-| Status | Candidate specification; operational authorization and independent implementation unverified |
-| Semantic/canonical baseline | v0.10.0; historical v0.9.0 identifiers retained in their edition |
-| Repository validation | Automated structural, behavioural, conformance and publication checks |
-| Assurance boundary | Repository validation is not certification or independent assessment |
-
-### Minimal artifact set
-
-The checked-in [authority artifact](conformance-kit/starter/artifacts/authority.json), [decision receipt](conformance-kit/starter/artifacts/decision-receipt.json) and [conformance claim](conformance-kit/starter/artifacts/conformance-claim.json) form a source-bound starter package. They illustrate how authority, effect decisions and evidence claims fit together; none demonstrates a deployed authorization service or independently verified provenance. See the [five-minute quickstart](docs/implementer-quickstart.md) for the reproducible first test and the [conformance kit](conformance-kit/README.md) for the external adapter interface.
-
-### Fastest practical path
-
-If you are implementing GAAM, run the [Five-Minute Implementer Quickstart](docs/implementer-quickstart.md), then continue to [Implementation Guidance](docs/implementation-guidance.md).
-
-If you are assessing GAAM, begin with [Test & Assure](docs/test-and-assure.md) and the [Requirement Evidence Coverage](docs/requirement-evidence-coverage.md) guide.
-
-The current authoritative normative semantics are in the [v0.10.0 specification](v0.10.0/specification.md). The [v0.9.0 edition](specification/) retains its historical permalink and meaning.
+The seven first-party v0.10 CLIs check selected structures. Their results do not prove live authority, enforcement, replay prevention, affected-party delivery or independent conformance. [Candidate readiness](docs/candidate-readiness.md) and [post-release evidence work](https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/253) state what remains unverified.
