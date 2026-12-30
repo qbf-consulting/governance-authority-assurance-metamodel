@@ -59,6 +59,9 @@ jobs:
       - name: Check candidate to release identifier plan
         run: python scripts/generate_v010_identifier_plan.py --check
 
+      - name: Check prepared v0.10 publication source parity
+        run: python scripts/materialize_v010_release.py --check
+
       - name: Check raw-artifact v2 vector contract
         run: python scripts/gaam.py run-vectors --suite v2 python conformance-kit/reference_adapter.py
 
