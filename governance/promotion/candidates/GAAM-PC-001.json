@@ -5,7 +5,7 @@
   "sourceReviewIssue": "https://github.com/qbf-consulting/governance-authority-assurance-metamodel/issues/135",
   "synthetic": false,
   "targetClass": "core-semantics",
-  "lifecycleState": "promotion-candidate",
+  "lifecycleState": "accepted",
   "problem": "The 0.9.0 Candidate contract permits material ambiguity and false success across authority, claims, runtime effects, evidence and affected-party paths; the edition-wide correction needs governed acceptance.",
   "currentGaamAssessment": {
     "coverage": "0.9.0 remains the published normative edition, with v0.9.5 distribution and frozen historical canonical identifiers.",
@@ -500,9 +500,10 @@
       "state": "satisfied",
       "evidence": [
         "GOVERNANCE.md",
-        "candidate/v0.10.0/change-decision.md"
+        "candidate/v0.10.0/change-decision.md",
+        "https://github.com/qbf-consulting/governance-authority-assurance-metamodel/pull/251#issuecomment-8206144590"
       ],
-      "rationale": "Maintainer authority for public review and separately attributable normative acceptance is identified; the final acceptance decision is not made."
+      "rationale": "Maintainer approved the bounded Candidate claim against exact source head 4ad23bfd73edc404b7c5aead560a11eacb69fb80 in public PR #251, disclosing the principal-author conflict. Deployment and release verification remain conditions."
     }
   ],
   "decisionAuthority": {
@@ -513,6 +514,6 @@
   "proposedTargetVersion": "0.10.0",
   "notes": [
     "Independent implementation, evaluation and interoperability are unverified under the version-scoped Candidate policy; no L4, certification or production authorization claim follows.",
-    "All fourteen gates have bounded author-side Candidate dispositions; no accepted decision or final release-head verification exists. Independent evidence and requirement-specific conformance remain unverified."
+    "All fourteen gates have bounded author-side Candidate dispositions; the separately attributable acceptance binds source head 4ad23bfd73edc404b7c5aead560a11eacb69fb80; release-head and hosted-byte verification remain pending. Independent evidence and requirement-specific conformance remain unverified."
   ]
 }
