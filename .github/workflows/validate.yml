@@ -136,7 +136,7 @@ jobs:
       - name: Validate Mermaid diagrams
         run: npm run validate:mermaid
 
-      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1 branch observed 2026-09-07
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1 branch observed 2026-09-07
         with:
           ruby-version: "3.3"
           bundler-cache: true
