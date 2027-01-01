@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DECLARATION = ROOT / "conformance-kit/tsms-external-conformance/declaration.json"
 CASES = ROOT / "conformance-kit/tsms-external-conformance/pressure-cases.json"
+PORTABLE = ROOT / "conformance-kit/tsms-external-conformance/portable-declaration.json"
 PROFILE_ID = "tsmm-external-conformance-core-2026.1"
 PROFILE_VERSION = "1.0.0"
 REQUIRED_IDS = {
@@ -51,6 +52,8 @@ def validate_declaration(declaration: dict) -> list[str]:
     if implementation.get("name") != "Governance, Authority and Assurance Metamodel":
         errors.append("unexpected implementation identity")
     requirements = declaration.get("requirements", [])
+    if not isinstance(requirements, list) or not all(isinstance(item, dict) for item in requirements):
+        return ["requirements must be a list of objects"]
     ids = [item.get("id") for item in requirements]
     if len(ids) != len(set(ids)):
         errors.append("duplicate requirement id")
@@ -60,10 +63,16 @@ def validate_declaration(declaration: dict) -> list[str]:
         if requirement.get("support") != "supported":
             errors.append(f"{requirement.get('id')}: GAAM declaration must make support explicit")
         evidence = requirement.get("evidence", [])
-        if not evidence:
+        if not isinstance(evidence, list) or not evidence or any(not isinstance(p, str) or not p.strip() for p in evidence):
             errors.append(f"{requirement.get('id')}: supported requirement lacks evidence")
+        if not isinstance(evidence, list):
+            continue
         for evidence_path in evidence:
-            if not (ROOT / evidence_path).exists():
+            if not isinstance(evidence_path, str):
+                errors.append(f"{requirement.get('id')}: invalid evidence path")
+                continue
+            path = (ROOT / evidence_path).resolve()
+            if not path.is_relative_to(ROOT) or not path.exists():
                 errors.append(f"{requirement.get('id')}: missing evidence path {evidence_path}")
     boundary = declaration.get("authority_boundary", {})
     expected = {
@@ -83,7 +92,9 @@ def validate_cases(corpus: dict) -> list[str]:
     if corpus.get("profile_id") != PROFILE_ID or corpus.get("profile_version") != PROFILE_VERSION:
         errors.append("pressure corpus profile pin mismatch")
     cases = corpus.get("cases", [])
-    if len(cases) < 9:
+    if not isinstance(cases, list) or not all(isinstance(c, dict) for c in cases):
+        return ["pressure cases must be a list of objects"]
+    if len(cases) != 9:
         errors.append("pressure corpus must contain at least nine cases")
     ids = [case.get("id") for case in cases]
     if len(ids) != len(set(ids)):
@@ -99,12 +110,17 @@ def validate_cases(corpus: dict) -> list[str]:
         "unsupported-profile-version",
         "high-assurance-without-authority",
     }
-    scenarios = {case.get("scenario") for case in cases}
-    missing = required_scenarios - scenarios
-    if missing:
-        errors.append(f"missing pressure scenarios: {sorted(missing)}")
+    scenarios = [case.get("scenario") for case in cases]
+    if set(scenarios) != required_scenarios or len(set(scenarios)) != len(scenarios):
+        errors.append("pressure scenarios must contain each required scenario exactly once")
+    required_fields = {"authority", "delegation", "scope", "current_state", "evidence", "known_requirement", "supported_profile", "assurance_only_override"}
     for case in cases:
+        if any(type(case.get(field)) is not bool for field in required_fields):
+            errors.append(f"{case.get('id')}: required booleans missing or invalid")
+            continue
         actual = disposition(case)
+        if case.get("scenario") == "baseline" and (actual != "PASS" or case.get("expected") != "PASS"):
+            errors.append("baseline must remain a genuine positive control")
         if actual != case.get("expected"):
             errors.append(f"{case.get('id')}: expected {case.get('expected')}, computed {actual}")
         if case.get("scenario") != "baseline" and actual == "PASS":
@@ -116,8 +132,24 @@ def validate_cases(corpus: dict) -> list[str]:
     return errors
 
 
+def portable_projection(declaration: dict) -> dict:
+    """Only the four portable fields are governed by TIS; GAAM metadata stays local."""
+    return {key: declaration[key] for key in ("profile_id", "profile_version", "implementation", "requirements")}
+
+
+def validate_portable(declaration: dict, portable: dict) -> list[str]:
+    errors = []
+    if portable != portable_projection(declaration):
+        errors.append("portable declaration differs from exact GAAM-owned projection")
+    if set(portable) != {"profile_id", "profile_version", "implementation", "requirements"}:
+        errors.append("portable declaration has unsupported or missing top-level fields")
+    return errors
+
+
 def main() -> int:
-    errors = validate_declaration(load(DECLARATION)) + validate_cases(load(CASES))
+    declaration = load(DECLARATION)
+    errors = (validate_declaration(declaration) + validate_cases(load(CASES))
+              + validate_portable(declaration, load(PORTABLE)))
     if errors:
         print("GAAM TSMS external conformance: FAIL")
         for error in errors:

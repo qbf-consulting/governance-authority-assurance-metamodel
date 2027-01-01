@@ -1,0 +1,71 @@
+name: Pinned TSMM/TIS external adopter contract
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/validate_tsms_external_conformance.py'
+      - 'conformance-kit/tsms-external-conformance/portable-declaration.json'
+      - 'conformance-kit/tsms-external-conformance/declaration.json'
+      - 'tests/test_tsms_*'
+      - '.github/workflows/tsms-adopter-contract.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/validate_tsms_external_conformance.py'
+      - 'conformance-kit/tsms-external-conformance/portable-declaration.json'
+      - '.github/workflows/tsms-adopter-contract.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-portable-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: gaam
+      - uses: actions/checkout@v7
+        with:
+          repository: qbf-consulting/trust-infrastructure-schemas
+          ref: 1c368bbd2907bda61247d64be465b67853798c2b
+          path: tis
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Check historical profile and exact source pin
+        run: |
+          test "$(git -C tis rev-parse HEAD)" = "1c368bbd2907bda61247d64be465b67853798c2b"
+          python gaam/scripts/validate_tsms_external_conformance.py
+      - name: Exercise actual TIS portable declaration and result boundary
+        run: |
+          node <<'NODE'
+          const fs=require('fs'), assert=require('assert');
+          const {validateDeclaration,validateResult}=require('./tis/tools/validate-external-conformance.js');
+          const declaration=JSON.parse(fs.readFileSync('gaam/conformance-kit/tsms-external-conformance/portable-declaration.json'));
+          const local=JSON.parse(fs.readFileSync('gaam/conformance-kit/tsms-external-conformance/declaration.json'));assert.ok(validateDeclaration(local).length>0, 'GAAM envelope must not be mistaken for portable TIS');
+          assert.deepStrictEqual(validateDeclaration(declaration),[], 'valid exact-profile declaration');
+          const badSupport=structuredClone(declaration);
+          badSupport.requirements[0].support='arbitrary';
+          assert.ok(validateDeclaration(badSupport).length>0, 'invalid support must not validate');
+          const missingCore=structuredClone(declaration);
+          missingCore.requirements.shift();
+          assert.ok(validateDeclaration(missingCore).length>0, 'missing mandatory requirement must not validate');
+          const badVersion=structuredClone(declaration);
+          badVersion.profile_version='999.0.0';
+          assert.ok(validateDeclaration(badVersion).length>0, 'unbound version must not validate');
+          const result=JSON.parse(fs.readFileSync('tis/examples/conformance/result-pass.json'));
+          assert.deepStrictEqual(validateResult(result),[], 'canonical positive result');
+          const optionalized=structuredClone(result);
+          optionalized.requirements[0].required=false;
+          assert.ok(validateResult(optionalized).length>0, 'optionalized core must not validate');
+          const falsePass=structuredClone(result);
+          falsePass.requirements[0].status='INDETERMINATE';
+          falsePass.requirements[0].evidence=[];
+          assert.ok(validateResult(falsePass).length>0, 'missing evidence cannot yield PASS');
+          console.log('PINNED TIS portable declaration/result controls PASS (repository-controlled)');
+          NODE
